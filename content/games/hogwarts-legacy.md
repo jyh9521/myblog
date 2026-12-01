@@ -32,6 +32,7 @@ gameMetadata:
   releaseDate: 2023-02-07
   publishers:
     - Warner Bros. Interactive Entertainment
+  cover: https://cdn2.steamgriddb.com/grid/43db2b7df1cff247f7efaa0e7e8d7e3c.png
   title: Hogwarts Legacy
   sources:
     thegamesdb:
@@ -87,11 +88,13 @@ gameMetadata:
     genres: thegamesdb
     releaseDate: thegamesdb
     publishers: thegamesdb
+    cover: steamgriddb
     title: thegamesdb
     description: rawg
     originalName: thegamesdb
   manualFields:
     - selectedPlatforms
+    - cover
 screenshotGallery:
   enabled: true
   englishName: hogwarts-legacy

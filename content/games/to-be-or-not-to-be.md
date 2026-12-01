@@ -3,15 +3,26 @@ title: 不双修就去世
 status:
   - 已通关
 gameMetadata:
-  cover: https://cdn2.steamgriddb.com/grid/7b8affac953d5047f6f16a9c73a8934d.png
+  platforms:
+    - PC
+  selectedPlatforms:
+    - PC
   developers:
     - Team K
+  releaseDate: 2022-12-09
+  publishers:
+    - DSGame
+  cover: https://cdn2.steamgriddb.com/grid/7b8affac953d5047f6f16a9c73a8934d.png
+  title: To Be or Not to Be
+  originalName: To Be or Not to Be
   fieldSources:
     cover: steamgriddb
     developers: manual
     originalName: manual
+    platforms: manual
     publishers: manual
     releaseDate: manual
+    selectedPlatforms: manual
     title: manual
   manualFields:
     - releaseDate
@@ -20,11 +31,8 @@ gameMetadata:
     - title
     - originalName
     - cover
-  originalName: To Be or Not to Be
-  publishers:
-    - DSGame
-  releaseDate: 2022-12-09
-  title: To Be or Not to Be
+    - platforms
+    - selectedPlatforms
 summary: |-
   你將經歷一段搞笑又刺激的冒險故事，遊戲是以桌寵玩法出發點的修仙題材AVG。
 

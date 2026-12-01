@@ -3,10 +3,12 @@ title: 银松镇
 status:
   - 正在玩
 gameMetadata:
-  platforms: []
-  selectedPlatforms: []
+  platforms:
+    - Nintendo Switch 2
+  selectedPlatforms:
+    - Nintendo Switch 2
   localizedName: ''
-  updatedAt: 2026-11-14T00:55:14.848Z
+  updatedAt: 2026-12-01T03:00:47.049Z
   genres:
     - Action
   releaseDate: 2026-10-08
@@ -29,10 +31,14 @@ gameMetadata:
     description: rawg
     genres: rawg
     originalName: rawg
+    platforms: manual
     releaseDate: rawg
+    selectedPlatforms: manual
     title: rawg
   manualFields:
     - cover
+    - platforms
+    - selectedPlatforms
 summary:
   method: translate
   model: gemini-3.5-flash-lite

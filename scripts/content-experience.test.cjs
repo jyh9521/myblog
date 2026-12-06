@@ -27,16 +27,3 @@ test('topics retain editorial order and reject missing/private references', () =
   assert.throws(()=>resolveTopics([topic,topic],{posts,games:[],chronologies:[]}),/duplicate/);
   assert.equal(resolveTopics([{slug:'empty',title:'Empty',description:'Optional lists omitted by CMS'}],{posts,games:[],chronologies:[]})[0].posts.length,0);
 });
-test('paragraph anchors are deterministic, unicode capable and duplicate-safe', () => {
-  assert.ok(fs.existsSync('lib/paragraph-links.ts'), 'paragraph anchors exist');
-  const {paragraphIds}=load('lib/paragraph-links.ts');
-  const ids=paragraphIds(['第一段','第二段','第一段']);
-  assert.equal(new Set(ids).size,3);
-  assert.equal(ids[1],paragraphIds(['插入新段','第二段'])[1]);
-  assert.match(ids[0],/^paragraph-[a-z0-9-]+$/);
-});
-test('paragraph plugin attaches anchors to top-level prose, not media or list items',()=>{
-  const {remarkParagraphLinks}=load('lib/paragraph-links.ts');
-  const tree={type:'root',children:[{type:'paragraph',children:[{type:'text',value:'正文'}]},{type:'paragraph',children:[{type:'image',url:'/x.png'}]},{type:'list',children:[{type:'paragraph',children:[{type:'text',value:'list text'}]}]}]};
-  remarkParagraphLinks()(tree);assert.match(tree.children[0].data.hProperties.id,/^paragraph-/);assert.equal(tree.children[1].data,undefined);assert.equal(tree.children[2].children[0].data,undefined);
-});

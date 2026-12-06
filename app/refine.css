@@ -1,16 +1,17 @@
 /* Visual refinement layer: calmer header, softer cards, editorial article page.
    Loaded last; `html` prefixes win over page-level stylesheets without !important. */
-:root{--card-radius:20px;--card-radius-sm:14px;--card-shadow:0 1px 2px rgb(16 24 40 / .04),0 6px 20px rgb(16 24 40 / .05);--card-shadow-hover:0 2px 4px rgb(16 24 40 / .05),0 14px 32px rgb(16 24 40 / .09)}
+:root{--brand:#e60012;--brand-soft:color-mix(in srgb,var(--brand) 8%,transparent);--card-radius:20px;--card-radius-sm:14px;--card-shadow:0 1px 2px rgb(16 24 40 / .04),0 6px 20px rgb(16 24 40 / .05);--card-shadow-hover:0 2px 4px rgb(16 24 40 / .05),0 14px 32px rgb(16 24 40 / .09)}
 :root[data-theme=dark]{--card-shadow:none;--card-shadow-hover:0 0 0 1px var(--line)}
 
 /* Header: neutral surface, red only as accent. */
-html .m3-site .site-header{background:color-mix(in srgb,var(--m3-base) 92%,transparent);color:var(--ink);border-bottom:1px solid var(--line);box-shadow:none}
+html .m3-site .site-header{background:color-mix(in srgb,var(--m3-base) 92%,transparent);color:var(--ink);border-top:3px solid var(--brand);border-bottom:1px solid var(--line);box-shadow:none}
 html .m3-site .site-header .brand{color:var(--ink)}
 html .m3-site .site-header .brand-dot{color:var(--red)}
-html .m3-site .site-header .brand-icon{border-color:var(--line)}
+html .m3-site .site-header .brand-icon{border-color:var(--brand)}
 html .m3-site .site-header nav a{color:var(--muted);font-weight:600}
-html .m3-site .site-header nav a:hover{color:var(--ink);background:transparent}
-html .m3-site .site-header nav a[aria-current=page]{color:var(--m3-primary);background:color-mix(in srgb,var(--m3-primary) 10%,transparent)}
+html .m3-site .site-header nav a:not([aria-current=page]):hover{color:var(--m3-primary);background:transparent}
+html .m3-site .site-header nav a[aria-current=page]{color:#fff;background:var(--brand)}
+:root[data-theme=dark] .m3-site .site-header nav a[aria-current=page]{color:#fff;background:var(--brand)}
 html .m3-site .site-header .theme-toggle,html .m3-site .site-header nav .site-search-trigger{border-color:var(--line);color:var(--ink);background:transparent}
 html .m3-site .site-header .theme-toggle:hover,html .m3-site .site-header nav .site-search-trigger:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
 html .m3-site .site-header :is(a,button):focus-visible{outline-color:var(--m3-focus)}
@@ -23,8 +24,8 @@ html .m3-site .post-card .post-visual{border-radius:var(--card-radius-sm)}
 @media(hover:hover){html .m3-site :is(.post-card,.related-card,.neighbor-card):hover{box-shadow:var(--card-shadow-hover)}}
 
 /* Topic chips: quiet outline, accent on hover. */
-html .m3-site .home-categories a{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
-html .m3-site .home-categories a:hover{color:var(--m3-primary);border-color:color-mix(in srgb,var(--m3-primary) 45%,var(--line))}
+html .m3-site .home-categories a{background:var(--brand-soft);color:var(--m3-primary);border:1px solid color-mix(in srgb,var(--m3-primary) 22%,transparent);font-weight:600}
+html .m3-site .home-categories a:hover{color:#fff;background:var(--brand);border-color:var(--brand)}
 
 /* Article page: editorial layout on a plain surface instead of nested cards. */
 html .article-shell:has(> .article){background:var(--m3-base)}
@@ -46,3 +47,21 @@ html .article-shell > .article .article-actions span{letter-spacing:.08em}
 :root[data-theme=dark] .visual-1 .visual-placeholder{background:linear-gradient(135deg,#352a17,#3a1c22 60%,#2a2036)}
 :root[data-theme=dark] .visual-2 .visual-placeholder{background:linear-gradient(135deg,#1c2433,#1d2e28 55%,#352a17)}
 :root[data-theme=dark] .visual-placeholder small{color:#ffb3b5}
+
+/* Brand accents: red stays present in details rather than large fills. */
+html .m3-site .home-intro{position:relative;margin:12px 0 24px;padding:36px clamp(20px,4vw,40px);border-radius:var(--card-radius);background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--brand) 16%,transparent),transparent 55%),radial-gradient(90% 120% at 100% 100%,color-mix(in srgb,#ff8a3d 12%,transparent),transparent 60%),var(--m3-base);border:1px solid color-mix(in srgb,var(--brand) 14%,var(--line));overflow:hidden}
+html .m3-site .home-intro h1{font-size:clamp(24px,2.8vw,34px)}
+html .m3-site .home-intro::after{content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:28px solid color-mix(in srgb,var(--brand) 10%,transparent);pointer-events:none}
+html .m3-site :is(.home-section-heading,.home-feed-heading) h2{display:flex;align-items:center;gap:10px}
+html .m3-site :is(.home-section-heading,.home-feed-heading) h2::before{content:'';width:4px;height:1em;border-radius:2px;background:var(--brand);flex:none}
+@media(hover:hover){
+  html .m3-site :is(.post-card,.related-card,.neighbor-card):hover{border-color:color-mix(in srgb,var(--brand) 35%,var(--line))}
+  html .m3-site :is(.post-card,.related-card,.neighbor-card):hover :is(h3,strong){color:var(--m3-primary)}
+  html .m3-site .home-update-link:hover h3{color:var(--m3-primary)}
+}
+html .m3-site :is(.post-card h3,.related-card strong,.neighbor-card strong,.home-update-link h3){transition:color var(--motion-duration-medium) var(--motion-ease-standard)}
+html .article-shell > .article .article-header{border-bottom:0;background:linear-gradient(var(--brand),var(--brand)) left bottom/72px 3px no-repeat}
+html .m3-site .site-footer{border-top:3px solid var(--brand)}
+::selection{background:color-mix(in srgb,var(--brand) 22%,transparent)}
+html[data-theme=dark] .m3-site .site-header{border-top-color:var(--brand);border-bottom-color:var(--line)}
+html[data-theme=dark] .m3-site .site-footer{border-top-color:var(--brand)}

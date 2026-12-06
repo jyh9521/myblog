@@ -44,7 +44,7 @@ test('empty content has no feature, updates, or feed', () => {
   assert.deepEqual(slugs(result.feed), []);
 });
 
-test('newest published article with a cover is not repeated in updates or feed', () => {
+test('newest published article with a cover is not repeated in updates or feed; feed lists the rest', () => {
   const posts = [
     post('recent-one', { date: '2026-11-25' }),
     post('latest-covered', { date: '2026-11-26' }),
@@ -55,7 +55,7 @@ test('newest published article with a cover is not repeated in updates or feed',
   const result = home().buildHomeContent(posts);
   assert.equal(result.featured, posts[1]);
   assert.deepEqual(slugs(result.updates), ['recent-one', 'recent-two', 'recent-three']);
-  assert.deepEqual(slugs(result.feed), ['older']);
+  assert.deepEqual(slugs(result.feed), ['recent-one', 'recent-two', 'recent-three', 'older']);
 });
 
 test('real update dates outrank publication dates and pinned order', () => {
@@ -68,7 +68,7 @@ test('real update dates outrank publication dates and pinned order', () => {
   ];
   const result = home().buildHomeContent(posts);
   assert.deepEqual(slugs(result.updates), ['maintained', 'new', 'third']);
-  assert.deepEqual(slugs(result.feed), ['pinned']);
+  assert.deepEqual(slugs(result.feed), ['maintained', 'new', 'third', 'pinned']);
 });
 
 test('few posts occupy only available groups without repetition', () => {
@@ -79,7 +79,7 @@ test('few posts occupy only available groups without repetition', () => {
   assert.equal(single.feed.length, 0);
   const pair = api.buildHomeContent([post('only'), post('second')]);
   assert.deepEqual(slugs(pair.updates), ['second']);
-  assert.equal(pair.feed.length, 0);
+  assert.deepEqual(slugs(pair.feed), ['second']);
 });
 
 test('all groups are deduplicated by slug even if the input repeats a post', () => {
@@ -89,7 +89,7 @@ test('all groups are deduplicated by slug even if the input repeats a post', () 
   const result = api.buildHomeContent([feature, update, feature, post('second'), update, post('third'), post('fourth')]);
   assert.equal(result.featured.slug, 'feature');
   assert.deepEqual(slugs(result.updates), ['fourth', 'second', 'third']);
-  assert.deepEqual(slugs(result.feed), ['update']);
+  assert.deepEqual(slugs(result.feed), ['fourth', 'second', 'third', 'update']);
 });
 
 test('date ties have deterministic slug order regardless of incoming pinned order', () => {
@@ -116,7 +116,7 @@ test('locked, hidden, and unusable-cover articles never become the latest covere
   const result = api.buildHomeContent(posts);
   assert.equal(result.featured.slug, 'fallback');
   assert.deepEqual(slugs(result.updates), ['locked', 'no-cover', 'missing-cover']);
-  assert.deepEqual(slugs(result.feed), ['unsafe-cover', 'older']);
+  assert.deepEqual(slugs(result.feed), ['locked', 'no-cover', 'missing-cover', 'unsafe-cover', 'older']);
   assert.ok(!JSON.stringify(result).includes('UNLISTED BODY'));
 });
 
@@ -137,14 +137,14 @@ test('public password listings survive without becoming the featured story', () 
   ]);
   assert.equal(result.featured, null);
   assert.deepEqual(slugs(result.updates), ['locked']);
-  assert.deepEqual(slugs(result.feed), []);
+  assert.deepEqual(slugs(result.feed), ['locked']);
 });
 
 test('no usable covers leaves all public listings available in updates and feed', () => {
   const result = home().buildHomeContent(['one', 'two', 'three', 'four'].map(slug => post(slug, { cover: '' })));
   assert.equal(result.featured, null);
   assert.deepEqual(slugs(result.updates), ['four', 'one', 'three']);
-  assert.deepEqual(slugs(result.feed), ['two']);
+  assert.deepEqual(slugs(result.feed), ['four', 'one', 'three', 'two']);
 });
 
 test('undated articles cannot be called the newest publication, even with a valid update date', () => {
@@ -157,7 +157,7 @@ test('undated articles cannot be called the newest publication, even with a vali
     const result = api.buildHomeContent([post('undated', dates)]);
     assert.equal(result.featured, null);
     assert.deepEqual(slugs(result.updates), ['undated']);
-    assert.deepEqual(slugs(result.feed), []);
+    assert.deepEqual(slugs(result.feed), ['undated']);
   }
 });
 

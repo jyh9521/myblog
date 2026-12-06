@@ -9,7 +9,7 @@ import PostRevision from './posts/post-revision';
 export default function Home() {
   const posts = getAllPosts();
   const { featured, updates, feed } = buildHomeContent(posts);
-  const listed = [...(featured ? [featured] : []), ...updates, ...feed];
+  const listed = [...(featured ? [featured] : []), ...feed];
   const topics = [...new Set(listed.flatMap(post => post.tags))].slice(0, 6);
   const games = getGames();
   const relatedSlugs = new Set([featured, ...updates].flatMap(post => post?.gameSlug ? [post.gameSlug] : []));

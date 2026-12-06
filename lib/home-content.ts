@@ -37,7 +37,7 @@ export function updateSummary(post: Post): string {
   return plainText(post.updateNote) || plainText(post.description) || '阅读全文，查看完整内容。';
 }
 
-/** Separate the newest covered article, three recent entries, and the remaining feed. */
+/** Pick the newest covered article, three recent entries, and a feed of every other article. */
 export function buildHomeContent(posts: readonly Post[]): HomeContent {
   const seen = new Set<string>();
   const listed = posts
@@ -54,5 +54,6 @@ export function buildHomeContent(posts: readonly Post[]): HomeContent {
     .filter(post => post.visibility === 'public' && validDate(post.date) && hasLocalAsset(post.cover))
     .sort((a, b) => validDate(b.date).localeCompare(validDate(a.date)) || a.slug.localeCompare(b.slug))[0] || null;
   const remaining = listed.filter(post => post.slug !== featured?.slug);
-  return { featured, updates: remaining.slice(0, 3), feed: remaining.slice(3) };
+  // The feed lists every article except the lead; recent updates are a changelog, not a partition.
+  return { featured, updates: remaining.slice(0, 3), feed: remaining };
 }

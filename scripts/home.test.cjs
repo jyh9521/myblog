@@ -59,7 +59,7 @@ test('single covered article leads the homepage once without a duplicate feed or
   assert.match(html, /href="\/posts\/\?tag=%E6%97%A5%E5%B8%B8"/);
 });
 
-test('homepage renders one latest covered article, three updates and a separate chronological feed', () => {
+test('homepage renders one latest covered article, three updates and a feed of every other article', () => {
   const html = renderHome([
     post('old-pinned', { title: '早期置顶文章', date: '2026-01-01', pinned: true }),
     post('newest', { title: '最新带图文章', date: '2026-11-26', description: '最新文章摘要' }),
@@ -69,10 +69,10 @@ test('homepage renders one latest covered article, three updates and a separate 
     post('older', { title: '较早的文章', date: '2026-11-23' }),
   ]);
   assert.match(html, /近期更新/);
-  assert.equal((html.match(/class="post-card"/g) || []).length, 2);
-  for (const title of ['早期置顶文章', '最新带图文章', '补丁维护记录', '第二篇新文章', '第三篇新文章', '较早的文章']) {
-    assert.equal((html.match(new RegExp(`>${title}<`, 'g')) || []).length, 1, `${title} is shown once`);
-  }
+  assert.equal((html.match(/class="post-card"/g) || []).length, 5);
+  assert.equal((html.match(/>最新带图文章</g) || []).length, 1, 'lead article is shown once');
+  for (const title of ['早期置顶文章', '较早的文章']) assert.equal((html.match(new RegExp(`>${title}<`, 'g')) || []).length, 1, `${title} is shown once`);
+  for (const title of ['补丁维护记录', '第二篇新文章', '第三篇新文章']) assert.equal((html.match(new RegExp(`>${title}<`, 'g')) || []).length, 2, `${title} is in updates and the feed`);
   assert.match(html, /修正字幕说明/);
   assert.ok(html.indexOf('补丁维护记录') < html.indexOf('第二篇新文章'));
   assert.ok(html.indexOf('第二篇新文章') < html.indexOf('第三篇新文章'));

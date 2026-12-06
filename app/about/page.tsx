@@ -9,7 +9,7 @@ import SocialWall from './social-wall';
 import GiscusComments from '../comments/giscus-comments';
 import { externalLinkProps } from '../../lib/external-links';
 
-export const metadata = { title: '关于我' };
+export const metadata = { title: '关于我', description: '伯翎飞云的个人介绍、社交账号与 GitHub 动态。', alternates: { canonical: '/about/' } };
 
 export default function About() {
   const source = fs.readFileSync(path.join(process.cwd(), 'content/about.md'), 'utf8');

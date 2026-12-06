@@ -19,10 +19,21 @@ export function homePostDate(post: Post): string {
   return updated > published ? updated : published;
 }
 
+/** Strip Markdown blockquote markers that authors use in front-matter descriptions. */
+export function stripQuoteMarkers(value: string): string {
+  return value.replace(/^[ \t]*(?:>[ \t]*)+/gm, '').trim();
+}
+
+const plainText = (value: string) => stripQuoteMarkers(value).replace(/\s+/g, ' ').trim();
+
+/** One-line description for metadata and feeds; protected articles never expose authored text. */
+export function plainDescription(post: Post): string {
+  return post.visibility === 'password' ? '这篇文章需要密码访问。' : plainText(post.description);
+}
+
 /** Listing summaries come from authored metadata, never the article body. */
 export function updateSummary(post: Post): string {
   if (post.visibility === 'password') return '这篇文章需要密码访问。';
-  const plainText = (value: string) => value.replace(/^[ \t]*(?:>[ \t]*)+/gm, '').replace(/\s+/g, ' ').trim();
   return plainText(post.updateNote) || plainText(post.description) || '阅读全文，查看完整内容。';
 }
 

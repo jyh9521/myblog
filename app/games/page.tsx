@@ -3,7 +3,7 @@ import GamingProfile from './gaming-profile';
 import GameSectionNav from './game-section-nav';
 import { getGames } from '../../lib/games';
 
-export const metadata = { title: '游戏档案' };
+export const metadata = { title: '游戏档案', description: '跨平台游戏收藏、游玩状态、平台版本与相关博客记录。', alternates: { canonical: '/games/' } };
 export default function GamesPage() {
   const games = getGames();
   return <main className="m3-archive">

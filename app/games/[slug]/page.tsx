@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getAllPosts } from '../../../lib/posts';
 import { getGame, getGames } from '../../../lib/games';
@@ -11,6 +12,14 @@ import { extractImages } from '../../posts/markdown-utils';
 import { withImageSize } from '../../../lib/article-image-size';
 
 export function generateStaticParams() { return getGames().map(game => ({ slug: game.slug })); }
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const game = getGame((await params).slug);
+  if (!game) return {};
+  const url = `/games/${game.slug}/`;
+  const description = game.summary.replace(/\s+/g, ' ').trim().slice(0, 160) || `${game.title}的游戏档案：平台、版本与游玩记录。`;
+  const image = game.metadata?.cover || undefined;
+  return { title: game.title, description, alternates: { canonical: url }, openGraph: { title: game.title, description, url, images: image ? [image] : undefined } };
+}
 export default async function GamePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const game = getGame(slug);

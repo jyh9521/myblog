@@ -45,7 +45,7 @@ html { scrollbar-gutter:stable; }
 .m3-site .post-card:hover img { transform:scale(1.025); }
 .m3-site .visual-arrow { transition:rotate var(--motion-spring-duration) var(--motion-control-ease); }
 @media(hover:hover) and (pointer:fine) { .post-card:hover .visual-arrow { rotate:8deg; } }
-.m3-site .site-header nav a[aria-current=page] { background:#3b000023; }
+.m3-site .site-header nav a[aria-current=page] { background:rgb(255 255 255 / .18); }
 .archive-search { transition:border-color var(--motion-duration-short) var(--motion-ease-standard),box-shadow var(--motion-duration-short) var(--motion-ease-standard); }
 .archive-search:focus-within { border-color:var(--m3-primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--m3-primary) 12%,transparent); }
 .theme-toggle { transition:rotate var(--motion-spring-duration) var(--motion-control-ease) !important; }

@@ -15,8 +15,9 @@ import './content-experience.css';
 
 export const metadata: Metadata = {
   title: { default: "伯翎飞云的博客", template: "%s | 伯翎飞云的博客" },
-  description: '个人博客', metadataBase: new URL('https://blog.blfy.cc'),
-  alternates: { types: { 'application/rss+xml': '/feed.xml' } }
+  description: '伯翎飞云的个人博客：游戏汉化补丁、游戏档案、系列时间线与开发记录。', metadataBase: new URL('https://blog.blfy.cc'),
+  alternates: { types: { 'application/rss+xml': '/feed.xml' } },
+  openGraph: { type: 'website', siteName: '伯翎飞云的博客', locale: 'zh_CN', images: ['/avatar.jpg'] }
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

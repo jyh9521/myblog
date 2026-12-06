@@ -2,7 +2,7 @@ import ArchiveSearch from './archive-search';
 import { getAllPosts } from '../../lib/posts';
 import { RandomPostButton } from '../site-enhancements';
 
-export const metadata = { title: '文章' };
+export const metadata = { title: '文章', description: '全部文章：游戏汉化补丁、工具与开发记录。', alternates: { canonical: '/posts/' } };
 
 export default function PostsPage() {
   const posts = getAllPosts();

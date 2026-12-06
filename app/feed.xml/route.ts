@@ -1,4 +1,5 @@
 import { getAllPosts } from '../../lib/posts';
+import { plainDescription } from '../../lib/home-content';
 
 export const dynamic = 'force-static';
 const origin = 'https://blog.blfy.cc';
@@ -11,7 +12,7 @@ export async function GET() {
       <link>${origin}/posts/${post.slug}/</link>
       <guid isPermaLink="true">${origin}/posts/${post.slug}/</guid>
       <pubDate>${new Date(post.updatedAt || post.date).toUTCString()}</pubDate>
-      <description>${escapeXml(post.description || post.body.slice(0, 500))}</description>
+      <description>${escapeXml(plainDescription(post) || (post.visibility === 'public' ? post.body.slice(0, 500) : ''))}</description>
       ${post.tags.map(tag => `<category>${escapeXml(tag)}</category>`).join('\n      ')}
     </item>`).join('\n');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

@@ -10,6 +10,7 @@ import GiscusComments from '../../comments/giscus-comments';
 import { withImageSize } from '../../../lib/article-image-size';
 import PostRevision from '../post-revision';
 import { patchSections } from '../../../lib/post-revision';
+import { plainDescription, stripQuoteMarkers } from '../../../lib/home-content';
 
 export function generateStaticParams() {
   return getAllPosts({ includeUnlisted: true }).map(post => ({ slug: post.slug }));
@@ -17,7 +18,16 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const post = getPost((await params).slug);
-  return { title: post?.title, robots: post?.visibility === 'public' ? { index: true, follow: true } : { index: false, follow: false } };
+  if (!post) return {};
+  const url = `/posts/${post.slug}/`;
+  const description = plainDescription(post) || undefined;
+  const image = post.visibility === 'public' && hasLocalAsset(post.cover) ? post.cover : undefined;
+  return {
+    title: post.title, description, alternates: { canonical: url },
+    openGraph: { type: 'article', title: post.title, description, url, publishedTime: post.date, modifiedTime: post.updatedAt || undefined, tags: post.tags, images: image ? [image] : undefined },
+    twitter: { card: image ? 'summary_large_image' : 'summary', title: post.title, description, images: image ? [image] : undefined },
+    robots: post.visibility === 'public' ? { index: true, follow: true } : { index: false, follow: false }
+  };
 }
 
 export default async function Post({ params }: { params: Promise<{ slug: string }> }) {
@@ -37,11 +47,11 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
   const games = getGames();
   return <main className="article-shell">
     <div className="container article">
-      <Link className="back" href="/">← 返回文章列表</Link>
+      <Link className="back" href="/posts/">← 返回文章列表</Link>
       <header className="article-header">
         <div className="post-meta"><PostRevision date={post.date} updatedAt={post.updatedAt} /><span className="meta-line" />{post.tags.length ? post.tags.map(tag => <Link className="tag-link" key={tag} href={`/posts/?tag=${encodeURIComponent(tag)}`}>{tag}</Link>) : '博客'}</div>
         <h1>{post.title}</h1>
-        {post.description && <p className="intro">{post.description}</p>}
+        {post.description && <p className="intro">{stripQuoteMarkers(post.description)}</p>}
         {post.updateNote && <p className="update-note">更新说明：{post.updateNote}</p>}
         {post.gameSlug && <Link className="game-reference" href={`/games/${post.gameSlug}/`}>🎮 查看游戏档案与时间线 ↗</Link>}
       </header>

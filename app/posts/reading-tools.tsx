@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import MotionDialog from '../motion-dialog';
 import { clampReadingPreferences, readReadingPosition, readReadingPreferences, removeReadingPosition, shouldOfferReadingResume, writeReadingPosition, writeReadingPreferences, type ReadingPosition, type ReadingPreferences } from '../../lib/reading-state';
 import type { HeadingItem } from './markdown-utils';
@@ -12,8 +12,8 @@ if (typeof window !== 'undefined') window.addEventListener('popstate', () => { h
 const fontSizes = [17, 19, 21], lineSpacings = [1.7, 1.95, 2.2];
 function storage() { try { return window.localStorage; } catch { return null; } }
 
-export default function ReadingTools({ bodyRef, readingKey, textLength, headings, activeHeading }: {
-  bodyRef: RefObject<HTMLDivElement>; readingKey?: string; textLength: number; headings: HeadingItem[]; activeHeading: string;
+export default function ReadingTools({ bodyRef, readingKey, textLength, headings, activeHeading, actions }: {
+  bodyRef: RefObject<HTMLDivElement>; readingKey?: string; textLength: number; headings: HeadingItem[]; activeHeading: string; actions?: ReactNode;
 }) {
   const [preferences, setPreferences] = useState<ReadingPreferences>(() => clampReadingPreferences(null));
   const latestPreferences = useRef(preferences); latestPreferences.current = preferences;
@@ -132,7 +132,7 @@ export default function ReadingTools({ bodyRef, readingKey, textLength, headings
   }
 
   return <>
-    <div className={styles.tools}><button type="button" className={styles.settingsButton} aria-label="打开阅读偏好" aria-haspopup="dialog" onClick={openSettings}><span aria-hidden="true">Aa</span> 阅读偏好</button></div>
+    <div className={styles.tools}>{actions}<button type="button" className={styles.settingsButton} aria-label="打开阅读偏好" aria-haspopup="dialog" onClick={openSettings}><span aria-hidden="true">Aa</span> 阅读偏好</button></div>
     {resume && <aside className={styles.resume} aria-label="继续阅读提示"><p>上次读到约 {Math.round(resume.progress * 100)}%，要继续阅读吗？</p><div><button type="button" onClick={continueReading}>继续上次阅读</button><button type="button" onClick={() => setResume(null)}>从头阅读</button></div></aside>}
     {inArticle && <div className={styles.floating} aria-label="阅读工具">
       {headings.length > 0 && <button ref={tocOpener} type="button" aria-haspopup="dialog" aria-expanded={tocOpen} onClick={() => setTocOpen(true)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>目录</button>}

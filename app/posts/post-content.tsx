@@ -95,8 +95,7 @@ export default function PostContent({ body, title, headings, images, games, cove
       <span data-motion-cover={coverMotionId} className="article-cover-viewport"><RetryableImage key={cover.src} src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} imageRef={coverRef} imageClass="cover cover-parallax" lazy={false} onOpen={event => openImage(0, event)} label={`放大封面图片：${cover.caption}`} /></span><span className="article-image-caption">{cover.caption}</span>
     </span>}
     <div className={compact ? "article-content article-content-compact" : "article-content"}>
-      {!compact && <div className="article-actions"><span>阅读文章</span><ShareButton title={title} /></div>}
-      {!compact && <ReadingTools bodyRef={readingBody} readingKey={readingKey} textLength={body.length} headings={headings} activeHeading={activeHeading} />}
+      {!compact && <ReadingTools bodyRef={readingBody} readingKey={readingKey} textLength={body.length} headings={headings} activeHeading={activeHeading} actions={<div className="article-actions"><span>阅读文章</span><ShareButton title={title} /></div>} />}
       {!compact && headings.length > 0 && <nav className={`post-toc${tocOpen ? ' is-open' : ''}`} aria-label="文章目录">
         <button className="toc-toggle" type="button" aria-expanded={tocOpen} onClick={() => setTocOpen(open => !open)}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg><span>文章目录</span>

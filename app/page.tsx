@@ -41,7 +41,7 @@ export default function Home() {
       <nav className="home-categories" aria-label="按主题浏览文章">{topics.map(tag => <Link key={tag} href={`/posts/?tag=${encodeURIComponent(tag)}`}>{tag}</Link>)}</nav>
       {feed.length > 0 ? <div className="post-grid">{feed.map((post, index) => <article key={post.slug} className="post-card">
         <Link className={`post-visual visual-${index % 3}`} href={`/posts/${post.slug}/`} aria-label={`阅读：${post.title}`}>
-          {hasLocalAsset(post.cover) ? <img data-motion-cover={post.slug} src={post.cover} alt="" width={600} height={340} loading="lazy" /> : <span className="visual-mark" aria-hidden="true">✦</span>}
+          {hasLocalAsset(post.cover) ? <img data-motion-cover={post.slug} src={post.cover} alt="" width={600} height={340} loading="lazy" /> : <span className="visual-placeholder" aria-hidden="true"><small>{post.tags[0] || '文章'}</small><strong>{post.title}</strong></span>}
           <span className="visual-arrow" aria-hidden="true">↗</span>
         </Link>
         <div className="home-card-copy"><div className="post-meta"><PostRevision date={post.date} updatedAt={post.updatedAt} />{post.visibility === 'password' ? <span>密码访问</span> : post.tags[0] && <span>{post.tags[0]}</span>}</div>

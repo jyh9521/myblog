@@ -32,6 +32,7 @@ test('shared article renderer supports compact timeline formats, line breaks and
       if (name.startsWith('.')) {
         const full = path.resolve(path.dirname(file), name);
         if (['game-frames', 'compare-markdown', 'markdown-utils', 'external-links'].includes(path.basename(full))) return load(full + '.ts');
+        if (name === './reading-tools') return { __esModule: true, default: ({ actions }) => actions ?? null };
         if (name === './retryable-image') return { __esModule: true, default: ({ src, alt }) => React.createElement('img', { src, alt }) };
         return { __esModule: true, default: () => null, ReadingProgress: () => React.createElement('progress'), ShareButton: () => null };
       }

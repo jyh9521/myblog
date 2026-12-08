@@ -65,3 +65,46 @@ html .m3-site .site-footer{border-top:3px solid var(--brand)}
 ::selection{background:color-mix(in srgb,var(--brand) 22%,transparent)}
 html[data-theme=dark] .m3-site .site-header{border-top-color:var(--brand);border-bottom-color:var(--line)}
 html[data-theme=dark] .m3-site .site-footer{border-top-color:var(--brand)}
+
+/* Site-wide: every page intro uses the home intro banner. */
+html .m3-site .m3-archive{--archive-bg:var(--surface)}
+html .m3-site .m3-archive-banner{background:transparent;border:0;padding-top:12px}
+html .m3-site :is(.archive-page>.section-title,.topic-page>header,.site-search-page>header,.timeline-directory-title,.chronicle-title,.about-card,.m3-archive-banner>.container){position:relative;max-width:none;margin-block:12px 28px;padding:36px clamp(20px,4vw,40px);border-radius:var(--card-radius);background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--brand) 16%,transparent),transparent 55%),radial-gradient(90% 120% at 100% 100%,color-mix(in srgb,#ff8a3d 12%,transparent),transparent 60%),var(--m3-base);border:1px solid color-mix(in srgb,var(--brand) 14%,var(--line));box-shadow:none;overflow:hidden}
+html .m3-site .m3-archive-banner>.container{width:calc(100% - 56px);max-width:calc(1280px - 56px);margin:0 auto 28px}
+html .m3-site :is(.archive-page>.section-title,.topic-page>header,.site-search-page>header,.timeline-directory-title,.chronicle-title,.about-card,.m3-archive-banner>.container)::after{content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;border:28px solid color-mix(in srgb,var(--brand) 10%,transparent);pointer-events:none}
+html .m3-site :is(.archive-page>.section-title,.topic-page>header,.site-search-page>header,.timeline-directory-title,.chronicle-title,.about-card,.m3-archive-banner>.container)>*{position:relative;z-index:1}
+html .m3-site :is(.archive-page>.section-title,.topic-page>header,.site-search-page>header,.timeline-directory-title,.chronicle-title,.about-card,.m3-archive-banner>.container) h1{font-size:clamp(26px,3vw,36px);font-weight:700;line-height:1.3;letter-spacing:-.04em;margin:6px 0 8px}
+html .m3-site :is(.archive-page>.section-title,.topic-page>header,.site-search-page>header,.timeline-directory-title,.chronicle-title,.about-card,.m3-archive-banner>.container) :is(p,.timeline-directory-title>p:first-of-type){margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.7}
+html .m3-site :is(.archive-page>.section-title,.topic-page>header,.site-search-page>header,.timeline-directory-title,.chronicle-title,.about-card,.m3-archive-banner>.container) .section-kicker{margin:0;padding:0;border:0;color:var(--m3-primary);font-size:12px;font-weight:700;letter-spacing:.12em}
+html .m3-site .chronicle-title .chronicle-warning{margin-top:16px;color:var(--ink);background:color-mix(in srgb,var(--m3-base) 70%,transparent);border-radius:0 var(--card-radius-sm) var(--card-radius-sm) 0}
+html .m3-site .chronicle-title .chronicle-stats span{background:color-mix(in srgb,var(--m3-base) 80%,transparent);border:1px solid var(--line);border-radius:999px}
+html .m3-site .about-card .about-avatar{width:120px;height:120px;border-radius:var(--card-radius);box-shadow:var(--card-shadow)}
+html .m3-site .archive-page .random-post-button{box-shadow:none;border:1px solid var(--line);background:var(--m3-base)}
+@media(max-width:760px){html .m3-site .m3-archive-banner>.container{width:calc(100% - 36px)}html .m3-site :is(.archive-page>.section-title,.topic-page>header,.site-search-page>header,.timeline-directory-title,.chronicle-title,.about-card,.m3-archive-banner>.container){padding:24px 20px}}
+
+/* Section headings on inner pages: same size and red bar as the home sections. */
+html .m3-site main:not(:has(.home-content)) .section-title h2,html .m3-site :is(.topic-page section>h2,.game-detail section>h2){display:flex;align-items:center;gap:10px;font-size:clamp(21px,2.2vw,26px);font-weight:700;letter-spacing:-.03em;line-height:1.35}
+html .m3-site main:not(:has(.home-content)) .section-title h2::before,html .m3-site :is(.topic-page section>h2,.game-detail section>h2)::before{content:'';width:4px;height:1em;border-radius:2px;background:var(--brand);flex:none}
+
+/* Cards on inner pages: same radius, surface and shadow as the home cards. */
+html .m3-site :is(.topic-card,.social-link-card,.github-calendar-card,.gaming-profile-card,.game-shelf-item,.timeline-directory-card,.game-platform-card,.gaming-game-card,.game-filters,.empty-posts,.archive-empty,.site-search-field){border-radius:var(--card-radius);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);background:var(--m3-base);box-shadow:var(--card-shadow)}
+html .m3-site :is(.social-link-card,.gaming-game-card){border-radius:var(--card-radius-sm)}
+html .m3-site .topic-card{transition:box-shadow var(--motion-duration-medium) var(--motion-ease-standard),border-color var(--motion-duration-medium) var(--motion-ease-standard)}
+html .m3-site .topic-card h2{font-size:20px;font-weight:700;line-height:1.4}
+html .m3-site .topic-card :is(p,small){color:var(--muted);font-size:14px}
+html .m3-site :is(.topic-reading,.topic-links) a{text-decoration:none;font-weight:700}
+html .m3-site :is(.topic-card h2 a,.topic-reading a,.topic-links a){transition:color var(--motion-duration-medium) var(--motion-ease-standard)}
+html .m3-site .topic-reading li{padding:14px 18px;margin-bottom:10px;border-radius:var(--card-radius-sm);background:var(--m3-base);border:1px solid color-mix(in srgb,var(--line) 70%,transparent);list-style-position:inside}
+html .m3-site .topic-reading li>*{margin-block:4px}
+html .m3-site .topic-reading :is(p,small){color:var(--muted);font-size:14px}
+@media(hover:hover){
+  html .m3-site :is(.topic-card,.social-link-card,.game-shelf-item,.timeline-directory-card,.gaming-game-card,.topic-reading li):hover{box-shadow:var(--card-shadow-hover);border-color:color-mix(in srgb,var(--brand) 35%,var(--line))}
+  html .m3-site :is(.topic-card h2 a,.topic-reading a,.topic-links a,.game-shelf-title,.timeline-directory-card h2):hover{color:var(--m3-primary)}
+}
+
+/* Game dossier: editorial header like the article page. */
+html .m3-site .game-detail>.article-header{background:linear-gradient(var(--brand),var(--brand)) left bottom/72px 3px no-repeat;border:0;border-radius:0;box-shadow:none;padding:8px 0 28px}
+html .m3-site .game-detail>.article-header h1{font-size:clamp(30px,4.4vw,46px);font-weight:700;line-height:1.3;margin:18px 0 14px}
+
+/* 404: same heading scale as other pages. */
+html .m3-site .not-found h1{font-size:clamp(28px,4vw,40px);font-weight:700}

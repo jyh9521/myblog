@@ -4,10 +4,7 @@ status:
   - 已通关
 gameMetadata:
   platforms:
-    - PlayStation 5
-    - Xbox Series X|S
     - PlayStation 3
-    - PC
     - PlayStation 4
     - Xbox 360
     - Xbox One
@@ -15,53 +12,84 @@ gameMetadata:
     - PC
   developers:
     - Rockstar North
-    - Rockstar Games
-  screenshots:
-    - https://media.rawg.io/media/screenshots/f95/f9518b1d99210c0cae21fc09e95b4e31.jpg
-    - https://media.rawg.io/media/screenshots/a5c/a5c95ea539c87d5f538763e16e18fb99.jpg
-    - https://media.rawg.io/media/screenshots/a7e/a7e990bc574f4d34e03b5926361d1ee7.jpg
-    - https://media.rawg.io/media/screenshots/eb0/eb0a2c0de9194a635fc0cd04f5a29ae7.jpg
-    - https://media.rawg.io/media/screenshots/ec7/ec7f05fb82290fea9647b7879fe9a6bf.jpg
-    - https://media.rawg.io/media/screenshots/260/260559fbefce0b36c66ae5e280c7d774.jpg
-  updatedAt: 2026-11-23T02:36:52.112Z
+  updatedAt: 2026-12-15T04:01:40.460Z
   genres:
-    - Action
+    - Role-Playing
+    - Life Simulation
+    - Sandbox
   releaseDate: 2013-09-17
   publishers:
     - Rockstar Games
   cover: https://cdn2.steamgriddb.com/grid/af0a25e27510f77d97634a6bbe653b13.jpg
   title: Grand Theft Auto V
   sources:
-    rawg:
-      id: '3498'
-      slug: grand-theft-auto-v
-      url: https://rawg.io/games/3498
-  website: http://www.rockstargames.com/V/
-  id: rawg:3498
+    thegamesdb:
+      id: '7917'
+      url: https://thegamesdb.net/game.php?id=7917
+      versions:
+        - id: '7917'
+          platform: PlayStation 3
+          releaseDate: 2013-09-17
+        - id: '111423'
+          platform: PlayStation 3
+          releaseDate: 2013-09-17
+        - id: '128912'
+          platform: PlayStation 3
+          releaseDate: 2013-09-17
+        - id: '94363'
+          platform: PlayStation 3
+          releaseDate: 2013-10-10
+        - id: '20954'
+          platform: PlayStation 4
+          releaseDate: 2014-11-18
+        - id: '111649'
+          platform: PlayStation 4
+          releaseDate: 2014-11-18
+        - id: '13353'
+          platform: Xbox 360
+          releaseDate: 2013-09-17
+        - id: '20953'
+          platform: Xbox One
+          releaseDate: 2014-11-18
+        - id: '95475'
+          platform: Xbox One
+          releaseDate: 2014-11-18
+  id: thegamesdb:7917
   alternativeNames:
     - GTA 5
     - GTA V
-    - GTA5
-    - GTA5 Enhanced
-    - GTAV
-    - GTAVENHANCED
   originalName: Grand Theft Auto V
   fieldSources:
-    platforms: rawg
+    platforms: thegamesdb
     selectedPlatforms: manual
-    developers: rawg
-    screenshots: rawg
-    genres: rawg
-    releaseDate: rawg
-    publishers: rawg
+    developers: thegamesdb
+    genres: thegamesdb
+    releaseDate: thegamesdb
+    publishers: thegamesdb
     cover: steamgriddb
-    title: rawg
-    website: rawg
-    alternativeNames: rawg
-    originalName: rawg
+    title: thegamesdb
+    alternativeNames: thegamesdb
+    originalName: thegamesdb
   manualFields:
     - selectedPlatforms
     - cover
+summary:
+  method: translate
+  model: gemini-3.5-flash-lite
+  source:
+    edition: 'thegamesdb:7917:'
+    kind: overview
+    label: TheGamesDB
+    language: en
+    url: https://thegamesdb.net/game.php?id=7917
+  text: |-
+    洛圣都：是一座阳光普照的庞大大都市，里面挤满了励志大师、小明星和过气名人。这座曾让整个西方世界艳羡不已的城市，如今却在经济动荡和廉价真人秀的时代里挣扎求生。
+
+    在这场混乱中，三名截然不同的罪犯正盘算着各自的生存与成功之道：富兰克林（Franklin），一名曾混迹街头的帮派成员，如今正寻找真正的机遇和发财的大好机会；迈克尔（Michael），一名职业前罪犯，他的退休生活远没有想象中那么美好；以及崔佛（Trevor），一个被下一票大买卖驱使的暴力狂。在走投无路之下，这个团伙决定铤而走险，策划并实施一系列惊心动魄的危险劫案，以此来彻底改变他们的一生。
+
+    作为有史以来最大、最具动态感且最多元化的开放世界，侠盗猎车手V将剧情叙事与游戏玩法以全新方式结合在一起，玩家可以在游戏的三个主角的生活中反复切换，体验交织在一起的精彩故事。
+
+    这款开创性系列的各大经典标志悉数回归，包括令人惊叹的细节刻画，以及侠盗猎车手对现代文化的黑色幽默解构，同时还带来了全新的、雄心勃勃的开放世界多人游戏体验。
 screenshotGallery:
   enabled: true
   folder: Game Dossiers/grand-theft-auto-v

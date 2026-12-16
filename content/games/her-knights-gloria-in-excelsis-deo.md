@@ -51,6 +51,6 @@ summary: |-
 manual:
   availabilityStatus: physical-only
 events:
-  - date: 2026-11-15
+  - date: 2026-12-02
     title: 开始汉化工作
 ---

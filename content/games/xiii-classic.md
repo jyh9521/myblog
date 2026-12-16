@@ -1,7 +1,7 @@
 ---
 title: 杀手XIII
 status:
-  - 考虑制作补丁
+  - 正在制作补丁
 gameMetadata:
   platforms:
     - GameCube
@@ -94,4 +94,7 @@ hltb:
     updatedAt: 2026-10-09T01:38:01.486Z
   title: XIII
   url: https://howlongtobeat.com/game/11413
+events:
+  - date: 2026-12-14
+    title: 开始汉化工作
 ---

@@ -1,7 +1,7 @@
 ---
 title: 符文：经典版
 status:
-  - 考虑制作补丁
+  - 想玩
 gameMetadata:
   platforms:
     - PC

@@ -77,7 +77,7 @@ summary:
 manual:
   availabilityStatus: available
   officialStores:
-    - name: Stem
+    - name: Steam
       note: ''
       region: ''
       url: https://store.steampowered.com/app/292390/

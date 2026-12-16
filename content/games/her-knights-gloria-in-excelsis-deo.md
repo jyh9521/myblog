@@ -1,7 +1,7 @@
 ---
 title: 她的骑士团：荣耀归于至高之神
 status:
-  - 考虑制作补丁
+  - 正在制作补丁
 gameMetadata:
   platforms:
     - PC
@@ -50,4 +50,7 @@ summary: |-
   2005年版本在原作基础上进一步扩充了剧情事件与世界观，重新绘制人物立绘、改编游戏配乐，并邀请11名韩国配音演员参与录制，同时对游戏引擎和战斗系统进行了改进，被定位为系列的完整版本。
 manual:
   availabilityStatus: physical-only
+events:
+  - date: 2026-11-15
+    title: 开始汉化工作
 ---

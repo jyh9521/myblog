@@ -1,5 +1,5 @@
 ---
-title: 杀手XIII
+title: XIII
 status:
   - 正在制作补丁
 gameMetadata:
@@ -97,4 +97,6 @@ hltb:
 events:
   - date: 2026-12-14
     title: 开始汉化工作
+  - date: 2026-12-17
+    title: 开始测试汉化
 ---

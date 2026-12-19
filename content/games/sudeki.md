@@ -112,4 +112,9 @@ hltb:
 events:
   - date: 2026-12-18
     title: 开始汉化工作
+projects:
+  - url: https://github.com/jyh9521/Sudeki-Fix
+    type: 现代化补丁
+  - url: https://github.com/jyh9521/Sudeki-CN
+    type: 汉化补丁
 ---

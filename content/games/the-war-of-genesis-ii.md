@@ -50,4 +50,7 @@ manual:
 events:
   - date: 2026-12-18
     title: 开始汉化工作
+projects:
+  - url: https://github.com/jyh9521/The-War-of-Genesis-2-CN
+    type: 汉化补丁
 ---

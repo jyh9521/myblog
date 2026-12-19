@@ -104,6 +104,7 @@ events:
     title: 已发布汉化补丁
 projects:
   - url: https://github.com/jyh9521/XIII-Classic-CN
+    name: 《XIII》简体中文汉化项目
     type: 汉化补丁
     releaseUrl: https://github.com/jyh9521/XIII-Classic-CN/releases
 ---

@@ -76,4 +76,7 @@ events:
     title: 开始汉化工作
   - date: 2026-12-19
     title: 开始测试汉化
+projects:
+  - url: https://github.com/jyh9521/Northern-Journey-CN
+    type: 汉化补丁
 ---

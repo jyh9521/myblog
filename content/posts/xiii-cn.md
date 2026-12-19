@@ -11,6 +11,8 @@ tags:
   - 汉化
   - 游戏
 pinned: false
+updatedAt: 2026-12-19
+updateNote: 修复脚步声贴图消失的问题。
 gameSlug: xiii-classic
 ---
 

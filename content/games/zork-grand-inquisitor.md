@@ -11,6 +11,7 @@ gameMetadata:
   genres:
     - Adventure
   releaseDate: 1997-10-31
+  cover: https://cdn2.steamgriddb.com/grid/7440107dd1103351e1c1ef647f404655.png
   title: Zork Grand Inquisitor
   sources:
     thegamesdb:
@@ -19,6 +20,7 @@ gameMetadata:
   id: thegamesdb:19883
   originalName: Zork Grand Inquisitor
   fieldSources:
+    cover: steamgriddb
     genres: thegamesdb
     originalName: thegamesdb
     platforms: thegamesdb
@@ -27,6 +29,7 @@ gameMetadata:
     title: thegamesdb
   manualFields:
     - selectedPlatforms
+    - cover
 summary:
   method: translate
   model: gemini-3.5-flash-lite

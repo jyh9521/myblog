@@ -55,4 +55,11 @@ summary:
     language: en
     url: https://thegamesdb.net/game.php?id=4569
   text: 故事围绕艾伦（Alan）的儿子杰特罗（“杰特”，Jet）·布拉德利展开。电影事件发生后，ENCOM已被一家名为“未来控制工业”（fCon）的公司收购。在与父亲通话时，父亲不幸遭到绑架，随后杰特被艾伦的人工智能计算机系统Ma3a数字化，以协助她对抗索恩（Thorne）——一名被不当数字化进电脑的fCon高管，如今他正化作如病毒般在系统中蔓延的腐化源头。杰特很快被系统安全控制程序Kernel误认为（并当成）了腐化源头并遭到逮捕。
+manual:
+  availabilityStatus: available
+  officialStores:
+    - name: Steam
+      note: ''
+      region: ''
+      url: https://store.steampowered.com/app/327740/
 ---

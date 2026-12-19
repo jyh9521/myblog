@@ -114,7 +114,9 @@ events:
     title: 开始汉化工作
 projects:
   - url: https://github.com/jyh9521/Sudeki-Fix
+    name: 《魔幻战士》（Sudeki）综合增强修复
     type: 现代化补丁
   - url: https://github.com/jyh9521/Sudeki-CN
+    name: 《魔幻战士》（Sudeki）简体中文汉化项目
     type: 汉化补丁
 ---

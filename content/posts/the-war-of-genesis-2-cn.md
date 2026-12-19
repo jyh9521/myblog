@@ -7,6 +7,7 @@ tags:
   - 汉化
   - 游戏
 pinned: false
+gameSlug: the-war-of-genesis-ii
 ---
 
 工作中……

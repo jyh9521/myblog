@@ -52,5 +52,6 @@ events:
     title: 开始汉化工作
 projects:
   - url: https://github.com/jyh9521/The-War-of-Genesis-2-CN
+    name: 《创世纪战2》（The War of Genesis 2）简体中文汉化项目
     type: 汉化补丁
 ---

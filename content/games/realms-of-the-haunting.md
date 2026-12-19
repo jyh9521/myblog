@@ -97,5 +97,6 @@ events:
     title: 开始汉化工作
 projects:
   - url: https://github.com/jyh9521/Realms-of-the-Haunting-CN
+    name: 《幽魂之境》（Realms of the Haunting）简体中文汉化项目
     type: 汉化补丁
 ---

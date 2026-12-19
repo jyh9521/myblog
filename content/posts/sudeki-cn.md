@@ -7,6 +7,7 @@ tags:
   - 汉化
   - 游戏
 pinned: false
+gameSlug: sudeki
 ---
 
 工作中……

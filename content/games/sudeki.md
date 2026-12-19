@@ -109,4 +109,7 @@ hltb:
     updatedAt: 2026-10-09T01:28:01.554Z
   title: Sudeki
   url: https://howlongtobeat.com/game/9297
+events:
+  - date: 2026-12-18
+    title: 开始汉化工作
 ---

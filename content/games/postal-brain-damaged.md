@@ -90,6 +90,7 @@ hltb:
   url: https://howlongtobeat.com/game/98503
 projects:
   - url: https://github.com/jyh9521/POSTAL-Brain-Damaged-CN
+    name: '《夺命邮差：脑损伤》（POSTAL: Brain Damaged）简体中文汉化项目'
     type: 汉化补丁
     releaseUrl: https://github.com/jyh9521/POSTAL-Brain-Damaged-CN/releases
 ---

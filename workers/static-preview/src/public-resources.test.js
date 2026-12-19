@@ -194,3 +194,29 @@ test('paginated reference scan builds commit cache and delete reuses it without 
   const ok=await resourceAdminRoute(req('/ns/api/resources/delete','POST',{key:'unused.pdf',sha256:'b'.repeat(64),commit:SHA}),e,{},accounts,multiGithub);
   assert.equal(ok.status,200);assert.equal(graphqlCalls,2);
 });
+
+test('reference scan preserves apostrophes in filenames and image upload auto-corrects mismatched image extension',async()=>{
+  const e=env();
+  const webp=new TextEncoder().encode('RIFF\x10\x00\x00\x00WEBPVP8 ');
+  const up=await resourceAdminRoute(req('/ns/api/resources/upload?name=cover.png','PUT',webp),e,{},accounts);
+  assert.equal(up.status,200);
+  const uploaded=await up.json();
+  assert.equal(uploaded.contentType,'image/webp');
+  assert.ok(uploaded.key.endsWith('/cover.webp'));
+  const jpg=Uint8Array.from([255,216,255,224,0,16]);
+  const up2=await resourceAdminRoute(req('/ns/api/resources/upload?name='+encodeURIComponent("DIRECTOR'S CUT_20250412.png"),'PUT',jpg),e,{},accounts);
+  assert.equal(up2.status,200);
+  const uploaded2=await up2.json();
+  assert.equal(uploaded2.contentType,'image/jpeg');
+  assert.ok(uploaded2.key.endsWith("/DIRECTOR'S CUT_20250412.jpg"));
+  const gh=async(url)=>{
+    if(url.includes('/git/ref/heads/'))return Response.json({object:{sha:SHA}});
+    if(url.includes('/git/trees/'))return Response.json({truncated:false,tree:[{type:'blob',path:'content/games/ds.md'}]});
+    if(url==='https://api.github.com/graphql')return Response.json({data:{repository:{b0:{text:`- ${uploaded2.path}\n`,isBinary:false,byteSize:200}}}});
+    throw Error('Unexpected '+url);
+  };
+  const scan=await resourceAdminRoute(req('/ns/api/resources/references?paged=1&limit=10'),e,{},accounts,gh);
+  const scanData=await scan.json();
+  assert.equal(scanData.done,true);
+  assert.ok(scanData.index.refs['/uploads/'+uploaded2.key],'apostrophe path must be indexed as referenced');
+});

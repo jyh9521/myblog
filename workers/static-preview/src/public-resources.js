@@ -152,6 +152,16 @@ export async function resourceCatalog(env,folderState) {
   const layout=folderLayout(files,state);
   return {schema:1,storage:'r2',generatedAt:new Date().toISOString(),folderRevision:revision,folders:layout.folders,files:layout.files};
 }
+const IMAGE_EXTS=new Set(['png','jpg','jpeg','gif','webp','avif']);
+function detectImageExtension(bytes) {
+  if(bytes.length>=4&&bytes[0]===137&&bytes[1]===80&&bytes[2]===78&&bytes[3]===71)return 'png';
+  if(bytes.length>=3&&bytes[0]===255&&bytes[1]===216&&bytes[2]===255)return 'jpg';
+  const start=new TextDecoder().decode(bytes.slice(0,16));
+  if(/^GIF8[79]a/.test(start))return 'gif';
+  if(start.startsWith('RIFF')&&start.slice(8,12)==='WEBP')return 'webp';
+  if(start.slice(4,8)==='ftyp'&&/avif|avis/.test(start.slice(8)))return 'avif';
+  return null;
+}
 function fileSignature(bytes,extension) {
   const start=new TextDecoder().decode(bytes.slice(0,16));
   if(extension==='pdf')return start.startsWith('%PDF-');
@@ -173,7 +183,7 @@ async function authenticated(request,env,accounts,ctx) {
   const probe=new Request(url,{headers:{Cookie:request.headers.get('Cookie')||''}});
   const response=await accounts.fetch(probe,env,ctx);return response.status===200;
 }
-const UPLOAD_REF_RE=/\/uploads\/[^\s"'()<>\[\]\\]+/g;
+const UPLOAD_REF_RE=/\/uploads\/[^\s"()<>\[\]\\]+/g;
 const EXT_END_RE=/\.(?:png|jpe?g|gif|webp|avif|pdf|mp3|mp4|ogg|wav|zip|gz|txt)(?=[\s"'()<>\[\]\\?#]|$)/gi;
 function decodePercent(value) {
   if(!value.includes('%'))return value;
@@ -187,7 +197,7 @@ function extractReferenceTokens(raw) {
   const seen=new Set();
   if(hasUpload){
     for(const match of text.matchAll(UPLOAD_REF_RE)){
-      const tok=decodePercent(match[0]).replace(/[?#].*$/,'');
+      const tok=decodePercent(match[0]).replace(/[?#].*$/,'').replace(/'+$/,'');
       if(!tok)continue;
       seen.add(tok);
       const slash=tok.lastIndexOf('/');
@@ -198,8 +208,11 @@ function extractReferenceTokens(raw) {
   EXT_END_RE.lastIndex=0;
   for(const match of decoded.matchAll(EXT_END_RE)){
     let end=match.index+match[0].length,start=match.index;
-    while(start>0){const ch=decoded.charCodeAt(start-1);if(ch<=32||ch===34||ch===39||ch===40||ch===41||ch===47||ch===60||ch===62||ch===91||ch===92||ch===93)break;start--;}
-    if(start<match.index)seen.add(decoded.slice(start,end));
+    while(start>0){const ch=decoded.charCodeAt(start-1);if(ch<=32||ch===34||ch===40||ch===41||ch===47||ch===60||ch===62||ch===91||ch===92||ch===93)break;start--;}
+    if(start<match.index){
+      const tok=decoded.slice(start,end).replace(/^'+/,'');
+      if(tok)seen.add(tok);
+    }
   }
   return [...seen];
 }
@@ -227,7 +240,7 @@ async function scanReferenceBatch(env,fetcher,token,{commit:requestedCommit='',o
   const {repo,base,commit:headCommit}=await githubHead(env,fetcher,token);
   const commit=requestedCommit&&/^[a-f0-9]{40}$/.test(requestedCommit)?requestedCommit:headCommit;
   if(commit!==headCommit)throw Error('REFERENCE_SOURCE_CHANGED');
-  const cacheKey='.catalog/refs-'+commit+'.json';
+  const cacheKey='.catalog/refs-v2-'+commit+'.json';
   const cached=await env.PUBLIC_UPLOADS.get(cacheKey);
   if(cached?.body)return {commit,done:true,cached:true,index:await boundedJson(cached,8*1024*1024)};
   const treeResponse=await fetcher(base+'/git/trees/'+commit+'?recursive=1',{headers:{Authorization:'Bearer '+token,'User-Agent':'Blog-Resources'},signal:AbortSignal.timeout(20000)});
@@ -358,9 +371,19 @@ export async function resourceAdminRoute(request,env,ctx,accounts,fetcher=fetch)
       if(scoped&&!folder)return json({error:'INVALID_FOLDER'},400);
       if(!scoped&&target!==null){if(folder===null)return json({error:'INVALID_FOLDER'},400);folderSnapshot=await readFolderState(env);if(folder&&!folderSnapshot.state.folders.includes(folder)){const catalog=await resourceCatalog(env,folderSnapshot);if(!catalog.folders.includes(folder))return json({error:'FOLDER_NOT_FOUND'},409);}}
       if(Number(request.headers.get('Content-Length'))>MAX_UPLOAD)return json({error:'INPUT_TOO_LARGE'},413);
-      const name=String(url.searchParams.get('name')||'').normalize('NFC').replace(/[\\/:*?"<>|#\x00-\x1f\x7f]/g,'_').replace(/^\.+/,'_').slice(0,150),extension=name.split('.').pop().toLowerCase();
-      if(!types[extension]||!name||!name.includes('.'))return json({error:'INVALID_FILE_TYPE'},400);
-      const bytes=await readBounded(request.body,MAX_UPLOAD);if(!bytes.length||!fileSignature(bytes,extension))return json({error:'INVALID_FILE_TYPE'},400);
+      const cleanRaw=String(url.searchParams.get('name')||'').normalize('NFC').replace(/[\\/:*?"<>|#\x00-\x1f\x7f]/g,'_').replace(/^\.+/,'_');
+      const dot=cleanRaw.lastIndexOf('.');
+      let extension=dot>0?cleanRaw.slice(dot+1).toLowerCase():'';
+      let stem=dot>0?cleanRaw.slice(0,dot):cleanRaw;
+      if(!types[extension]||!stem)return json({error:'INVALID_FILE_TYPE'},400);
+      const bytes=await readBounded(request.body,MAX_UPLOAD);
+      if(!bytes.length)return json({error:'INVALID_FILE_TYPE'},400);
+      if(!fileSignature(bytes,extension)){
+        const detected=IMAGE_EXTS.has(extension)?detectImageExtension(bytes):null;
+        if(!detected)return json({error:'INVALID_FILE_TYPE'},400);
+        extension=detected;
+      }
+      const name=stem.slice(0,Math.max(1,150-extension.length-1))+'.'+extension;
       const digest=await crypto.subtle.digest('SHA-256',bytes),sha256=hex(digest);
       // A folder-specific key makes upload + initial placement one R2 write.
       // Identical files in different destinations never move an existing asset.
@@ -395,7 +418,7 @@ export async function resourceAdminRoute(request,env,ctx,accounts,fetcher=fetch)
         if(file.customMetadata.sha256!==input.sha256)return json({error:'RESOURCE_CHANGED'},409);
       }else{
         const token=request.headers.get('X-GitHub-Read-Token');
-        const [head,cachedIndexObj]=await Promise.all([env.PUBLIC_UPLOADS.head(key),env.PUBLIC_UPLOADS.get('.catalog/refs-'+input.commit+'.json')]);
+        const [head,cachedIndexObj]=await Promise.all([env.PUBLIC_UPLOADS.head(key),env.PUBLIC_UPLOADS.get('.catalog/refs-v2-'+input.commit+'.json')]);
         if(cachedIndexObj?.body){
           const {commit:headCommit}=await githubHead(env,fetcher,token);
           if(headCommit!==input.commit)return json({error:'REFERENCE_SOURCE_CHANGED'},409);

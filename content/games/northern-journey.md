@@ -78,5 +78,6 @@ events:
     title: 开始测试汉化
 projects:
   - url: https://github.com/jyh9521/Northern-Journey-CN
+    name: 《北方之旅》（Northern Journey）简体中文汉化项目
     type: 汉化补丁
 ---

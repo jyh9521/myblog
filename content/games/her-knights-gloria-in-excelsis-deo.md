@@ -53,4 +53,8 @@ manual:
 events:
   - date: 2026-12-02
     title: 开始汉化工作
+projects:
+  - url: https://github.com/jyh9521/Gloria-In-Excelsis-Deo-CN
+    type: 汉化补丁
+    releaseUrl: https://github.com/jyh9521/Gloria-In-Excelsis-Deo-CN/releases
 ---

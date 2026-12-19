@@ -1,7 +1,7 @@
 ---
 title: 北方之旅
 status:
-  - 考虑制作补丁
+  - 正在制作补丁
 gameMetadata:
   platforms:
     - PC
@@ -71,4 +71,9 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/1639790/
+events:
+  - date: 2026-12-19
+    title: 开始汉化工作
+  - date: 2026-12-19
+    title: 开始测试汉化
 ---

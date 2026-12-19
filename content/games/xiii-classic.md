@@ -102,4 +102,8 @@ events:
     title: 开始测试汉化
   - date: 2026-12-17
     title: 已发布汉化补丁
+projects:
+  - url: https://github.com/jyh9521/XIII-Classic-CN
+    type: 汉化补丁
+    releaseUrl: https://github.com/jyh9521/XIII-Classic-CN/releases
 ---

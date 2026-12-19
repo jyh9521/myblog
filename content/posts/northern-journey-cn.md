@@ -112,8 +112,8 @@ gameSlug: northern-journey
 
 ### **杀软误报说明**
 
-- \*\*纯汉化补丁（`Skog-WindowsNoEditor_P.pak`）\*\*仅包含游戏资源文件，不含任何 `.exe` 或 `.dll`，不会触发杀毒软件拦截。
-- \*\*地图系统（`NJMap`）与内置修改器（`NJTrainer`）\*\*基于开源框架 [RE-UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) 与自研 DX11 界面模块运行，包含 `dwmapi.dll`、`UE4SS.dll` 与 `nj_trainer_ui.dll` 三个未做商业代码签名的 DLL 文件，部分杀毒软件（如 Windows Defender、360 等）可能会因 DLL 代理加载或渲染挂钩特征将其误报为风险文件。
+- 纯汉化补丁（`Skog-WindowsNoEditor_P.pak`）仅包含游戏资源文件，不含任何 `.exe` 或 `.dll`，不会触发杀毒软件拦截。
+- 地图系统（`NJMap`）与内置修改器（`NJTrainer`）基于开源框架 [RE-UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) 与自研 DX11 界面模块运行，包含 `dwmapi.dll`、`UE4SS.dll` 与 `nj_trainer_ui.dll` 三个未做商业代码签名的 DLL 文件，部分杀毒软件（如 Windows Defender、360 等）可能会因 DLL 代理加载或渲染挂钩特征将其误报为风险文件。
 - 如果解压或启动时遇到误报拦截，可在安全软件隔离区中恢复并将游戏目录加入信任/白名单；若介意未签名 DLL，也可直接删除 `Skog\Binaries\Win64\dwmapi.dll` 与 `Skog\Binaries\Win64\ue4ss\`，仅保留纯汉化补丁。
 - 本项目全部工具脚本、Lua 模块与 C++ 界面源码均已在 [GitHub 仓库](https://github.com/jyh9521/Northern-Journey-CN) 完整开源，不放心的玩家可自行审查或本地编译。
 

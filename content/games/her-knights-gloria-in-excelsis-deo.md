@@ -55,6 +55,7 @@ events:
     title: 开始汉化工作
 projects:
   - url: https://github.com/jyh9521/Gloria-In-Excelsis-Deo-CN
+    name: '《她的骑士团：荣耀归于至高之神》（그녀의 기사단: Gloria in Excelsis Deo）简体中文汉化项目'
     type: 汉化补丁
     releaseUrl: https://github.com/jyh9521/Gloria-In-Excelsis-Deo-CN/releases
 ---

@@ -10,7 +10,7 @@ class Bucket {
   async get(key,options={}){const row=this.map.get(key);if(!row)return null;const object=this.object(key,row);if(options.onlyIf?.etagMatches&&options.onlyIf.etagMatches!==row.etag)return object;const data=options.range?row.data.subarray(options.range.offset,options.range.offset+options.range.length):row.data;return {...object,body:new Response(data).body};}
   async put(key,value,options={}){if(options.onlyIf?.etagDoesNotMatch==='*'&&this.map.has(key)||options.onlyIf?.etagMatches&&options.onlyIf.etagMatches!==this.map.get(key)?.etag)return null;const data=Buffer.from(value?.getReader?await new Response(value).arrayBuffer():value instanceof ArrayBuffer?new Uint8Array(value):value);const row={data,etag:createHash('md5').update(data).digest('hex'),uploaded:new Date('2026-10-13T00:00:00Z'),httpMetadata:options.httpMetadata||{},customMetadata:options.customMetadata||{}};this.map.set(key,row);return this.object(key,row);}
   async delete(key){this.map.delete(key);}
-  async list({limit=1000,cursor}={}){const all=[...this.map].map(([key,row])=>this.object(key,row));const start=Number(cursor||0),objects=all.slice(start,start+limit),truncated=start+limit<all.length;return {objects,truncated,...(truncated?{cursor:String(start+limit)}:{})};}
+  async list({limit=1000,cursor,prefix=''}={}){const all=[...this.map].filter(([key])=>!prefix||key.startsWith(prefix)).map(([key,row])=>this.object(key,row));const start=Number(cursor||0),objects=all.slice(start,start+limit),truncated=start+limit<all.length;return {objects,truncated,...(truncated?{cursor:String(start+limit)}:{})};}
 }
 const accounts={fetch:async r=>Response.json({}, {status:r.headers.get('Cookie')==='admin'?200:401})};
 const env=()=>({PUBLIC_UPLOADS:new Bucket(),SITE_ORIGIN:SITE,RESOURCE_REPOSITORY:'owner/repo',RESOURCE_BRANCH:'preview',RESOURCE_STATIC_FALLBACK:'1',ASSETS:{fetch:async()=>new Response('legacy asset')}});
@@ -161,4 +161,36 @@ test('paginated catalog streams bounded pages and compact folder mutation invali
   const full3=await resourceAdminRoute(req('/ns/api/resources/catalog'),e,{},accounts);
   assert.equal(full3.headers.get('x-catalog-cache'),'miss');
   assert.ok((await full3.json()).folders.includes('新目录'));
+});
+
+test('paginated reference scan builds commit cache and delete reuses it without rescanning blobs',async()=>{
+  const e=env();
+  await pdf(e,'used.pdf');await pdf(e,'unused.pdf');
+  let graphqlCalls=0;
+  const multiGithub=async(url,options)=>{
+    if(url.includes('/git/ref/heads/'))return Response.json({object:{sha:SHA}});
+    if(url.includes('/git/trees/'))return Response.json({truncated:false,tree:[{type:'blob',path:'content/posts/a.md'},{type:'blob',path:'content/posts/b.md'}]});
+    if(url==='https://api.github.com/graphql'){
+      graphqlCalls++;
+      const body=JSON.parse(options.body).query;
+      const text=body.includes('a.md')?'![x](/uploads/used.pdf)':'no images here';
+      return Response.json({data:{repository:{b0:{text,isBinary:false,byteSize:text.length}}}});
+    }
+    throw Error('Unexpected fetch '+url);
+  };
+  const r1=await resourceAdminRoute(req('/ns/api/resources/references?paged=1&limit=1'),e,{},accounts,multiGithub);
+  assert.equal(r1.status,200);const d1=await r1.json();
+  assert.equal(d1.done,false);assert.equal(d1.nextOffset,1);assert.equal(d1.total,2);
+  const r2=await resourceAdminRoute(req('/ns/api/resources/references?paged=1&limit=1&commit='+SHA+'&offset=1'),e,{},accounts,multiGithub);
+  assert.equal(r2.status,200);const d2=await r2.json();
+  assert.equal(d2.done,true);assert.ok(d2.index.refs['/uploads/used.pdf']);assert.equal(d2.index.refs['/uploads/unused.pdf'],undefined);
+  assert.equal(graphqlCalls,2);
+  // Cached hit on second scan does zero GraphQL calls
+  const r3=await resourceAdminRoute(req('/ns/api/resources/references?paged=1&limit=1'),e,{},accounts,multiGithub);
+  assert.equal((await r3.json()).cached,true);assert.equal(graphqlCalls,2);
+  // Delete reuses cached index without GraphQL calls
+  const denied=await resourceAdminRoute(req('/ns/api/resources/delete','POST',{key:'used.pdf',sha256:'b'.repeat(64),commit:SHA}),e,{},accounts,multiGithub);
+  assert.equal(denied.status,409);assert.equal((await denied.json()).error,'RESOURCE_REFERENCED');assert.equal(graphqlCalls,2);
+  const ok=await resourceAdminRoute(req('/ns/api/resources/delete','POST',{key:'unused.pdf',sha256:'b'.repeat(64),commit:SHA}),e,{},accounts,multiGithub);
+  assert.equal(ok.status,200);assert.equal(graphqlCalls,2);
 });

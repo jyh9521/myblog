@@ -173,13 +173,122 @@ async function authenticated(request,env,accounts,ctx) {
   const probe=new Request(url,{headers:{Cookie:request.headers.get('Cookie')||''}});
   const response=await accounts.fetch(probe,env,ctx);return response.status===200;
 }
-export async function scanReferences(env,fetcher=fetch,token='') {
+const UPLOAD_REF_RE=/\/uploads\/[^\s"'()<>\[\]\\]+/g;
+const EXT_END_RE=/\.(?:png|jpe?g|gif|webp|avif|pdf|mp3|mp4|ogg|wav|zip|gz|txt)(?=[\s"'()<>\[\]\\?#]|$)/gi;
+function decodePercent(value) {
+  if(!value.includes('%'))return value;
+  return value.replace(/(?:%[a-f0-9]{2})+/gi,part=>{try{return decodeURIComponent(part);}catch{return part;}});
+}
+function extractReferenceTokens(raw) {
+  let text=raw.includes('\\u')?raw.replace(/\\u([a-f0-9]{4})/gi,(_,code)=>String.fromCharCode(parseInt(code,16))):raw;
+  const hasUpload=text.includes('/uploads/');
+  EXT_END_RE.lastIndex=0;
+  if(!hasUpload&&!EXT_END_RE.test(text))return [];
+  const seen=new Set();
+  if(hasUpload){
+    for(const match of text.matchAll(UPLOAD_REF_RE)){
+      const tok=decodePercent(match[0]).replace(/[?#].*$/,'');
+      if(!tok)continue;
+      seen.add(tok);
+      const slash=tok.lastIndexOf('/');
+      if(slash>=0&&slash+1<tok.length)seen.add(tok.slice(slash+1));
+    }
+  }
+  const decoded=decodePercent(text);
+  EXT_END_RE.lastIndex=0;
+  for(const match of decoded.matchAll(EXT_END_RE)){
+    let end=match.index+match[0].length,start=match.index;
+    while(start>0){const ch=decoded.charCodeAt(start-1);if(ch<=32||ch===34||ch===39||ch===40||ch===41||ch===47||ch===60||ch===62||ch===91||ch===92||ch===93)break;start--;}
+    if(start<match.index)seen.add(decoded.slice(start,end));
+  }
+  return [...seen];
+}
+function referencesFromIndex(key,index) {
+  const path='/uploads/'+key,slash=key.lastIndexOf('/'),name=slash<0?key:key.slice(slash+1);
+  const a=index.refs[path],b=index.refs[name];
+  if(!a&&!b)return [];
+  const ids=new Set();
+  if(a)for(const id of a)ids.add(id);
+  if(b)for(const id of b)ids.add(id);
+  return [...ids].map(id=>({file:index.files[id]}));
+}
+async function githubHead(env,fetcher,token) {
   const repo=env.RESOURCE_REPOSITORY,branch=env.RESOURCE_BRANCH;
   if(!/^[\w.-]+\/[\w.-]+$/.test(repo||'')||!branch)throw Error('REFERENCE_SOURCE_NOT_CONFIGURED');
   if(!token||token.length>512)throw Error('REFERENCE_TOKEN_REQUIRED');
   const base='https://api.github.com/repos/'+repo;
-  const head=async()=>{const r=await fetcher(base+'/git/ref/heads/'+branch,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','User-Agent':'Blog-Resources'},signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('REFERENCE_SOURCE_UNAVAILABLE');return (await boundedJson(r)).object.sha;};
-  const commit=await head();if(!/^[a-f0-9]{40}$/.test(commit))throw Error('INVALID_REFERENCE_COMMIT');
+  const r=await fetcher(base+'/git/ref/heads/'+branch,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','User-Agent':'Blog-Resources'},signal:AbortSignal.timeout(20000)});
+  if(!r.ok)throw Error('REFERENCE_SOURCE_UNAVAILABLE');
+  const commit=(await boundedJson(r)).object.sha;
+  if(!/^[a-f0-9]{40}$/.test(commit))throw Error('INVALID_REFERENCE_COMMIT');
+  return {repo,base,commit};
+}
+async function scanReferenceBatch(env,fetcher,token,{commit:requestedCommit='',offset=0,limit=60}={},ctx) {
+  const {repo,base,commit:headCommit}=await githubHead(env,fetcher,token);
+  const commit=requestedCommit&&/^[a-f0-9]{40}$/.test(requestedCommit)?requestedCommit:headCommit;
+  if(commit!==headCommit)throw Error('REFERENCE_SOURCE_CHANGED');
+  const cacheKey='.catalog/refs-'+commit+'.json';
+  const cached=await env.PUBLIC_UPLOADS.get(cacheKey);
+  if(cached?.body)return {commit,done:true,cached:true,index:await boundedJson(cached,8*1024*1024)};
+  const treeResponse=await fetcher(base+'/git/trees/'+commit+'?recursive=1',{headers:{Authorization:'Bearer '+token,'User-Agent':'Blog-Resources'},signal:AbortSignal.timeout(20000)});
+  if(!treeResponse.ok)throw Error('REFERENCE_SOURCE_UNAVAILABLE');
+  const tree=await boundedJson(treeResponse,4*1024*1024);
+  if(tree.truncated)throw Error('REFERENCE_TREE_TRUNCATED');
+  const entries=tree.tree.filter(f=>f.type==='blob'&&(f.path.startsWith('content/')||/^(app|lib)\/.*\.(tsx?|jsx?|css|json)$/.test(f.path)||f.path==='public/sveltia/config.yml'));
+  if(entries.length>1000)throw Error('REFERENCE_SCAN_TOO_LARGE');
+  const step=Math.max(1,Math.min(80,Number(limit)||60));
+  const start=Math.max(0,Math.min(entries.length,Number(offset)||0));
+  const batch=entries.slice(start,start+step);
+  const [owner,name]=repo.split('/');
+  const partFiles=[],partRefs={};
+  if(batch.length){
+    const fields=batch.map((f,i)=>`b${i}:object(expression:${JSON.stringify(commit+':'+f.path)}){... on Blob{text isBinary byteSize}}`).join(' ');
+    const response=await fetcher('https://api.github.com/graphql',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json','User-Agent':'Blog-Resources'},body:JSON.stringify({query:`query{repository(owner:${JSON.stringify(owner)},name:${JSON.stringify(name)}){${fields}}}`}),signal:AbortSignal.timeout(30000)});
+    if(!response.ok)throw Error('REFERENCE_CONTENT_UNAVAILABLE');
+    const data=await boundedJson(response,8*1024*1024);
+    if(data.errors||!data.data?.repository)throw Error('REFERENCE_CONTENT_UNAVAILABLE');
+    for(const [i,file] of batch.entries()){
+      const blob=data.data.repository['b'+i];
+      if(!blob||blob.isBinary||blob.byteSize>2*1024*1024||typeof blob.text!=='string')throw Error('REFERENCE_CONTENT_UNAVAILABLE');
+      const tokens=extractReferenceTokens(blob.text);
+      if(!tokens.length)continue;
+      const idx=partFiles.length;
+      partFiles.push(file.path);
+      for(const tok of tokens){(partRefs[tok]||(partRefs[tok]=[])).push(idx);}
+    }
+  }
+  const partKey=`.catalog/refs-part-${commit}-${String(start).padStart(6,'0')}.json`;
+  const nextOffset=start+batch.length;
+  if(nextOffset<entries.length){
+    await env.PUBLIC_UPLOADS.put(partKey,JSON.stringify({files:partFiles,refs:partRefs}),{httpMetadata:{contentType:'application/json',cacheControl:'no-store'}});
+    return {commit,done:false,nextOffset,total:entries.length};
+  }
+  if((await githubHead(env,fetcher,token)).commit!==commit)throw Error('REFERENCE_SOURCE_CHANGED');
+  const prefix=`.catalog/refs-part-${commit}-`;
+  const listed=await env.PUBLIC_UPLOADS.list({prefix,limit:100});
+  const partKeys=listed.objects.map(o=>o.key).filter(k=>k!==partKey).sort();
+  const allFiles=[],mergedRefs={};
+  const mergePart=part=>{
+    const baseIdx=allFiles.length;
+    allFiles.push(...part.files);
+    for(const [tok,ids] of Object.entries(part.refs)){
+      const target=mergedRefs[tok]||(mergedRefs[tok]=[]);
+      for(const id of ids)target.push(baseIdx+id);
+    }
+  };
+  for(const key of partKeys){
+    const obj=await env.PUBLIC_UPLOADS.get(key);
+    if(obj?.body)mergePart(await boundedJson(obj,4*1024*1024));
+  }
+  mergePart({files:partFiles,refs:partRefs});
+  const index={schema:1,commit,files:allFiles,refs:mergedRefs};
+  await env.PUBLIC_UPLOADS.put(cacheKey,JSON.stringify(index),{httpMetadata:{contentType:'application/json',cacheControl:'no-store'}});
+  const cleanup=Promise.all(partKeys.map(key=>env.PUBLIC_UPLOADS.delete(key))).catch(()=>{});
+  if(ctx?.waitUntil)ctx.waitUntil(cleanup);else await cleanup;
+  return {commit,done:true,total:entries.length,index};
+}
+export async function scanReferences(env,fetcher=fetch,token='') {
+  const {repo,base,commit}=await githubHead(env,fetcher,token);
   const treeResponse=await fetcher(base+'/git/trees/'+commit+'?recursive=1',{headers:{Authorization:'Bearer '+token,'User-Agent':'Blog-Resources'},signal:AbortSignal.timeout(20000)});
   if(!treeResponse.ok)throw Error('REFERENCE_SOURCE_UNAVAILABLE');const tree=await boundedJson(treeResponse,4*1024*1024);
   if(tree.truncated)throw Error('REFERENCE_TREE_TRUNCATED');
@@ -194,7 +303,7 @@ export async function scanReferences(env,fetcher=fetch,token='') {
     if(data.errors||!data.data?.repository)throw Error('REFERENCE_CONTENT_UNAVAILABLE');
     for(const [i,file] of batch.entries()){const blob=data.data.repository['b'+i];if(!blob||blob.isBinary||blob.byteSize>2*1024*1024||typeof blob.text!=='string')throw Error('REFERENCE_CONTENT_UNAVAILABLE');let text=blob.text.replace(/\\u([a-f0-9]{4})/gi,(_,code)=>String.fromCharCode(parseInt(code,16))).replace(/(?:%[a-f0-9]{2})+/gi,value=>{try{return decodeURIComponent(value);}catch{return value;}});texts.push({file:file.path,text});}
   }
-  if(await head()!==commit)throw Error('REFERENCE_SOURCE_CHANGED');
+  if((await githubHead(env,fetcher,token)).commit!==commit)throw Error('REFERENCE_SOURCE_CHANGED');
   return {commit,texts};
 }
 export function referencesFor(key,snapshot) {
@@ -236,6 +345,10 @@ export async function resourceAdminRoute(request,env,ctx,accounts,fetcher=fetch)
       return catalogResponse(body,'refresh');
     }
     if(path==='/references'&&request.method==='GET') {
+      if(url.searchParams.get('paged')==='1') {
+        const result=await scanReferenceBatch(env,fetcher,request.headers.get('X-GitHub-Read-Token'),{commit:url.searchParams.get('commit')||'',offset:Number(url.searchParams.get('offset'))||0,limit:Number(url.searchParams.get('limit'))||60},ctx);
+        return json(result);
+      }
       const [catalog,snapshot]=await Promise.all([resourceCatalog(env),scanReferences(env,fetcher,request.headers.get('X-GitHub-Read-Token'))]);
       return json({...catalog,commit:snapshot.commit,files:catalog.files.map(f=>({...f,references:referencesFor(f.key,snapshot)}))});
     }
@@ -281,10 +394,20 @@ export async function resourceAdminRoute(request,env,ctx,accounts,fetcher=fetch)
           return json({error:'NOT_DOSSIER_SCREENSHOT'},409);
         if(file.customMetadata.sha256!==input.sha256)return json({error:'RESOURCE_CHANGED'},409);
       }else{
-        const [head,snapshot]=await Promise.all([env.PUBLIC_UPLOADS.head(key),scanReferences(env,fetcher,request.headers.get('X-GitHub-Read-Token'))]);
-        if(snapshot.commit!==input.commit)return json({error:'REFERENCE_SOURCE_CHANGED'},409);
-        if(referencesFor(key,snapshot).length)return json({error:'RESOURCE_REFERENCED'},409);
-        commit=snapshot.commit;
+        const token=request.headers.get('X-GitHub-Read-Token');
+        const [head,cachedIndexObj]=await Promise.all([env.PUBLIC_UPLOADS.head(key),env.PUBLIC_UPLOADS.get('.catalog/refs-'+input.commit+'.json')]);
+        if(cachedIndexObj?.body){
+          const {commit:headCommit}=await githubHead(env,fetcher,token);
+          if(headCommit!==input.commit)return json({error:'REFERENCE_SOURCE_CHANGED'},409);
+          const index=await boundedJson(cachedIndexObj,8*1024*1024);
+          if(referencesFromIndex(key,index).length)return json({error:'RESOURCE_REFERENCED'},409);
+          commit=headCommit;
+        }else{
+          const snapshot=await scanReferences(env,fetcher,token);
+          if(snapshot.commit!==input.commit)return json({error:'REFERENCE_SOURCE_CHANGED'},409);
+          if(referencesFor(key,snapshot).length)return json({error:'RESOURCE_REFERENCED'},409);
+          commit=snapshot.commit;
+        }
         let fileSha=head?.customMetadata?.sha256;
         if(head&&!fileSha){
           const initialObject=await env.PUBLIC_UPLOADS.get('.catalog/initial.json');

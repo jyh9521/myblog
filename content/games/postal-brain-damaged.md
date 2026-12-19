@@ -88,4 +88,8 @@ hltb:
     updatedAt: 2026-10-08T04:24:14.469Z
   title: 'Postal: Brain Damaged'
   url: https://howlongtobeat.com/game/98503
+projects:
+  - url: https://github.com/jyh9521/POSTAL-Brain-Damaged-CN
+    type: 汉化补丁
+    releaseUrl: https://github.com/jyh9521/POSTAL-Brain-Damaged-CN/releases
 ---

@@ -1,7 +1,8 @@
 ---
 title: XIII
 status:
-  - 正在制作补丁
+  - 已制作补丁
+  - 已通关
 gameMetadata:
   platforms:
     - GameCube
@@ -99,4 +100,6 @@ events:
     title: 开始汉化工作
   - date: 2026-12-17
     title: 开始测试汉化
+  - date: 2026-12-17
+    title: 已发布汉化补丁
 ---

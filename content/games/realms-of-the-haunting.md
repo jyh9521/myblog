@@ -92,4 +92,7 @@ hltb:
     updatedAt: 2026-10-09T01:26:02.883Z
   title: Realms of the Haunting
   url: https://howlongtobeat.com/game/7658
+events:
+  - date: 2026-12-18
+    title: 开始汉化工作
 ---

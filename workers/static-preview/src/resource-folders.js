@@ -1,24 +1,35 @@
 // Logical directories never rename public object keys. One conditional metadata
 // write makes a multi-file move or recursive rename atomic across administrators.
 export const FOLDER_STATE_KEY='.catalog/folders.json';
+const ASCII_ONLY=/^[\x20-\x7e]*$/;
+const toNFC=value=>ASCII_ONLY.test(value)?value:value.normalize('NFC');
+const compareFolder=new Intl.Collator().compare;
 export function folderPath(value) {
   if(typeof value!=='string'||value.length>512||/[\\\x00-\x1f\x7f?:*"<>|#]/.test(value))return null;
   if(value==='')return '';
   const parts=value.split('/');if(parts.length>12||parts.some(p=>!p||p.startsWith('.')||p.trim()!==p||p.length>100))return null;
-  return value.normalize('NFC');
+  return toNFC(value);
 }
-export const defaultFolder=key=>key.startsWith('cms/')?'上传文件':key.split('/').slice(0,-1).join('/').normalize('NFC');
+export const defaultFolder=key=>{if(key.startsWith('cms/'))return '上传文件';const slash=key.lastIndexOf('/');return slash<=0?'':toNFC(key.slice(0,slash));};
 export function resourceName(value) {
   if(typeof value!=='string'||!value||value.length>150||value.trim()!==value||value.startsWith('.')||/[\\/\x00-\x1f\x7f?:*"<>|#]/.test(value))return null;
-  return value.normalize('NFC');
+  return toNFC(value);
 }
-const originalName=key=>key.split('/').pop();
+const originalName=key=>{const slash=key.lastIndexOf('/');return slash<0?key:key.slice(slash+1);};
 export function folderLayout(files,state={folders:[],assignments:{}}) {
   const folders=new Set(state.folders);
-  const rows=files.map(file=>({...file,name:Object.hasOwn(state.names||{},file.key)?state.names[file.key]:originalName(file.key),folder:Object.hasOwn(state.assignments,file.key)?state.assignments[file.key]:(file.uploadFolder??defaultFolder(file.key))}));
-  for(const file of rows)if(file.folder)folders.add(file.folder);
-  for(const folder of [...folders]){const parts=folder.split('/');for(let n=1;n<parts.length;n++)folders.add(parts.slice(0,n).join('/'));}
-  return {files:rows,folders:[...folders].sort((a,b)=>a.localeCompare(b))};
+  const names=state.names||{},assignments=state.assignments||{};
+  const hasNames=Object.keys(names).length>0,hasAssignments=Object.keys(assignments).length>0;
+  const rows=new Array(files.length);
+  for(let i=0;i<files.length;i++){
+    const file=files[i];
+    const name=hasNames&&Object.hasOwn(names,file.key)?names[file.key]:originalName(file.key);
+    const folder=hasAssignments&&Object.hasOwn(assignments,file.key)?assignments[file.key]:(file.uploadFolder??defaultFolder(file.key));
+    rows[i]={...file,name,folder};
+    if(folder)folders.add(folder);
+  }
+  for(const folder of [...folders]){if(!folder.includes('/'))continue;const parts=folder.split('/');for(let n=1;n<parts.length;n++)folders.add(parts.slice(0,n).join('/'));}
+  return {files:rows,folders:[...folders].sort(compareFolder)};
 }
 export function planFolders(input,files,state) {
   const layout=folderLayout(files,state),known=new Set(['',...layout.folders]),folders=new Set(layout.folders),assignments={...state.assignments},names={...state.names};

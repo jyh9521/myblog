@@ -10,7 +10,7 @@ class Bucket {
   async get(key,options={}){const row=this.map.get(key);if(!row)return null;const object=this.object(key,row);if(options.onlyIf?.etagMatches&&options.onlyIf.etagMatches!==row.etag)return object;const data=options.range?row.data.subarray(options.range.offset,options.range.offset+options.range.length):row.data;return {...object,body:new Response(data).body};}
   async put(key,value,options={}){if(options.onlyIf?.etagDoesNotMatch==='*'&&this.map.has(key)||options.onlyIf?.etagMatches&&options.onlyIf.etagMatches!==this.map.get(key)?.etag)return null;const data=Buffer.from(value?.getReader?await new Response(value).arrayBuffer():value instanceof ArrayBuffer?new Uint8Array(value):value);const row={data,etag:createHash('md5').update(data).digest('hex'),uploaded:new Date('2026-10-13T00:00:00Z'),httpMetadata:options.httpMetadata||{},customMetadata:options.customMetadata||{}};this.map.set(key,row);return this.object(key,row);}
   async delete(key){this.map.delete(key);}
-  async list(){return {objects:[...this.map].map(([key,row])=>this.object(key,row)),truncated:false};}
+  async list({limit=1000,cursor}={}){const all=[...this.map].map(([key,row])=>this.object(key,row));const start=Number(cursor||0),objects=all.slice(start,start+limit),truncated=start+limit<all.length;return {objects,truncated,...(truncated?{cursor:String(start+limit)}:{})};}
 }
 const accounts={fetch:async r=>Response.json({}, {status:r.headers.get('Cookie')==='admin'?200:401})};
 const env=()=>({PUBLIC_UPLOADS:new Bucket(),SITE_ORIGIN:SITE,RESOURCE_REPOSITORY:'owner/repo',RESOURCE_BRANCH:'preview',RESOURCE_STATIC_FALLBACK:'1',ASSETS:{fetch:async()=>new Response('legacy asset')}});
@@ -140,4 +140,25 @@ test('explicit dossier screenshot recycle needs no reference scan, but stays sco
  assert.equal((await servePublicResource(req(shot.path),e)).status,404);
  assert.equal((await resourceAdminRoute(req('/ns/api/resources/restore','POST',receipt),e,{},accounts)).status,200);
  assert.deepEqual(new Uint8Array(await (await servePublicResource(req(shot.path),e)).arrayBuffer()),png);
+});
+
+test('paginated catalog streams bounded pages and compact folder mutation invalidates catalog cache',async()=>{
+  const e=env();
+  await pdf(e,'a.pdf');await pdf(e,'folder/b.pdf');await pdf(e,'folder/c.pdf');
+  const first=await resourceAdminRoute(req('/ns/api/resources/catalog?paged=1&limit=2'),e,{},accounts);
+  assert.equal(first.status,200);const p1=await first.json();
+  assert.equal(p1.paged,true);assert.equal(p1.files.length,2);assert.equal(p1.truncated,true);assert.ok(p1.cursor);
+  const second=await resourceAdminRoute(req('/ns/api/resources/catalog?paged=1&limit=2&cursor='+encodeURIComponent(p1.cursor)),e,{},accounts);
+  assert.equal(second.status,200);const p2=await second.json();
+  assert.equal(p2.paged,true);assert.equal(p2.files.length,1);assert.equal(p2.truncated,false);
+  const full1=await resourceAdminRoute(req('/ns/api/resources/catalog'),e,{},accounts);
+  assert.equal(full1.headers.get('x-catalog-cache'),'miss');
+  const full2=await resourceAdminRoute(req('/ns/api/resources/catalog'),e,{},accounts);
+  assert.equal(full2.headers.get('x-catalog-cache'),'hit');
+  const compact=await resourceAdminRoute(req('/ns/api/resources/folders?compact=1','POST',{action:'create',destination:'新目录',revision:p1.folderRevision}),e,{},accounts);
+  assert.equal(compact.status,200);const compactData=await compact.json();
+  assert.equal(compactData.files,undefined);assert.ok(compactData.folders.includes('新目录'));
+  const full3=await resourceAdminRoute(req('/ns/api/resources/catalog'),e,{},accounts);
+  assert.equal(full3.headers.get('x-catalog-cache'),'miss');
+  assert.ok((await full3.json()).folders.includes('新目录'));
 });

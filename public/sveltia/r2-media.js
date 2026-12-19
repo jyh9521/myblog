@@ -28,7 +28,7 @@
   const size=bytes=>bytes<1024*1024?`${(bytes/1024).toFixed(1)} KB`:`${(bytes/1024/1024).toFixed(1)} MB`;
   const validateSelection=(file,mode)=>{if(mode==='image'&&!/\.(png|jpe?g|webp|gif|avif)$/i.test(file.name))throw Error('请选择 PNG、JPEG、WebP、GIF 或 AVIF 图片。');if(mode==='pdf'&&!/\.pdf$/i.test(file.name))throw Error('请选择 PDF 文件。');};
   async function api(path,options={}) {
-    const response=await (path==='/catalog'?fetch:window.BlogAdminAuth.request)(ROOT+path,{...options,credentials:'same-origin',cache:'no-store',headers:{'X-Gaming-Admin':'1',...options.headers},signal:AbortSignal.timeout(120000)});
+    const response=await (path==='/catalog'||path.startsWith('/catalog?')?fetch:window.BlogAdminAuth.request)(ROOT+path,{...options,credentials:'same-origin',cache:'no-store',headers:{'X-Gaming-Admin':'1',...options.headers},signal:AbortSignal.timeout(120000)});
     let data,invalid=false;
     try{data=await response.json();}catch{invalid=true;}
     if(!response.ok||invalid){
@@ -37,6 +37,26 @@
       throw Object.assign(Error(message),{status:response.status,code,ray:response.headers?.get('cf-ray'),retryAfter:response.headers?.get('retry-after')});
     }
     return data;
+  }
+  async function fetchCatalog() {
+    const files=[],folderSet=new Set();
+    let cursor='',folderRevision='none',generatedAt='',commit='',pages=0;
+    while(true){
+      const page=await api('/catalog?paged=1&limit=500'+(cursor?'&cursor='+encodeURIComponent(cursor):''));
+      if(!page.paged)return page;
+      if(Array.isArray(page.files))files.push(...page.files);
+      if(Array.isArray(page.folders))for(const folder of page.folders)folderSet.add(folder);
+      folderRevision=page.folderRevision||folderRevision;
+      generatedAt=page.generatedAt||generatedAt;
+      commit=page.commit||commit;
+      if(!page.truncated)break;
+      if(!page.cursor||page.cursor===cursor||++pages>100)throw Error('资源目录分页异常，请刷新后重试。');
+      cursor=page.cursor;
+    }
+    const groups=new Map();
+    for(const f of files){if(!f.sha256)continue;const list=groups.get(f.sha256);if(list)list.push(f.path);else groups.set(f.sha256,[f.path]);}
+    for(const f of files){const list=f.sha256?groups.get(f.sha256):null;f.duplicates=list&&list.length>1?list.filter(p=>p!==f.path):[];}
+    return {schema:1,storage:'r2',generatedAt,folderRevision,commit,folders:[...folderSet].sort((a,b)=>a.localeCompare(b)),files};
   }
   const interruptedUpload=error=>[408,429,502,503,504].includes(error.status)||['TimeoutError','TypeError'].includes(error.name);
   const uploadNeedsLogin=error=>error.status===401||['CMS_LOGIN_REQUIRED','ADMIN_LOGIN_FAILED','ADMIN_ONLY','CMS_LOGIN_CHANGED','LOGIN_RATE_LIMIT'].includes(error.code);
@@ -102,7 +122,7 @@
       sidebar.append(element('summary','文件夹'),tree);sidebar.open=!window.matchMedia('(max-width:600px)').matches;tree.setAttribute('aria-label','文件夹树');breadcrumbs.setAttribute('aria-label','当前位置');
       const navigate=folder=>{currentFolder=folder;view='';search.value='';render();};
       const applyCatalog=data=>{files=data.files;folders=data.folders||[];folderRevision=data.folderRevision||'none';commit=data.commit||'';if(!commit)view='';for(const key of checked)if(!files.some(f=>f.key===key))checked.delete(key);if(currentFolder&&!folders.includes(currentFolder)&&currentFolder!==options.folder)currentFolder='';};
-      const mutateFolders=async input=>{const send=()=>api('/folders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...input,revision:folderRevision})});applyCatalog(await send());};
+      const mutateFolders=async input=>{const send=()=>api('/folders?compact=1',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...input,revision:folderRevision})});await send();applyCatalog(await fetchCatalog());};
       const nameDialog=(label,initial,onSave,isFile=false)=>{if(busy)return;const modal=element('dialog',undefined,'blog-media-dialog blog-media-auth'),form=element('form'),input=element('input'),message=element('p'),save=element('button',isFile?'保存文件名':'保存文件夹','blog-media-primary');modal.setAttribute('aria-label',label);input.setAttribute('aria-label',isFile?'文件名称':'文件夹名称');input.value=initial;input.required=true;input.maxLength=isFile?150:100;save.type='submit';message.setAttribute('role','status');form.append(input,message,save,button('取消',()=>modal.close()));form.onsubmit=async e=>{e.preventDefault();const name=input.value.trim().normalize('NFC');if(!name||name.includes('/')){message.textContent=isFile?'请输入文件名称，不要包含路径。':'请输入单个文件夹名称。';return;}busy=true;save.disabled=true;try{await onSave(name);modal.close();status.textContent=isFile?'文件已改名，原有文章链接保持不变。':'文件夹已保存，原有文章链接保持不变。';}catch(error){message.textContent=error.message;if(error.code==='FOLDER_CHANGED')await load();}finally{busy=false;save.disabled=false;render();}};modal.onclose=()=>modal.remove();modal.append(element('h2',label),element('p','改名只更新资源库名称，文件地址和文章引用保持不变。','blog-media-rename-note'),form);document.body.append(modal);modal.showModal();input.focus();input.select();};
       const create=button('新建文件夹',()=>{const parent=currentFolder||'';nameDialog('新建文件夹','',async name=>{const destination=parent?parent+'/'+name:name;await mutateFolders({action:'create',destination});currentFolder=destination;});});
       const renameFolder=source=>nameDialog('重命名文件夹',source.split('/').pop(),async name=>{const parent=source.split('/').slice(0,-1).join('/'),destination=parent?parent+'/'+name:name,active=currentFolder;await mutateFolders({action:'rename',source,destination});if(active===source||active?.startsWith(source+'/'))currentFolder=destination+active.slice(source.length);});
@@ -159,7 +179,7 @@
           }list.append(card);
         }
       };
-      const load=async()=>{status.textContent='正在加载文件…';try{applyCatalog(await api('/catalog'));status.textContent='';render();}catch(error){status.textContent=error.message;}};
+      const load=async()=>{status.textContent='正在加载文件…';try{applyCatalog(await fetchCatalog());status.textContent='';render();}catch(error){status.textContent=error.message;}};
       const sendFile=async file=>{if(!file||busy)return;busy=true;uploadInput.disabled=true;uploadLabel.setAttribute('aria-disabled','true');status.textContent='正在上传 '+file.name+'…';render();try{validateSelection(file,mode);const result=await upload(file,options.folder||currentFolder,!!options.folder);if(options.manage){await load();const stored=files.find(f=>f.key===result.key);status.textContent=result.folderWarning?'文件已上传，但目录同时发生了变化。请核对归类。':result.reused?'已复用已有文件，位于 '+(stored?.folder||'根目录')+'。':'上传完成：'+file.name+'。';}else{if(result.folderWarning)window.alert('文件已上传，但目录同时发生了变化。请刷新资源库后核对归类。');busy=false;select(result);}}catch(error){status.textContent=error.message;}finally{busy=false;uploadInput.disabled=false;uploadLabel.removeAttribute('aria-disabled');uploadInput.value='';render();}};
       uploadInput.onchange=async()=>{for(const file of [...uploadInput.files])await sendFile(file);};dialog.ondragover=e=>{e.preventDefault();drop.classList.add('is-dragging');};dialog.ondragleave=()=>drop.classList.remove('is-dragging');dialog.ondrop=async e=>{e.preventDefault();drop.classList.remove('is-dragging');const dropped=[...(e.dataTransfer?.files||[])];for(const file of options.manage?dropped:dropped.slice(0,1))await sendFile(file);};
       scan.onclick=async()=>{if(busy)return;busy=true;scan.disabled=true;status.textContent='正在检查最新文章引用…';try{const result=await api('/references');applyCatalog(result);status.textContent='引用检查完成：'+commit.slice(0,8)+'。';}catch(error){status.textContent=error.message;}finally{busy=false;scan.disabled=false;render();}};
@@ -174,7 +194,7 @@
     const button=(label,onClick,disabled=false)=>h('button',{type:'button',onClick,disabled},label);
     const FolderControl=window.createClass({
       getInitialState(){return {folders:[],message:''};},
-      async load(){try{this.setState({folders:(await api('/catalog')).folders||[],message:''});}catch(error){this.setState({message:error.message});}},
+      async load(){try{this.setState({folders:(await fetchCatalog()).folders||[],message:''});}catch(error){this.setState({message:error.message});}},
       render(){
         const value=this.props.value||'';
         return h('div',{className:'blog-media-field'},

@@ -67,12 +67,13 @@ try{
    await new Promise((resolve,reject)=>{const request=indexedDB.open(core.DATABASE);request.onsuccess=()=>{const db=request.result,tx=db.transaction(core.STORE,'readwrite');tx.objectStore(core.STORE).clear();tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>reject(tx.error)};request.onerror=()=>reject(request.error)});
    fixtureHooks.postSave?.();
    await new Promise(resolve=>setTimeout(resolve,1100));
-   const savedBadge=document.querySelector('.blog-draft-status').textContent;
+   const floatingButton=document.querySelector('.blog-draft-status');
    BlogPublishing.open();const old=document.querySelector('dialog');old.close();BlogPublishing.open();
    await new Promise(resolve=>setTimeout(resolve,100));
-   return {savedBadge,open:document.querySelectorAll('dialog[open]').length,stale:document.querySelectorAll('dialog:not([open])').length};
+   const savedSummary=document.querySelector('dialog[open] section p')?.textContent;
+   return {floatingButton,savedSummary,open:document.querySelectorAll('dialog[open]').length,stale:document.querySelectorAll('dialog:not([open])').length};
  });
- assert.deepEqual(lifecycle,{savedBadge:'本地备份：当前没有待恢复草稿',open:1,stale:0},'native postSave and deferred close preserve current status/dialog');
+ assert.deepEqual(lifecycle,{floatingButton:null,savedSummary:'本地备份：当前没有待恢复草稿',open:1,stale:0},'native postSave and deferred close preserve current status/dialog');
  await page.getByText('主站：已回读当前 main aaaaaaa',{exact:true}).waitFor();
  await page.keyboard.press('Escape');
  await context.close();

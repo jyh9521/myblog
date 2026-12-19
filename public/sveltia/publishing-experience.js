@@ -6,9 +6,6 @@
   const node = (tag, text, className) => { const el = document.createElement(tag); if (text !== undefined) el.textContent = text; if (className) el.className = className; return el; };
   const button = (text, action) => { const el = node('button', text); el.type = 'button'; el.onclick = action; return el; };
   const time = value => new Date(value).toLocaleString('zh-CN', { timeZone: 'Asia/Tokyo' });
-  const strip = button('本地备份：正在读取…', open);
-  strip.className = 'blog-draft-status'; strip.setAttribute('aria-label', '打开本地草稿与发布状态');
-  document.body.append(strip);
   let dialog, summary, draftList, draftMessage, importInput, confirmImport, reloadButton, pendingImport, liveFiles;
   let localSequence = 0, networkSequence = 0, importSequence = 0, networkAbort, refreshTimer, importBusy = false;
   async function configHash() {
@@ -23,14 +20,12 @@
       if (sequence !== localSequence) return;
       const latest = Math.max(0, ...drafts.map(draft => new Date(draft.timestamp).getTime()).filter(Number.isFinite));
       const text = drafts.length ? `本地备份：${drafts.length} 份 · 最近 ${time(latest)}` : '本地备份：当前没有待恢复草稿';
-      strip.textContent = text; strip.title = '仅此浏览器的原生草稿备份，不代表保存到仓库。';
       if (dialog?.open) {
         summary.textContent = text;
         draftList.replaceChildren(...drafts.map(draft => node('li', `${draft.collectionName} / ${draft.slug || '新条目'} · ${time(draft.timestamp)}`)));
       }
     } catch {
       if (sequence !== localSequence) return;
-      strip.textContent = '本地备份：读取未确认';
       if (dialog?.open) summary.textContent = '本地草稿读取失败；请检查浏览器存储是否可用。编辑器继续按原有方式工作。';
     }
   }

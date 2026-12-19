@@ -32,13 +32,16 @@ function fixture() {
   return { window, elements, closed, hooks, setRecords: value => { records = value; }, async flush() { [...timers.values()].forEach(callback => callback()); timers.clear(); await new Promise(resolve => setImmediate(resolve)); } };
 }
 
-test('native postSave refreshes the local draft badge without navigation or a second save', async () => {
-  const f = fixture(); await f.flush();
-  assert.match(f.elements[0].textContent, /1 份/);
+test('native postSave refreshes the local draft summary without navigation or a second save', async () => {
+  const f = fixture();
+  assert.equal(f.elements.length, 0, 'no floating bottom-left status button is injected');
+  f.window.BlogPublishing.open(); await f.flush();
+  const summary = f.elements.find(element => element.tagName === 'p' && /本地备份：/.test(element.textContent || ''));
+  assert.match(summary.textContent, /1 份/);
   f.setRecords([]);
   assert.equal(typeof f.hooks.get('postSave'), 'function', 'observe the public CMS postSave hook');
   f.hooks.get('postSave')(); await f.flush();
-  assert.match(f.elements[0].textContent, /没有待恢复草稿/);
+  assert.match(summary.textContent, /没有待恢复草稿/);
   assert.deepEqual([...f.hooks.keys()], ['postSave'], 'never intercept or replace the save protocol');
 });
 

@@ -34,3 +34,25 @@ test('permanent HTTP and invalid catalogs fail immediately without replacing the
     await assert.rejects(sync(root,options));assert.equal(calls,1);assert.equal(fs.readFileSync(target,'utf8'),'previous catalog');
   }
 }));
+test('paginated catalog responses merge files, folders, and duplicate groups across pages',()=>fixture(async(root,target)=>{
+  const sha='a'.repeat(64);
+  const pages=[
+    {schema:1,storage:'r2',paged:true,generatedAt:'2026-12-19T00:00:00Z',folderRevision:'rev1',folders:['A'],files:[{key:'a.png',path:'/uploads/a.png',bytes:10,sha256:sha}],truncated:true,cursor:'c1'},
+    {schema:1,storage:'r2',paged:true,generatedAt:'2026-12-19T00:00:01Z',folderRevision:'rev1',folders:['A','B'],files:[{key:'b.png',path:'/uploads/b.png',bytes:10,sha256:sha}],truncated:false},
+  ];
+  let calls=0;
+  global.fetch=async(url)=>{
+    const u=new URL(url);
+    assert.equal(u.searchParams.get('paged'),'1');
+    const idx=calls++;
+    if(idx===1)assert.equal(u.searchParams.get('cursor'),'c1');
+    return Response.json(pages[idx]);
+  };
+  await sync(root,options);
+  assert.equal(calls,2);
+  const saved=JSON.parse(fs.readFileSync(target,'utf8'));
+  assert.equal(saved.files.length,2);
+  assert.deepEqual(saved.folders,['A','B']);
+  assert.deepEqual(saved.files[0].duplicates,['/uploads/b.png']);
+  assert.deepEqual(saved.files[1].duplicates,['/uploads/a.png']);
+}));

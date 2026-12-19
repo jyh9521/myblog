@@ -1,16 +1,23 @@
 import {FOLDER_STATE_KEY,folderPath,folderLayout,planFolders,resourceName} from './resource-folders.js';
+export const CATALOG_CACHE_KEY='.catalog/cache.json';
 const ROOT='/ns/api/resources', MAX_UPLOAD=20*1024*1024;
 const json=(value,status=200)=>Response.json(value,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+const catalogResponse=(body,cacheStatus)=>new Response(body,{status:200,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Catalog-Cache':cacheStatus}});
 const hex=bytes=>Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('');
 const types={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',avif:'image/avif',pdf:'application/pdf',mp3:'audio/mpeg',mp4:'video/mp4',ogg:'audio/ogg',wav:'audio/wav',zip:'application/zip',gz:'application/gzip',txt:'text/plain; charset=utf-8'};
+const INVALID_KEY_CHARS=/[\\\x00-\x1f\x7f?#]/,SAFE_URL_KEY=/^[A-Za-z0-9._~/-]+$/,KEY_ENCODER=new TextEncoder();
+function isPublicObjectKey(key) {
+  if(!key||key.charCodeAt(0)===46||key.charCodeAt(0)===47||key.charCodeAt(key.length-1)===47)return false;
+  if(key.length>1024||INVALID_KEY_CHARS.test(key)||key.includes('//')||key.includes('/.'))return false;
+  return key.length<=341||KEY_ENCODER.encode(key).length<=1024;
+}
 export function publicKey(pathname) {
   if(!pathname.startsWith('/uploads/'))return null;
   try {const key=decodeURIComponent(pathname.slice(9));
-    if(!key||new TextEncoder().encode(key).length>1024||/[\\\x00-\x1f\x7f?#]/.test(key)||key.split('/').some(p=>!p||p.startsWith('.')||p==='..'))return null;
-    return key;
+    return isPublicObjectKey(key)?key:null;
   }catch{return null;}
 }
-export const publicUrl=key=>'/uploads/'+key.split('/').map(encodeURIComponent).join('/');
+export const publicUrl=key=>'/uploads/'+(SAFE_URL_KEY.test(key)?key:key.split('/').map(encodeURIComponent).join('/'));
 export function byteRange(value,size) {
   if(!value)return null;
   const m=value.match(/^bytes=(\d*)-(\d*)$/);
@@ -76,25 +83,71 @@ async function writeFolderState(env,state,revision) {
   const result=await env.PUBLIC_UPLOADS.put(FOLDER_STATE_KEY,content,{onlyIf:revision==='none'?{etagDoesNotMatch:'*'}:{etagMatches:revision},httpMetadata:{contentType:'application/json',cacheControl:'no-store'}});
   if(!result)throw Error('FOLDER_CHANGED');return result.etag;
 }
-export async function resourceCatalog(env,folderState) {
-  const initialObject=await env.PUBLIC_UPLOADS.get('.catalog/initial.json');
-  const initial=initialObject?await boundedJson(initialObject):{files:[]};
-  const original=new Map(initial.files.map(f=>[f.key,f]));
+function writeCatalogCache(env,body,ctx) {
+  const task=env.PUBLIC_UPLOADS.put(CATALOG_CACHE_KEY,body,{httpMetadata:{contentType:'application/json',cacheControl:'no-store'}}).catch(()=>{});
+  if(ctx?.waitUntil){ctx.waitUntil(task);return;}
+  return task;
+}
+async function invalidateCatalogCache(env) {
+  await env.PUBLIC_UPLOADS.delete(CATALOG_CACHE_KEY);
+}
+function mapCatalogObject(object,original) {
+  const key=object.key;
+  if(!isPublicObjectKey(key))return null;
+  const seed=original?.get(key),match=seed&&seed.bytes===object.size&&seed.md5===object.etag;
+  const meta=object.customMetadata;
+  const contentType=object.httpMetadata?.contentType||'application/octet-stream';
+  const uploadFolder=key.startsWith('cms/')&&typeof meta?.uploadFolder==='string'?folderPath(meta.uploadFolder):null;
+  const item={key,path:publicUrl(key),bytes:object.size,sha256:meta?.sha256||(match?seed.sha256:undefined),contentType,width:Number(meta?.width)||(match?seed.width:undefined),height:Number(meta?.height)||(match?seed.height:undefined),image:contentType.startsWith('image/'),pdf:key.length>=4&&(key.endsWith('.pdf')||key.endsWith('.PDF')||key.toLowerCase().endsWith('.pdf')),etag:object.etag,uploaded:object.uploaded.toISOString(),duplicates:[]};
+  if(uploadFolder!==null)item.uploadFolder=uploadFolder;
+  return item;
+}
+async function listFolderFiles(env) {
   let cursor;const files=[];
   do {
-    const page=await env.PUBLIC_UPLOADS.list({limit:1000,cursor,include:['httpMetadata','customMetadata']});
-    for(const object of page.objects){if(!publicKey(publicUrl(object.key)))continue;
-      const seed=original.get(object.key),match=seed&&seed.bytes===object.size&&seed.md5===object.etag;
-      const meta=object.customMetadata||{};
-      const uploadFolder=object.key.startsWith('cms/')&&typeof meta.uploadFolder==='string' ? folderPath(meta.uploadFolder) : null;
-      files.push({...(uploadFolder!==null?{uploadFolder}:{}),key:object.key,path:publicUrl(object.key),bytes:object.size,sha256:meta.sha256||(match?seed.sha256:undefined),contentType:object.httpMetadata?.contentType||'application/octet-stream',width:Number(meta.width)||(match?seed.width:undefined),height:Number(meta.height)||(match?seed.height:undefined),image:/^image\//.test(object.httpMetadata?.contentType||''),pdf:object.key.toLowerCase().endsWith('.pdf'),etag:object.etag,uploaded:object.uploaded.toISOString()});
+    const page=await env.PUBLIC_UPLOADS.list({limit:1000,cursor,include:['customMetadata']});
+    for(const object of page.objects){
+      const key=object.key;
+      if(!isPublicObjectKey(key))continue;
+      const meta=object.customMetadata;
+      const uploadFolder=key.startsWith('cms/')&&typeof meta?.uploadFolder==='string'?folderPath(meta.uploadFolder):null;
+      files.push(uploadFolder!==null?{key,uploadFolder}:{key});
     }
     if(files.length>10000)throw Error('CATALOG_TOO_LARGE');
     if(!page.truncated)break;
     if(!page.cursor||page.cursor===cursor)throw Error('CATALOG_PAGINATION_FAILED');cursor=page.cursor;
   }while(true);
-  const groups=new Map();for(const f of files)if(f.sha256){if(!groups.has(f.sha256))groups.set(f.sha256,[]);groups.get(f.sha256).push(f.path);}
-  for(const f of files)f.duplicates=f.sha256?groups.get(f.sha256).filter(p=>p!==f.path):[];
+  return files;
+}
+export async function resourceCatalogPage(env,{cursor,limit=500}={},folderState) {
+  const pageSize=Math.max(1,Math.min(500,Number(limit)||500));
+  const [initialObject,folderSnapshot,page]=await Promise.all([
+    env.PUBLIC_UPLOADS.get('.catalog/initial.json'),
+    folderState?Promise.resolve(folderState):readFolderState(env),
+    env.PUBLIC_UPLOADS.list({limit:pageSize,...(cursor?{cursor}:{}),include:['httpMetadata','customMetadata']}),
+  ]);
+  const initial=initialObject?await boundedJson(initialObject):{files:[]};
+  const original=initial.files.length?new Map(initial.files.map(f=>[f.key,f])):null;
+  const files=[];
+  for(const object of page.objects){const item=mapCatalogObject(object,original);if(item)files.push(item);}
+  const layout=folderLayout(files,folderSnapshot.state);
+  return {schema:1,storage:'r2',paged:true,generatedAt:new Date().toISOString(),folderRevision:folderSnapshot.revision,folders:layout.folders,files:layout.files,truncated:!!page.truncated,...(page.truncated&&page.cursor?{cursor:page.cursor}:{})};
+}
+export async function resourceCatalog(env,folderState) {
+  const initialObject=await env.PUBLIC_UPLOADS.get('.catalog/initial.json');
+  const initial=initialObject?await boundedJson(initialObject):{files:[]};
+  const original=initial.files.length?new Map(initial.files.map(f=>[f.key,f])):null;
+  let cursor;const files=[];
+  do {
+    const page=await env.PUBLIC_UPLOADS.list({limit:1000,cursor,include:['httpMetadata','customMetadata']});
+    for(const object of page.objects){const item=mapCatalogObject(object,original);if(item)files.push(item);}
+    if(files.length>10000)throw Error('CATALOG_TOO_LARGE');
+    if(!page.truncated)break;
+    if(!page.cursor||page.cursor===cursor)throw Error('CATALOG_PAGINATION_FAILED');cursor=page.cursor;
+  }while(true);
+  const groups=new Map();
+  for(const f of files){if(!f.sha256)continue;const list=groups.get(f.sha256);if(list)list.push(f.path);else groups.set(f.sha256,[f.path]);}
+  for(const f of files){if(!f.sha256)continue;const list=groups.get(f.sha256);if(list.length>1)f.duplicates=list.filter(p=>p!==f.path);}
   const {state,revision}=folderState||await readFolderState(env);
   const layout=folderLayout(files,state);
   return {schema:1,storage:'r2',generatedAt:new Date().toISOString(),folderRevision:revision,folders:layout.folders,files:layout.files};
@@ -151,7 +204,18 @@ export function referencesFor(key,snapshot) {
 export async function resourceAdminRoute(request,env,ctx,accounts,fetcher=fetch) {
   if(!env.PUBLIC_UPLOADS)return json({error:'RESOURCE_STORAGE_NOT_CONFIGURED'},503);
   const url=new URL(request.url),path=url.pathname.slice(ROOT.length);
-  if(path==='/catalog'&&request.method==='GET')return json(await resourceCatalog(env));
+  if(path==='/catalog'&&request.method==='GET') {
+    if(url.searchParams.get('paged')==='1') {
+      const cursor=url.searchParams.get('cursor')||undefined;
+      const limit=Number(url.searchParams.get('limit'))||500;
+      return json(await resourceCatalogPage(env,{cursor,limit}));
+    }
+    const cached=await env.PUBLIC_UPLOADS.get(CATALOG_CACHE_KEY);
+    if(cached?.body)return catalogResponse(cached.body,'hit');
+    const body=JSON.stringify(await resourceCatalog(env));
+    await writeCatalogCache(env,body,ctx);
+    return catalogResponse(body,'miss');
+  }
   if(!['GET','POST','PUT'].includes(request.method))return json({error:'METHOD_NOT_ALLOWED'},405);
   if(request.method!=='GET'&&(request.headers.get('Origin')!==env.SITE_ORIGIN||request.headers.get('X-Gaming-Admin')!=='1'))return json({error:'INVALID_ORIGIN'},403);
   if(!await authenticated(request,env,accounts,ctx))return json({error:'ADMIN_LOGIN_REQUIRED'},401);
@@ -159,9 +223,17 @@ export async function resourceAdminRoute(request,env,ctx,accounts,fetcher=fetch)
     if(path==='/folders'&&request.method==='POST') {
       const input=await boundedJson(request,128*1024),snapshot=await readFolderState(env);
       if(typeof input.revision!=='string'||input.revision!==snapshot.revision)return json({error:'FOLDER_CHANGED'},409);
+      if(url.searchParams.get('compact')==='1') {
+        const files=await listFolderFiles(env),next=planFolders(input,files,snapshot.state);
+        const revision=await writeFolderState(env,next,snapshot.revision);
+        await invalidateCatalogCache(env);
+        return json({schema:1,folderRevision:revision,folders:folderLayout(files,next).folders});
+      }
       const catalog=await resourceCatalog(env,snapshot),next=planFolders(input,catalog.files,snapshot.state);
       const revision=await writeFolderState(env,next,snapshot.revision);
-      return json({...catalog,folderRevision:revision,...folderLayout(catalog.files,next)});
+      const body=JSON.stringify({...catalog,folderRevision:revision,...folderLayout(catalog.files,next)});
+      await writeCatalogCache(env,body,ctx);
+      return catalogResponse(body,'refresh');
     }
     if(path==='/references'&&request.method==='GET') {
       const [catalog,snapshot]=await Promise.all([resourceCatalog(env),scanReferences(env,fetcher,request.headers.get('X-GitHub-Read-Token'))]);
@@ -171,7 +243,7 @@ export async function resourceAdminRoute(request,env,ctx,accounts,fetcher=fetch)
       const target=url.searchParams.get('folder'),folder=target===null?null:folderPath(target);
       const scoped=url.searchParams.get('destination')==='entry';let folderSnapshot;
       if(scoped&&!folder)return json({error:'INVALID_FOLDER'},400);
-      if(!scoped&&target!==null){if(folder===null)return json({error:'INVALID_FOLDER'},400);folderSnapshot=await readFolderState(env);const catalog=await resourceCatalog(env,folderSnapshot);if(folder&&!catalog.folders.includes(folder))return json({error:'FOLDER_NOT_FOUND'},409);}
+      if(!scoped&&target!==null){if(folder===null)return json({error:'INVALID_FOLDER'},400);folderSnapshot=await readFolderState(env);if(folder&&!folderSnapshot.state.folders.includes(folder)){const catalog=await resourceCatalog(env,folderSnapshot);if(!catalog.folders.includes(folder))return json({error:'FOLDER_NOT_FOUND'},409);}}
       if(Number(request.headers.get('Content-Length'))>MAX_UPLOAD)return json({error:'INPUT_TOO_LARGE'},413);
       const name=String(url.searchParams.get('name')||'').normalize('NFC').replace(/[\\/:*?"<>|#\x00-\x1f\x7f]/g,'_').replace(/^\.+/,'_').slice(0,150),extension=name.split('.').pop().toLowerCase();
       if(!types[extension]||!name||!name.includes('.'))return json({error:'INVALID_FILE_TYPE'},400);
@@ -194,6 +266,7 @@ export async function resourceAdminRoute(request,env,ctx,accounts,fetcher=fetch)
       let folderWarning;
       if(object&&!scoped&&target!==null)try{const state={...folderSnapshot.state,assignments:{...folderSnapshot.state.assignments,[key]:folder}};await writeFolderState(env,state,folderSnapshot.revision);}catch(error){if(error.message!=='FOLDER_CHANGED')throw error;folderWarning='FOLDER_CHANGED';}
       await env.PUBLIC_UPLOADS.delete('.deleted/'+key);
+      if(object)await invalidateCatalogCache(env);
       return json({key,path:publicUrl(key),bytes:bytes.length,sha256,contentType:types[extension],reused:!object,folderWarning,...(scoped?{folder}:{}),...dimensions});
     }
     if((path==='/delete'||path==='/recycle-screenshot')&&request.method==='POST') {
@@ -208,18 +281,25 @@ export async function resourceAdminRoute(request,env,ctx,accounts,fetcher=fetch)
           return json({error:'NOT_DOSSIER_SCREENSHOT'},409);
         if(file.customMetadata.sha256!==input.sha256)return json({error:'RESOURCE_CHANGED'},409);
       }else{
-        const [catalog,snapshot]=await Promise.all([resourceCatalog(env),scanReferences(env,fetcher,request.headers.get('X-GitHub-Read-Token'))]);
+        const [head,snapshot]=await Promise.all([env.PUBLIC_UPLOADS.head(key),scanReferences(env,fetcher,request.headers.get('X-GitHub-Read-Token'))]);
         if(snapshot.commit!==input.commit)return json({error:'REFERENCE_SOURCE_CHANGED'},409);
         if(referencesFor(key,snapshot).length)return json({error:'RESOURCE_REFERENCED'},409);
         commit=snapshot.commit;
-        file=catalog.files.find(f=>f.key===key);
-        if(!file||file.sha256!==input.sha256)return json({error:'RESOURCE_CHANGED'},409);
+        let fileSha=head?.customMetadata?.sha256;
+        if(head&&!fileSha){
+          const initialObject=await env.PUBLIC_UPLOADS.get('.catalog/initial.json');
+          const initial=initialObject?await boundedJson(initialObject):{files:[]};
+          const seed=initial.files.find(f=>f.key===key&&f.bytes===head.size&&f.md5===head.etag);
+          fileSha=seed?.sha256;
+        }
+        if(!head||fileSha!==input.sha256)return json({error:'RESOURCE_CHANGED'},409);
+        file=head;
       }
       const object=await env.PUBLIC_UPLOADS.get(key,{onlyIf:{etagMatches:file.etag}});if(!object?.body)return json({error:'RESOURCE_CHANGED'},409);
       const trashKey='.trash/'+new Date().toISOString().replace(/[:.]/g,'-')+'/'+key;
       await env.PUBLIC_UPLOADS.put(trashKey,object.body,{httpMetadata:object.httpMetadata,customMetadata:{...object.customMetadata,originalKey:key,sha256:input.sha256}});
       await env.PUBLIC_UPLOADS.put('.deleted/'+key,JSON.stringify({trashKey,commit}),{httpMetadata:{contentType:'application/json'}});
-      await env.PUBLIC_UPLOADS.delete(key);return json({status:'archived',key,trashKey});
+      await env.PUBLIC_UPLOADS.delete(key);await invalidateCatalogCache(env);return json({status:'archived',key,trashKey});
     }
     if(path==='/restore'&&request.method==='POST') {
       const input=await boundedJson(request,8192),key=publicKey(publicUrl(String(input.key||'')));
@@ -228,7 +308,7 @@ export async function resourceAdminRoute(request,env,ctx,accounts,fetcher=fetch)
       if(!backup?.body||backup.customMetadata.originalKey!==key)return json({error:'BACKUP_NOT_FOUND'},404);
       const restored=await env.PUBLIC_UPLOADS.put(key,backup.body,{onlyIf:{etagDoesNotMatch:'*'},httpMetadata:backup.httpMetadata,customMetadata:backup.customMetadata});
       if(!restored)return json({error:'RESTORE_CONFLICT'},409);
-      await env.PUBLIC_UPLOADS.delete('.deleted/'+key);return json({status:'restored',key,path:publicUrl(key)});
+      await env.PUBLIC_UPLOADS.delete('.deleted/'+key);await invalidateCatalogCache(env);return json({status:'restored',key,path:publicUrl(key)});
     }
     return json({error:'NOT_FOUND'},404);
   }catch(error){const conflicts=new Set(['FOLDER_CHANGED','FOLDER_EXISTS','FOLDER_NOT_FOUND','FOLDER_NOT_EMPTY','RESOURCE_CHANGED','RESOURCE_NAME_EXISTS']),invalid=new Set(['INVALID_FOLDER','INVALID_SELECTION','INVALID_FOLDER_ACTION','FOLDER_LIMIT','INVALID_RESOURCE_NAME','RESOURCE_EXTENSION_CHANGED']);const codes=new Set(['INPUT_TOO_LARGE','EMPTY_BODY','UPLOAD_CONFLICT','REFERENCE_TOKEN_REQUIRED','REFERENCE_SOURCE_NOT_CONFIGURED','REFERENCE_SOURCE_UNAVAILABLE','INVALID_REFERENCE_COMMIT','REFERENCE_TREE_TRUNCATED','REFERENCE_SCAN_TOO_LARGE','REFERENCE_CONTENT_UNAVAILABLE','REFERENCE_SOURCE_CHANGED',...conflicts,...invalid]);return json({error:codes.has(error.message)?error.message:'RESOURCE_OPERATION_FAILED'},error.message==='INPUT_TOO_LARGE'?413:conflicts.has(error.message)?409:invalid.has(error.message)?400:503);}

@@ -1,7 +1,7 @@
 ---
 title: 夺命邮差：脑损伤
 status:
-  - 考虑制作补丁
+  - 已制作补丁
 gameMetadata:
   platforms:
     - PC

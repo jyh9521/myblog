@@ -13,4 +13,4 @@ pinned: false
 gameSlug: realms-of-the-haunting
 ---
 
-工作中……
+工作中……[用户手册](/uploads/cms/2e1a40b576913e1facbed8997b511442913a2cdeb44151d944e2df31442a8547/815a5ecc5588349164ac938686d5147ecf00d14d0fe178631ea718af152f9763/Manual_zh-CN.pdf "pdf-embed")

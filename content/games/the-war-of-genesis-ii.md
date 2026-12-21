@@ -50,6 +50,8 @@ manual:
 events:
   - date: 2026-12-18
     title: 开始汉化工作
+  - date: 2026-12-21
+    title: 开始测试汉化
 projects:
   - url: https://github.com/jyh9521/The-War-of-Genesis-2-CN
     name: 《创世纪战2》（The War of Genesis 2）简体中文汉化项目

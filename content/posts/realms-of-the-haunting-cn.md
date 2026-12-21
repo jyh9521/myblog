@@ -13,4 +13,8 @@ pinned: false
 gameSlug: realms-of-the-haunting
 ---
 
-工作中……[用户手册](/uploads/cms/2e1a40b576913e1facbed8997b511442913a2cdeb44151d944e2df31442a8547/815a5ecc5588349164ac938686d5147ecf00d14d0fe178631ea718af152f9763/Manual_zh-CN.pdf "pdf-embed")
+工作中……
+
+[用户手册](/uploads/cms/2e1a40b576913e1facbed8997b511442913a2cdeb44151d944e2df31442a8547/815a5ecc5588349164ac938686d5147ecf00d14d0fe178631ea718af152f9763/Manual_zh-CN.pdf "pdf-embed")
+
+[《幽魂之境》中文攻略](/uploads/cms/fc152c5f3378a02c9fb2b88ef0a34b12ab7750c2d87488cc3aae9b4ea7901d2f/815a5ecc5588349164ac938686d5147ecf00d14d0fe178631ea718af152f9763/%E3%80%8A%E5%B9%BD%E9%AD%82%E4%B9%8B%E5%A2%83%E3%80%8B%E4%B8%AD%E6%96%87%E6%94%BB%E7%95%A5.pdf "pdf-embed")

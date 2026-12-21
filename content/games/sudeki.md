@@ -112,6 +112,8 @@ hltb:
 events:
   - date: 2026-12-18
     title: 开始汉化工作
+  - date: 2026-12-22
+    title: 开始测试汉化
 projects:
   - url: https://github.com/jyh9521/Sudeki-Fix
     name: 《魔幻战士》（Sudeki）综合增强修复

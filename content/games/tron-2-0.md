@@ -1,7 +1,7 @@
 ---
 title: 电子世界争霸战 2.0
 status:
-  - 考虑制作补丁
+  - 正在制作补丁
 gameMetadata:
   platforms:
     - macOS

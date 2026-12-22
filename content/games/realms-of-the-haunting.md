@@ -97,6 +97,8 @@ events:
     title: 开始汉化工作
   - date: 2026-12-20
     title: 开始测试汉化
+  - date: 2026-12-22
+    title: 已发布汉化补丁
 projects:
   - url: https://github.com/jyh9521/Realms-of-the-Haunting-CN
     name: 《幽魂之境》（Realms of the Haunting）简体中文汉化项目

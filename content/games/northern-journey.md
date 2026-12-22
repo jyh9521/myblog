@@ -1,7 +1,7 @@
 ---
 title: 北方之旅
 status:
-  - 正在制作补丁
+  - 已制作补丁
 gameMetadata:
   platforms:
     - PC

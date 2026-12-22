@@ -1,7 +1,7 @@
 ---
 title: 最后的快车：黄金版
 status:
-  - 考虑制作补丁
+  - 正在制作补丁
 gameMetadata:
   platforms:
     - iOS
@@ -107,4 +107,7 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/252710/
+events:
+  - date: 2026-12-20
+    title: 开始汉化工作
 ---

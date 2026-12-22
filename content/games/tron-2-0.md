@@ -69,5 +69,5 @@ projects:
   - url: https://github.com/jyh9521/TRON-2.0-CN
     name: 《电子世界争霸战2.0》（TRON 2.0）简体中文汉化项目
     type: 汉化补丁
-    releaseUrl: https://github.com/jyh9521/TRON-2.0-CN/release
+    releaseUrl: https://github.com/jyh9521/TRON-2.0-CN/releases
 ---

@@ -59,6 +59,7 @@ Steam 上目前在售的[《Realms of the Haunting》](https://store.steampowere
 所以我干脆把按键也改了，应该…大概…符合大多数人的习惯…吧？
 
 | 按键 | 功能 |
+| --- | --- |
 | W / S | 前进 / 后退 |
 | A / D | 左右平移 |
 | Q / E | 左右转身 |

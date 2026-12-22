@@ -42,6 +42,18 @@ const patches = [
     marker: 'iO=e=>{let t=$()??Qy();t&&!$()&&ig(t.clone());let n=Q(t)?t.anchor.getNode():null;',
     replacement: 'iO=e=>{let t=$()??Qy();t&&!$()&&ig(t.clone());Q(t)&&Dfe(!0)&&(t=$());let n=Q(t)?t.anchor.getNode():null;',
   },
+  {
+    // GFM needs exactly one delimiter row, after the first row. Upstream only
+    // wrote it after rows flagged as header rows, so pasted tables lost it.
+    name: 'table delimiter after first row',
+    marker: 'let a=!1;e.getChildren().forEach(e=>{qT(e)&&(r.push(Gme(',
+    replacement: 'let a=!t.length;e.getChildren().forEach(e=>{qT(e)&&(r.push(Gme(',
+  },
+  {
+    name: 'table delimiter header flag',
+    marker: '.trim()),i.push(e),e.__headerState===UT.ROW&&(a=!0))}),t.push(',
+    replacement: '.trim()),i.push(e))}),t.push(',
+  },
 ];
 
 function patch(source) {

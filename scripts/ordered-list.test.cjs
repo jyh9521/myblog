@@ -140,5 +140,5 @@ test('undo/redo restores the same list numbering and table in one edit', () => {
 test('patches fail closed when upstream code changes and the CMS URL invalidates old caches', () => {
   assert.throws(() => patch(source.replace('()=>Dfe(),2)', '()=>Dfe(false),2)')), /empty item exit/);
   assert.throws(() => patch(source.replace('o.insert(t(n).splice(0,0,r))', 'o.insert(t(n))')), /block split/);
-  assert.match(fs.readFileSync('public/sveltia/index.html', 'utf8'), /draft-slug\.js\?v=list-numbering-20261116/);
+  assert.match(fs.readFileSync('public/sveltia/index.html', 'utf8'), /draft-slug\.js\?v=table-delimiter-20261222/);
 });

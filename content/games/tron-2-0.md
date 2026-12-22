@@ -62,4 +62,7 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/327740/
+events:
+  - date: 2026-12-22
+    title: 开始汉化工作
 ---

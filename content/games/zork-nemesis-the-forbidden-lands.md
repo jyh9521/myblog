@@ -1,5 +1,5 @@
 ---
-title: 魔域：复仇女神 禁地
+title: 佐克：复仇女神 禁地
 status:
   - 考虑制作补丁
 gameMetadata:

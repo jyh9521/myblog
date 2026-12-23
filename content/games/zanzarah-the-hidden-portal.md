@@ -1,7 +1,7 @@
 ---
 title: 赞扎拉：隐藏的传送门
 status:
-  - 正在制作补丁
+  - 想玩
 gameMetadata:
   platforms:
     - PC

@@ -1,5 +1,5 @@
 ---
-title: 魔域：大审判官
+title: 佐克：大审判官
 status:
   - 考虑制作补丁
 gameMetadata:

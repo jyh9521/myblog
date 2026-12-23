@@ -1,7 +1,7 @@
 ---
 title: 斯芬克斯与被诅咒的木乃伊
 status:
-  - 考虑制作补丁
+  - 正在制作补丁
 gameMetadata:
   platforms:
     - GameCube

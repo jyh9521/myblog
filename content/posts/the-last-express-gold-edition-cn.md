@@ -10,6 +10,7 @@ tags:
   - 汉化
   - 游戏
 pinned: false
+gameSlug: the-last-express
 ---
 
 工作中……

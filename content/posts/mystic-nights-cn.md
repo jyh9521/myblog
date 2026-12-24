@@ -10,6 +10,7 @@ tags:
   - 汉化
   - 游戏
 pinned: false
+gameSlug: mystic-nights
 ---
 
 工作中……

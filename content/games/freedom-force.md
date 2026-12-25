@@ -77,4 +77,9 @@ hltb:
     updatedAt: 2026-10-09T01:31:55.582Z
   title: Freedom Force
   url: https://howlongtobeat.com/game/3694
+events:
+  - date: 2026-12-22
+    title: 开始汉化工作
+  - date: 2026-12-25
+    title: 开始测试汉化
 ---

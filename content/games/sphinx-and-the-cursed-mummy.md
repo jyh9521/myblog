@@ -94,4 +94,9 @@ events:
     title: 开始汉化工作
   - date: 2026-12-24
     title: 开始测试汉化
+projects:
+  - url: https://github.com/jyh9521/Sphinx-and-the-Cursed-Mummy-CN
+    name: 《斯芬克斯与被诅咒的木乃伊》（Sphinx and the Cursed Mummy）简体中文汉化项目
+    type: 汉化补丁
+    releaseUrl: https://github.com/jyh9521/Sphinx-and-the-Cursed-Mummy-CN/releases
 ---

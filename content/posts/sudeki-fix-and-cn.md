@@ -1,4 +1,6 @@
 ---
+aliases:
+  - /posts/sudeki-cn/
 title: 《魔幻战士》综合增强修复 + 简体中文汉化补丁
 date: 2026-12-19
 description: |-

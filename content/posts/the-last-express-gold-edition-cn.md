@@ -10,6 +10,13 @@ tags:
   - 汉化
   - 游戏
 pinned: false
+updatedAt: 2026-12-25
+updateNote: |-
+  更新v0.1.2：
+  - 重做字幕显示：最多同时显示 3 个声音的字幕，并按说话人分颜色。
+  - 小音量的背景对白也补上了字幕。
+  - 物品栏的标题、返回按钮和四个文件类物品的图标改成了中文。
+  - 改正了一批对白字幕。
 gameSlug: the-last-express
 ---
 
@@ -39,6 +46,7 @@ gameSlug: the-last-express
 - 提示和传记：150 组提示，20 个人物的传记。
 - 原版字幕：外语对白的字幕，1000 多条。
 - 新增字幕：原版没有字幕的对白，补了 3000 条，下面单独说。
+- 字幕显示：重做了一套，几个人同时说话也能都显示出来，并且按说话人分了颜色，下面单独说。
 - 图片：一共 190 多张，包括电报、信件、日记、剪报、旅客名单、时刻表，还有结局的手写日记。
 - 报纸：两天的《纪事报》，第 2 版整版翻译，头版翻译了个人启事那一栏，按报纸的样子重新排了版，连地图上的地名也换成了中文。
 - 字体：游戏里的字体都补上了中文。
@@ -69,6 +77,28 @@ gameSlug: the-last-express
 
 即便如此，我也不敢保证完美无缺，肯定还会有漏网之鱼。有几处几种语言都听不清的，我就留空了，不敢硬编。
 
+### 关于字幕的显示和颜色
+
+字幕补完以后，又发现了一个新问题。
+
+原版的字幕系统一次只能给一个声音出字幕。可这游戏偏偏最喜欢让好几个人同时说话，你在走廊里站着，左边包厢在吵架，右边列车员在敲门，结果要么上一句还没看完就被下一句顶掉，要么干脆就不显示了。
+
+原版外语对白本来就不多，所以问题不明显。现在所有对白都有字幕了，这毛病就藏不住了……
+
+所以干脆自己写了一套字幕显示，替换掉了原版的：
+
+- 最多同时显示 3 个声音的字幕，一共 6 行，不会再互相顶掉。
+- 一句话出现以后位置是固定的，不会因为别人开口就跳来跳去。
+- 按说话人分了颜色，一共 26 种。主角凯斯是金色，安娜是粉色，奥古斯特是橙色，克洛诺斯是紫色，塔季扬娜是浅蓝色，其他人也各有各的颜色，同一个人从头到尾都是同一种。
+
+![说话人颜色](/uploads/cms/e1dcbe52e00124dab7deeb6624cbcbfe030549e9f98133ec04e42dde4edd50fa/e02895ce663d89afc476adcaa8288b6860739e5f4eb5fde3cc06ecf96f679a07/%E8%AF%B4%E8%AF%9D%E4%BA%BA%E9%A2%9C%E8%89%B2.png "说话人颜色")
+
+这样几个人同时说话的时候，看颜色就知道哪句是谁说的了。
+
+至于每句话是谁说的，游戏文件里并没有记录，只能自己标。我时按照对白内容和剧情一句一句判断，然后又用声纹模型把 4000 多句配音核对了一遍的。
+
+目前 4036 句里标了 3967 句，剩下几十句实在判断不出来的，就用默认的白色。
+
 
 
 ---
@@ -85,7 +115,7 @@ gameSlug: the-last-express
 
 ![安装器](/uploads/cms/6bbeb0b2ffe49be75815139a82a86c34bef4676900597c2d8384eeaf557fc782/e02895ce663d89afc476adcaa8288b6860739e5f4eb5fde3cc06ecf96f679a07/%E5%AE%89%E8%A3%85%E5%99%A8.png "安装器")
 
-1. 退出游戏，运行 `The-Last-Express-Gold-Edition-CN-v0.1.0.exe`。
+1. 退出游戏，运行 `The-Last-Express-Gold-Edition-CN-v0.1.2.exe`。
 2. 安装器会自己寻找游戏目录，如果没找到或者找错了，可以点「更改」手动选择。
 3. 点「安装汉化」，如果弹出管理员权限，请允许。
 4. 装完从 Steam 启动游戏即可。
@@ -130,6 +160,12 @@ gameSlug: the-last-express
 
 菜单彩蛋上的地图，一共 6 张，不影响玩。
 
+### 4. 少数字幕的颜色可能标错
+
+声纹核对在普通对白里很准，但过场动画有配乐干扰，就没那么可靠了。另外不到一秒的短句（“是的”“谢谢”之类）声纹也认不出来，只能按内容猜。
+
+如果看到颜色和说话的人对不上，告诉我是哪一句就行。
+
 ### 问题反馈
 
 遇到漏翻、错字、字幕没显示、闪退之类的问题，可以到 [GitHub Issues](https://github.com/jyh9521/The-Last-Express-Gold-Edition-CN/issues) 或者[哔哩哔哩](https://space.bilibili.com/10119)告诉我。
@@ -143,7 +179,6 @@ gameSlug: the-last-express
 
 
 ## 六、截图
-
 
 
 
@@ -173,6 +208,7 @@ gameSlug: the-last-express
 
 - [思源黑体](https://github.com/google/fonts/tree/main/ofl/notosanssc)、[思源宋体](https://github.com/google/fonts/tree/main/ofl/notoserifsc)、[龙藏体](https://github.com/google/fonts/tree/main/ofl/longcang)、[马善政楷书](https://github.com/google/fonts/tree/main/ofl/mashanzheng)、[朱雀仿宋](https://github.com/TrionesType/zhuque)：游戏和图片里的中文。
 - [LaMa](https://github.com/advimman/lama)：擦掉报纸地图上的英文地名。
+- [WeSpeaker](https://github.com/wenet-e2e/wespeaker)：核对每句对白是谁说的。
 
 ## 版权与开源声明
 

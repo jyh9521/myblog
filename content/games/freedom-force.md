@@ -82,4 +82,9 @@ events:
     title: 开始汉化工作
   - date: 2026-12-25
     title: 开始测试汉化
+projects:
+  - url: https://github.com/jyh9521/Freedom-Force-CN
+    name: 《自由力量》（Freedom Force）简体中文汉化项目
+    type: 汉化补丁
+    releaseUrl: https://github.com/jyh9521/Freedom-Force-CN/releases
 ---

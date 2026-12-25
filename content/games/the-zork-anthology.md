@@ -1,7 +1,7 @@
 ---
 title: 佐克选集
 status:
-  - 考虑制作补丁
+  - 正在制作补丁
 gameMetadata:
   platforms:
     - PC
@@ -69,4 +69,9 @@ manual:
       note: ''
       region: ''
       url: https://www.gog.com/zh/game/the_zork_anthology
+events:
+  - date: 2026-12-23
+    title: 开始汉化工作
+  - date: 2026-12-25
+    title: 开始测试汉化
 ---

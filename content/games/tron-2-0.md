@@ -65,6 +65,8 @@ manual:
 events:
   - date: 2026-12-22
     title: 开始汉化工作
+  - date: 2026-12-25
+    title: 开始测试汉化
 projects:
   - url: https://github.com/jyh9521/TRON-2.0-CN
     name: 《电子世界争霸战2.0》（TRON 2.0）简体中文汉化项目

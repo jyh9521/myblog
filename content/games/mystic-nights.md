@@ -67,4 +67,7 @@ hltb:
 events:
   - date: 2026-11-04
     title: 开始汉化工作
+projects:
+  - url: https://github.com/jyh9521/Mystic-Nights-CN
+    type: 汉化补丁
 ---

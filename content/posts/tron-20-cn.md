@@ -175,6 +175,10 @@ Steam 上目前在售的[《TRON 2.0》](https://store.steampowered.com/app/3277
 
 ## 七、截图
 
+![启动器](/uploads/cms/31170cee65eb21df17c89db97a56d04deb8df0e4aede17efa1ac861cb8c5b8e9/%E5%90%AF%E5%8A%A8%E5%99%A8.png "启动器")
+
+![帮助文档](/uploads/cms/d8bd28626b4e411e1520eaa73d42d25ee9e85bad956f1f973078bc8176341b12/%E5%B8%AE%E5%8A%A9%E6%96%87%E6%A1%A3.png "帮助文档")
+
 ![主菜单](/uploads/cms/29b3afb73edc2e0cc69cf43999f94ade8cf8aef08520b025ad9d1d7b3fb17407/475687aeb793278a22484c0350011d128f849581b6c6da3c4b03665a2c18a524/20261223100527_1.jpg "主菜单")
 
 ![过场动画字幕](/uploads/cms/0bd888840e5847aecf905af38a243959c6f0fc138ec149c3d1ba0c6cd897507c/475687aeb793278a22484c0350011d128f849581b6c6da3c4b03665a2c18a524/20261223100640_1.jpg "过场动画字幕")

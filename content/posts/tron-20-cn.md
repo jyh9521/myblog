@@ -123,6 +123,8 @@ Steam 上目前在售的[《TRON 2.0》](https://store.steampowered.com/app/3277
 
 1.042 必须装在 Killer App Mod 前面，装好 Killer App Mod 以后就不要再装它了。
 
+本人<span data-text-color="#dc2626" data-text-size="">仅对</span>汉化补丁负责，非官方补丁或者 Killer App 安装时出现的任何问题，<span data-text-color="#dc2626" data-text-size="">请不要问我</span>，我绝对不会回答。
+
 安装器这次做成了和游戏差不多的霓虹风格\~
 
 ![安装器](/uploads/cms/1a89ef0dc815d8c83a34d683bbcc76efd93719d27b0300030222e40bcabf6395/475687aeb793278a22484c0350011d128f849581b6c6da3c4b03665a2c18a524/%E5%AE%89%E8%A3%85%E5%99%A8.png "安装器")
@@ -137,7 +139,7 @@ Steam 上目前在售的[《TRON 2.0》](https://store.steampowered.com/app/3277
 
 ### 几个可能遇到的问题
 
-- 安装 Killer App Mod 的时候窗口卡住不动：如果你开着 Wallpaper Engine，请把它退出，安装就会自己继续，不要急着结束安装程序。
+- 安装 Killer App Mod 的时候窗口<span data-text-color="#dc2626" data-text-size="">卡住</span>不动：如果你开着 Wallpaper Engine，请把它退出，安装就会自己继续，不要急着结束安装程序。
 - 安装器没有签名，可能会被 Windows 或者杀毒软件拦截。如果有疑虑，可以去 GitHub 审阅源码以后自己构建。
 - 用 Steam 验证过文件完整性以后，启动器和手册会变回英文，再运行一次安装器，点「修复」就行。
 

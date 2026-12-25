@@ -89,4 +89,9 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/606710/
+events:
+  - date: 2026-12-23
+    title: 开始汉化工作
+  - date: 2026-12-24
+    title: 开始测试汉化
 ---

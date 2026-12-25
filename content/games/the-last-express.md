@@ -62,11 +62,9 @@ summary:
     language: en
     url: https://rawg.io/games/2293
   text: |-
-    欢迎登上 1914 年的东方快车，体验这款由《波斯王子》创作者乔丹·麦斯纳（Jordan Mechner）打造的屡获殊荣的悬疑冒险游戏，现已首次登陆 iOS 平台！
+    欢迎登上 1914 年的东方快车，体验这款由《波斯王子》创作者乔丹·麦斯纳（Jordan Mechner）打造的屡获殊荣的悬疑冒险游戏。
 
     1914 年 7 月。欧洲正处于战争边缘，豪华的东方快车自巴黎驶往君士坦丁堡，将美国医生罗伯特·卡斯（Robert Cath）卷入了一场充满背叛、浪漫与国际阴谋的漩涡之中。
-
-    《最后快车》（The Last Express）是这款 1997 年享誉国际的 PC 经典之作在 iOS 平台上的完整、忠实移植版。
 
     游戏特色：
     - 20 小时以上的游戏时长
@@ -76,12 +74,6 @@ summary:
     - 你的行动会影响其他角色的行为，让每一次通关体验都截然不同
     - 回溯功能允许你回到故事中的任意时间点并选择不同的行动方案
     - 支持 5 种语言游玩：英语、法语、德语、意大利语和西班牙语
-
-    仅限 iOS 的独家附加功能：
-    - 解锁具有挑战性的成就，考验你的侦探技巧
-    - 专为 iOS 量身打造的动态三级提示系统
-    - 20 个可解锁的角色生平传记
-    - 可随时重新观看已解锁的过场动画
 
     **** 媒体评价！Metacritic 评分高达 90% ****
     “《最后快车》正是那种冒险游戏粉丝，或者单纯的好故事爱好者不容错过的游戏。” 4/4 - Slide To Play
@@ -110,4 +102,9 @@ manual:
 events:
   - date: 2026-12-20
     title: 开始汉化工作
+projects:
+  - url: https://github.com/jyh9521/The-Last-Express-Gold-Edition-CN
+    name: 《最后的快车：黄金版》（The Last Express Gold Edition）简体中文汉化项目
+    type: 汉化补丁
+    releaseUrl: https://github.com/jyh9521/The-Last-Express-Gold-Edition-CN/releases
 ---

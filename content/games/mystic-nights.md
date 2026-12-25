@@ -65,6 +65,6 @@ hltb:
   title: Mystic Nights
   url: https://howlongtobeat.com/game/56098
 events:
-  - date: 2026-11-01
+  - date: 2026-11-04
     title: 开始汉化工作
 ---

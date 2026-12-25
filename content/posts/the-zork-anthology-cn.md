@@ -169,9 +169,15 @@ GOG 上在售的[《The Zork Anthology》](https://www.gog.com/en/game/the_zork_
 
 ## 七、游戏截图
 
+![佐克：地下大帝国](/uploads/cms/da0d1c6027c406e7bcc6a5e1850022ad2ed7bc337b2cd9c53f8f5702c3763e02/d79a7e62cfc7d4d739ac2574213b6e5e7c3cea97d59c8ae65cd2e0b6198ca1c7/%E4%BD%90%E5%85%8B%EF%BC%9A%E5%9C%B0%E4%B8%8B%E5%A4%A7%E5%B8%9D%E5%9B%BD.png "佐克：地下大帝国")
 
+![](/uploads/cms/203f193919c769c6d610cbb253c8b739ba10fb78865cc1737e1d5ea43400bbb6/d79a7e62cfc7d4d739ac2574213b6e5e7c3cea97d59c8ae65cd2e0b6198ca1c7/%E4%BD%90%E5%85%8BII%EF%BC%9A%E5%BC%97%E7%BD%97%E5%8D%9A%E6%BB%8B%E7%9A%84%E5%B7%AB%E5%B8%88.png)
 
+![佐克III：地下城主](/uploads/cms/57cf58a0f1771e76c1275b73a860a318819b9a2534c28ae05c0267bb77ed0882/d79a7e62cfc7d4d739ac2574213b6e5e7c3cea97d59c8ae65cd2e0b6198ca1c7/%E4%BD%90%E5%85%8BIII%EF%BC%9A%E5%9C%B0%E4%B8%8B%E5%9F%8E%E4%B8%BB.png "佐克III：地下城主")
 
+![超越佐克：昆多的椰子](/uploads/cms/d65b240aafc00ffc9333c7f426d225f29a0a1adbcfcdb79ff455faf5ab072a85/d79a7e62cfc7d4d739ac2574213b6e5e7c3cea97d59c8ae65cd2e0b6198ca1c7/%E8%B6%85%E8%B6%8A%E4%BD%90%E5%85%8B%EF%BC%9A%E6%98%86%E5%A4%9A%E7%9A%84%E6%A4%B0%E5%AD%90.png "超越佐克：昆多的椰子")
+
+![佐克零：梅加博兹的复仇](/uploads/cms/3a2eb3442b3ce3a9def08e3398e116aa007bad21bd7caadccb36dd0a24d0edcd/d79a7e62cfc7d4d739ac2574213b6e5e7c3cea97d59c8ae65cd2e0b6198ca1c7/%E4%BD%90%E5%85%8B%E9%9B%B6%EF%BC%9A%E6%A2%85%E5%8A%A0%E5%8D%9A%E5%85%B9%E7%9A%84%E5%A4%8D%E4%BB%87.png "佐克零：梅加博兹的复仇")
 
 
 

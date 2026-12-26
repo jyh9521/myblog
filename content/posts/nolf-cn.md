@@ -8,7 +8,7 @@ description: |-
   > 《秘密特工：无人永生》简体中文汉化补丁
   > 基于 NOLF Modernizer v1.006 Patch 4
 resourceFolder: chinesetranslationpatch/nolf-cn
-cover: /uploads/chinesetranslationpatch/nolf/%E5%B0%81%E9%9D%A2.webp
+cover: /uploads/cms/6b02424580c5fd11c905f8bcc874670eda4f6aac11a19df0ec696e24bca3a054/de282dd23eb6e621448328cc92931f950418533d2e2db4f0e4a18ad85c544452/%E5%B0%81%E9%9D%A2%E5%9B%BE.webp
 tags:
   - 汉化
   - 游戏

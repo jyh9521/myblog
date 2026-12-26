@@ -1,7 +1,7 @@
 ---
 title: 电子世界争霸战 2.0
 status:
-  - 正在制作补丁
+  - 已制作补丁
 gameMetadata:
   platforms:
     - macOS
@@ -67,6 +67,8 @@ events:
     title: 开始汉化工作
   - date: 2026-12-25
     title: 开始测试汉化
+  - date: 2026-12-26
+    title: 已发布汉化补丁
 projects:
   - url: https://github.com/jyh9521/TRON-2.0-CN
     name: 《电子世界争霸战2.0》（TRON 2.0）简体中文汉化项目

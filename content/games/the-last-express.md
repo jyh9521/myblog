@@ -1,7 +1,7 @@
 ---
 title: 最后的快车：黄金版
 status:
-  - 正在制作补丁
+  - 已制作补丁
 gameMetadata:
   platforms:
     - iOS
@@ -102,6 +102,8 @@ manual:
 events:
   - date: 2026-12-20
     title: 开始汉化工作
+  - date: 2026-12-26
+    title: 已发布汉化补丁
 projects:
   - url: https://github.com/jyh9521/The-Last-Express-Gold-Edition-CN
     name: 《最后的快车：黄金版》（The Last Express Gold Edition）简体中文汉化项目

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useLayoutEffect, useMemo, useState } from 'react';
+import { useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Post } from '../../lib/posts';
 import { articleText, searchTerms, matchExcerpt, highlightMatches } from '../../lib/article-search';
 import PostRevision from './post-revision';
@@ -10,7 +10,7 @@ function searchable(value: string) {
   return articleText(value).toLocaleLowerCase();
 }
 
-export default function ArchiveSearch({ posts }: { posts: Post[] }) {
+export default function ArchiveSearch({ posts, notes = {} }: { posts: Post[]; notes?: Record<string, ReactNode> }) {
   const [query, setQuery] = useState('');
   const [tag, setTag] = useState('');
   const tags = useMemo(() => [...new Set(posts.flatMap(post => post.tags))].sort((a, b) => a.localeCompare(b, 'zh-CN')), [posts]);
@@ -63,7 +63,7 @@ export default function ArchiveSearch({ posts }: { posts: Post[] }) {
           {post.cover ? <img data-motion-cover={post.slug} src={post.cover} alt="" width={600} height={340} loading="lazy" decoding="async" /> : <span className="visual-placeholder" aria-hidden="true"><small>{post.tags[0] || '文章'}</small><strong>{post.title}</strong></span>}
           <span className="visual-arrow" aria-hidden="true">↗</span>
         </Link>
-        <div className="post-meta archive-card-meta">{post.pinned && <span className="pinned-badge">置顶</span>}{post.visibility === 'password' && <span className="locked-post-badge">🔒 密码访问</span>}<PostRevision date={post.date} updatedAt={post.updatedAt} updateNote={post.updateNote} note /><span className="meta-line" />{post.tags.length ? post.tags.map(item => <button type="button" className="card-tag" key={item} onClick={() => selectTag(item)}>{item}</button>) : '博客'}</div>
+        <div className="post-meta archive-card-meta">{post.pinned && <span className="pinned-badge">置顶</span>}{post.visibility === 'password' && <span className="locked-post-badge">🔒 密码访问</span>}<PostRevision date={post.date} updatedAt={post.updatedAt} note={notes[post.slug]} /><span className="meta-line" />{post.tags.length ? post.tags.map(item => <button type="button" className="card-tag" key={item} onClick={() => selectTag(item)}>{item}</button>) : '博客'}</div>
         <h3><Link href={`/posts/${post.slug}/`}><MatchedText text={post.title} query={query} /></Link></h3>
         {query.trim() ? <p className="search-excerpt"><MatchedText text={matchExcerpt(post.body, post.description, query)} query={query} /></p> : post.description && <p>{post.description}</p>}
         <Link className="read-more" href={`/posts/${post.slug}/`}>阅读全文 <span aria-hidden="true">→</span></Link>

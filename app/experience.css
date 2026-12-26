@@ -4,3 +4,17 @@
 /* CJK display type: strong negative tracking crowds Chinese glyphs. */
 html:lang(zh-CN) :is(h1,h2,h3){letter-spacing:-.015em}
 :root[data-theme=dark] .share-button{background:#512b32;color:#ffb3ba}
+/* Update notes: Markdown in the article header, clamped previews in listings. */
+.note-md{overflow-wrap:anywhere}
+html .m3-site .note-md :is(p,ul,ol,li,blockquote,h1,h2,h3,h4,h5,h6){display:block;min-height:0;margin:0;padding:0;border:0;overflow:visible;font-size:inherit;line-height:inherit;letter-spacing:normal;color:inherit;white-space:normal}
+html .m3-site .note-md li{display:list-item}
+html .m3-site .note-md ul{list-style:disc outside;padding-left:1.4em}
+html .m3-site .note-md ol{list-style:decimal outside;padding-left:1.7em}
+.note-md a{color:var(--red);text-decoration:underline;text-underline-offset:.2em}
+.note-md img{max-width:100%;height:auto}
+.note-md:not(.note-md-compact)>*+*{margin-top:.4em}
+.update-note>strong{display:block;margin-bottom:4px;color:var(--ink)}
+.note-md-compact{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;color:var(--muted)}
+.home-update-link .note-md-compact{-webkit-line-clamp:3;font-size:13px;line-height:1.55}
+.home-feed .note-md-compact{font-size:13px;line-height:1.6;margin-bottom:14px}
+@media(max-width:760px){.home-feed .note-md-compact{font-size:12px;margin-bottom:0}}

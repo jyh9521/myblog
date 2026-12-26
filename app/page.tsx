@@ -1,10 +1,16 @@
 import Link from 'next/link';
-import { getAllPosts, hasLocalAsset } from '../lib/posts';
-import { buildHomeContent, homePostDate, updateSummary } from '../lib/home-content';
+import { getAllPosts, hasLocalAsset, type Post } from '../lib/posts';
+import { buildHomeContent, homePostDate, listingNote, updateSummary } from '../lib/home-content';
 import { getGames } from '../lib/games';
 import { getChronologies } from '../lib/chronologies';
 import './home.css';
 import PostRevision from './posts/post-revision';
+import UpdateNote from './posts/update-note';
+
+function PostSummary({ post }: { post: Post }) {
+  const note = listingNote(post);
+  return note ? <UpdateNote note={note} compact /> : <p>{updateSummary(post)}</p>;
+}
 
 export default function Home() {
   const posts = getAllPosts();
@@ -32,7 +38,7 @@ export default function Home() {
         <div className="home-section-heading"><h2 id="home-updates-title">近期更新</h2><span>新文章与内容修订</span></div>
         <ol>{updates.map(post => <li key={post.slug}><Link className="home-update-link" href={`/posts/${post.slug}/`}>
           <div className="home-meta"><time dateTime={homePostDate(post)}>{homePostDate(post)}</time><span>{post.updatedAt && homePostDate(post) > post.date ? '更新' : '发布'}</span>{post.visibility === 'password' && <span>密码访问</span>}</div>
-          <h3>{post.title}</h3><p>{updateSummary(post)}</p><span className="home-update-arrow" aria-hidden="true">↗</span>
+          <h3>{post.title}</h3><PostSummary post={post} /><span className="home-update-arrow" aria-hidden="true">↗</span>
         </Link></li>)}</ol>
       </aside>}
     </section>
@@ -45,7 +51,7 @@ export default function Home() {
           <span className="visual-arrow" aria-hidden="true">↗</span>
         </Link>
         <div className="home-card-copy"><div className="post-meta"><PostRevision date={post.date} updatedAt={post.updatedAt} />{post.visibility === 'password' ? <span>密码访问</span> : post.tags[0] && <span>{post.tags[0]}</span>}</div>
-          <h3><Link href={`/posts/${post.slug}/`}>{post.title}</Link></h3><p>{updateSummary(post)}</p><Link className="read-more" href={`/posts/${post.slug}/`}>阅读全文 <span aria-hidden="true">→</span></Link>
+          <h3><Link href={`/posts/${post.slug}/`}>{post.title}</Link></h3><PostSummary post={post} /><Link className="read-more" href={`/posts/${post.slug}/`}>阅读全文 <span aria-hidden="true">→</span></Link>
         </div>
       </article>)}</div> : <p className="home-empty">{listed.length ? '更多文章整理中，先看看上面的内容吧。' : '文章即将发布。'}</p>}
     </section>

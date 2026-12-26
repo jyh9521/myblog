@@ -129,3 +129,25 @@ test('blog achievement component and CSS are removed while game dark styles rema
   assert.doesNotMatch(css, /\.achievements?\b/);
   assert.match(css, /:root\[data-theme="dark"\] \.game-shelf-item,:root\[data-theme="dark"\] \.game-timeline,:root\[data-theme="dark"\] \.game-related\{background:#1c2027/);
 });
+
+test('update notes render Markdown lines and lists in cards without nested links', () => {
+  const updateNote = '更新v0.1.2：\n第二行\n- **重做**字幕\n- [说明](https://example.com)';
+  const html = renderHome([
+    post('lead', { date: '2026-11-26' }),
+    post('noted', { date: '2026-11-25', updateNote }),
+    post('locked', { date: '2026-11-24', visibility: 'password', updateNote: 'PRIVATE NOTE' }),
+  ]);
+  assert.equal((html.match(/<div class="note-md note-md-compact">/g) || []).length, 2, 'recent updates and the feed');
+  assert.match(html, /更新v0\.1\.2：<br\/>\s*第二行/);
+  assert.match(html, /<li><strong>重做<\/strong>字幕<\/li>/);
+  assert.match(html, /<li><span>说明<\/span><\/li>/);
+  assert.doesNotMatch(html, /href="https:\/\/example\.com"|PRIVATE NOTE/);
+});
+
+test('article update note keeps links and escapes raw HTML', () => {
+  const UpdateNote = load('app/posts/update-note.tsx').default;
+  const render = note => renderToStaticMarkup(React.createElement(UpdateNote, { note }));
+  assert.equal(render(' \n'), '');
+  assert.match(render('[说明](https://example.com)'), /<a href="https:\/\/example\.com" target="_blank" rel="noopener noreferrer">说明<\/a>/);
+  assert.doesNotMatch(render('<script>alert(1)</script>'), /<script/);
+});

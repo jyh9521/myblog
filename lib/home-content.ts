@@ -31,6 +31,11 @@ export function plainDescription(post: Post): string {
   return post.visibility === 'password' ? '这篇文章需要密码访问。' : plainText(post.description);
 }
 
+/** Markdown update note for listings; empty when there is nothing readable or the article is protected. */
+export function listingNote(post: Post): string {
+  return post.visibility !== 'password' && plainText(post.updateNote) ? post.updateNote : '';
+}
+
 /** Listing summaries come from authored metadata, never the article body. */
 export function updateSummary(post: Post): string {
   if (post.visibility === 'password') return '这篇文章需要密码访问。';

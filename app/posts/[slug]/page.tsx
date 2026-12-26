@@ -9,6 +9,7 @@ import { getGames } from '../../../lib/games';
 import GiscusComments from '../../comments/giscus-comments';
 import { withImageSize } from '../../../lib/article-image-size';
 import PostRevision from '../post-revision';
+import UpdateNote from '../update-note';
 import { patchSections } from '../../../lib/post-revision';
 import { plainDescription, stripQuoteMarkers } from '../../../lib/home-content';
 
@@ -52,7 +53,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
         <div className="post-meta"><PostRevision date={post.date} updatedAt={post.updatedAt} /><span className="meta-line" />{post.tags.length ? post.tags.map(tag => <Link className="tag-link" key={tag} href={`/posts/?tag=${encodeURIComponent(tag)}`}>{tag}</Link>) : '博客'}</div>
         <h1>{post.title}</h1>
         {post.description && <p className="intro">{stripQuoteMarkers(post.description)}</p>}
-        {post.updateNote && <p className="update-note">更新说明：{post.updateNote}</p>}
+        {post.updateNote.trim() && <div className="update-note"><strong>更新说明</strong><UpdateNote note={post.updateNote} /></div>}
         {post.gameSlug && <Link className="game-reference" href={`/games/${post.gameSlug}/`}>🎮 查看游戏档案与时间线 ↗</Link>}
       </header>
       {patchLinks.length > 0 && <nav className="patch-resources" aria-label="补丁与使用"><strong>补丁与使用</strong><p>下载前，请先核对文中的适用版本与安装说明。</p><div>{patchLinks.map(link=><a key={link.label} href={link.href} title={link.title}>{link.label} <span aria-hidden="true">↓</span></a>)}</div></nav>}

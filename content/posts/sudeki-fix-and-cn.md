@@ -26,6 +26,10 @@ PC 版一直没有官方中文，移植得也比较糙，问题颇多，所以�
 
 
 
+---
+
+
+
 ## 二、为什么先做了个 Fix
 
 本来只是想做个汉化。
@@ -46,6 +50,10 @@ PC 版一直没有官方中文，移植得也比较糙，问题颇多，所以�
 它和汉化是分开的：SudekiFix 是本体，不管玩什么语言都能用；汉化只是它加载的一个模组。不想要中文，把汉化模组删掉就行，Fix 照样能用。
 
 两边都不修改游戏原文件，删掉就能恢复原版。
+
+
+
+---
 
 
 
@@ -91,6 +99,10 @@ SudekiFix 给 11 段过场动画和这些闲聊补上了字幕，自带英文，
 
 
 
+---
+
+
+
 ## 四、可选的小模组
 
 除了汉化，我还给 MOD 制作打了个基础，然后作为“表率”，制作了几个官方 MOD，都是独立的，不想要哪个可以不安装。
@@ -111,6 +123,10 @@ SudekiFix 给 11 段过场动画和这些闲聊补上了字幕，自带英文，
 
 
 
+---
+
+
+
 ## 五、简体中文汉化
 
 - **文本**：菜单、设置、物品、任务、地图、教程、怪物图鉴、对话等，一共 7300 多条，其中对话就有 3352 条。
@@ -124,6 +140,10 @@ SudekiFix 给 11 段过场动画和这些闲聊补上了字幕，自带英文，
 HP、SP 这类通用缩写没有翻译，场景里有个别招牌上的零星英文也没动。
 
 人名和地名的翻译可以参考[名词表](https://github.com/jyh9521/Sudeki-CN/blob/full-translation/locales/zh-CN/GLOSSARY.md)，一共 800 条。
+
+
+
+---
 
 
 
@@ -157,6 +177,10 @@ Steam 版没有测试过。SudekiFix 启动时会核对游戏程序，对不上�
 
 
 
+---
+
+
+
 ## 七、已知问题
 
 ### 1. 过场字幕可能有听错的地方
@@ -166,6 +190,10 @@ Steam 版没有测试过。SudekiFix 启动时会核对游戏程序，对不上�
 ### 2. 锁定敌人时，脚步看起来会打滑
 
 游戏本身没有横着走和后退的动作，绕着敌人转的时候就会这样，不影响使用。
+
+### 3. 占用过高时会爆显存。
+
+请适当调低SudekiFix内关于图形增强的选项。
 
 ### 问题反馈
 
@@ -180,7 +208,31 @@ Steam 版没有测试过。SudekiFix 启动时会核对游戏程序，对不上�
 
 
 
+---
+
+
+
 ## 八、截图
+
+![主界面](/uploads/cms/44597022b732c11eafc120e5b214fe9f0fa63b57eed8ce373e1428581bef18fa/825a9e6ff6a603c1580dc5d03df5fa9312c89593893317ebd6bd379dfd51969e/%E4%B8%BB%E7%95%8C%E9%9D%A2.png "主界面")
+
+![设置](/uploads/cms/6edcd73113d9cde7bd444ce27d51aeaf9614c243be3c1c9b3aa04a71182a5bff/825a9e6ff6a603c1580dc5d03df5fa9312c89593893317ebd6bd379dfd51969e/%E8%AE%BE%E7%BD%AE.png "设置")
+
+![Sudeki\-Fix 设置](/uploads/cms/93e5d9a7977db24e350ae8cacbfc7a1a569a7e9805e28d0e165a1c44d65d1dba/825a9e6ff6a603c1580dc5d03df5fa9312c89593893317ebd6bd379dfd51969e/SudekiFix%E8%AE%BE%E7%BD%AE.png "Sudeki-Fix 设置")
+
+![模组设置](/uploads/cms/c5e1555e3edbe44e2cc2a355f957303a6009950dfff2517c92fe62be76b19fa3/825a9e6ff6a603c1580dc5d03df5fa9312c89593893317ebd6bd379dfd51969e/%E6%A8%A1%E7%BB%84%E8%AE%BE%E7%BD%AE.png "模组设置")
+
+![读取存档界面](/uploads/cms/12e18e9c4efd9741ab3df696218e708e87bfffb01701d9c4d2be62b270db386b/825a9e6ff6a603c1580dc5d03df5fa9312c89593893317ebd6bd379dfd51969e/%E8%AF%BB%E5%8F%96%E5%AD%98%E6%A1%A3%E7%95%8C%E9%9D%A2.png "读取存档界面")
+
+![载入界面](/uploads/cms/687b16f76865fd49db64c604e3f3a0185bec1ca84daa1a6c14cf8a096bf0e46d/825a9e6ff6a603c1580dc5d03df5fa9312c89593893317ebd6bd379dfd51969e/%E8%BD%BD%E5%85%A5%E7%95%8C%E9%9D%A2.png "载入界面")
+
+![主菜单](/uploads/cms/ce0b60d682cfd2c15ddfe8c1c8beddbe1bd7d220b35cb73d086ae4253505219c/825a9e6ff6a603c1580dc5d03df5fa9312c89593893317ebd6bd379dfd51969e/%E4%B8%BB%E8%8F%9C%E5%8D%95.png "主菜单")
+
+![人物对话](/uploads/cms/a19ed76b48e839209ff2fa163e0d9ba204611604d7df792a253294414fabe6e5/825a9e6ff6a603c1580dc5d03df5fa9312c89593893317ebd6bd379dfd51969e/%E4%BA%BA%E7%89%A9%E5%AF%B9%E8%AF%9D.png "人物对话")
+
+
+
+---
 
 
 
@@ -198,10 +250,20 @@ Google Drive
 
 
 
+---
+
+
+
 ## 鸣谢
 
 - [霞鹜文楷](https://github.com/lxgw/LxgwWenKai-Screen)：游戏内的中文字体，用的是等宽 GB 屏幕阅读版。
 - 所有帮忙测试和反馈问题的玩家，好几个功能和修复都是照着你们的反馈做的。
+
+
+
+---
+
+
 
 ## 版权与开源声明
 

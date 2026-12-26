@@ -74,6 +74,8 @@ events:
     title: 开始汉化工作
   - date: 2026-12-25
     title: 开始测试汉化
+  - date: 2026-12-26
+    title: 已发布汉化补丁
 projects:
   - url: https://github.com/jyh9521/The-Zork-Anthology-CN
     name: 《佐克选集》（The Zork Anthology ）简体中文汉化项目

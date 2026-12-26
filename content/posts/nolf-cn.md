@@ -14,7 +14,9 @@ tags:
   - 游戏
   - 无人永生
 pinned: false
-updateNote: 更新v2.0.0
+updateNote: |-
+  更新v2.0.0
+  - 完全重制
 gameSlug: nolf
 ---
 

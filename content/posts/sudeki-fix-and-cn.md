@@ -240,7 +240,7 @@ Steam 版没有测试过。SudekiFix 启动时会核对游戏程序，对不上�
 
 [Sudeki-Fix](https://github.com/jyh9521/Sudeki-Fix/releases) [Sudeki CN](https://github.com/jyh9521/Sudeki-CN/releases)
 
-[Google Drive](https://pan.baidu.com/s/1uoN-A1iuy-Iuw5g7DhJrdQ?pwd=blfy)
+[Google Drive](https://drive.google.com/drive/folders/1bIYFnoQtbqfuoC_wP5oqN9neHTiv3Ycv?usp=drive_link)
 
 [百度网盘](https://pan.baidu.com/s/1uoN-A1iuy-Iuw5g7DhJrdQ?pwd=blfy) 提取码：blfy
 

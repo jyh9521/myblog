@@ -49,7 +49,7 @@ GOG 上在售的[《The Zork Anthology》](https://www.gog.com/en/game/the_zork_
 
 好处是游戏数据一个字节都没动，谜题、计分、战斗这些全都和原版一样。顺带着 DOSBox 也不需要了，打开就是一个普通的 Windows 窗口，可以随便拉大小、调字号。
 
-真正麻烦的是中文指令。同一件事每个人的说法都不一样，“拿剑”“把剑拿起来”“捡起剑”都得能听懂，所以这部分前前后后补了很多说法。不过肯定还有漏的，遇到听不懂的欢迎告诉我。
+真正麻烦的是中文指令。同一件事每个人的说法都不一样，目前“拿剑”、“把剑拿起来”、“捡起剑”之类的都得能听懂，所以这部分前前后后补了很多说法。不过肯定还有漏的，遇到游戏听不懂的情况欢迎告诉我。
 
 
 
@@ -171,7 +171,7 @@ GOG 上在售的[《The Zork Anthology》](https://www.gog.com/en/game/the_zork_
 
 ![佐克：地下大帝国](/uploads/cms/da0d1c6027c406e7bcc6a5e1850022ad2ed7bc337b2cd9c53f8f5702c3763e02/d79a7e62cfc7d4d739ac2574213b6e5e7c3cea97d59c8ae65cd2e0b6198ca1c7/%E4%BD%90%E5%85%8B%EF%BC%9A%E5%9C%B0%E4%B8%8B%E5%A4%A7%E5%B8%9D%E5%9B%BD.png "佐克：地下大帝国")
 
-![](/uploads/cms/203f193919c769c6d610cbb253c8b739ba10fb78865cc1737e1d5ea43400bbb6/d79a7e62cfc7d4d739ac2574213b6e5e7c3cea97d59c8ae65cd2e0b6198ca1c7/%E4%BD%90%E5%85%8BII%EF%BC%9A%E5%BC%97%E7%BD%97%E5%8D%9A%E6%BB%8B%E7%9A%84%E5%B7%AB%E5%B8%88.png)
+![佐克II：弗罗博滋的巫师](/uploads/cms/203f193919c769c6d610cbb253c8b739ba10fb78865cc1737e1d5ea43400bbb6/d79a7e62cfc7d4d739ac2574213b6e5e7c3cea97d59c8ae65cd2e0b6198ca1c7/%E4%BD%90%E5%85%8BII%EF%BC%9A%E5%BC%97%E7%BD%97%E5%8D%9A%E6%BB%8B%E7%9A%84%E5%B7%AB%E5%B8%88.png "佐克II：弗罗博滋的巫师")
 
 ![佐克III：地下城主](/uploads/cms/57cf58a0f1771e76c1275b73a860a318819b9a2534c28ae05c0267bb77ed0882/d79a7e62cfc7d4d739ac2574213b6e5e7c3cea97d59c8ae65cd2e0b6198ca1c7/%E4%BD%90%E5%85%8BIII%EF%BC%9A%E5%9C%B0%E4%B8%8B%E5%9F%8E%E4%B8%BB.png "佐克III：地下城主")
 

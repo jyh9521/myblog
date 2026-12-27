@@ -87,4 +87,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/405830/
+hltb:
+  auto: true
+  id: 10705
+  snapshot:
+    completionist: 16.75
+    extras: 15.26
+    id: 10705
+    main: 10.75
+    updatedAt: 2026-12-27T18:55:04.898Z
+  title: 'Turok 2: Seeds of Evil'
+  url: https://howlongtobeat.com/game/10705
 ---

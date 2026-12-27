@@ -56,4 +56,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/377070/
+hltb:
+  auto: true
+  id: 16749
+  snapshot:
+    completionist: 4.79
+    extras: 5.01
+    id: 16749
+    main: 3.79
+    updatedAt: 2026-12-27T18:58:04.051Z
+  title: Noctropolis
+  url: https://howlongtobeat.com/game/16749
 ---

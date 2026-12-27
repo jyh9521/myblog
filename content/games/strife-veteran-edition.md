@@ -53,4 +53,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/317040/
+hltb:
+  auto: true
+  id: 23008
+  snapshot:
+    completionist: 13.83
+    extras: 9.99
+    id: 23008
+    main: 7.12
+    updatedAt: 2026-12-27T19:00:44.636Z
+  title: 'Strife: Trust no one'
+  url: https://howlongtobeat.com/game/23008
 ---

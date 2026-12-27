@@ -50,4 +50,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/287020/
+hltb:
+  auto: true
+  id: 16577
+  snapshot:
+    completionist: 9.57
+    extras: 7.78
+    id: 16577
+    main: 7.11
+    updatedAt: 2026-12-27T19:00:29.194Z
+  title: Harvester
+  url: https://howlongtobeat.com/game/16577
 ---

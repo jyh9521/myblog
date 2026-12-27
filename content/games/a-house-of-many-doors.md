@@ -92,4 +92,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/437250/
+hltb:
+  auto: true
+  id: 43730
+  snapshot:
+    completionist: 80
+    extras: 39.99
+    id: 43730
+    main: 20
+    updatedAt: 2026-12-27T18:59:33.692Z
+  title: A House of Many Doors
+  url: https://howlongtobeat.com/game/43730
 ---

@@ -71,6 +71,17 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/1639790/
+hltb:
+  auto: true
+  id: 98742
+  snapshot:
+    completionist: 21.97
+    extras: 13.44
+    id: 98742
+    main: 11.23
+    updatedAt: 2026-12-27T18:59:48.843Z
+  title: Northern Journey
+  url: https://howlongtobeat.com/game/98742
 events:
   - date: 2026-12-19
     title: 开始汉化工作

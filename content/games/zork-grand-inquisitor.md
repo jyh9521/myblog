@@ -52,4 +52,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/570680/
+hltb:
+  auto: true
+  id: 11606
+  snapshot:
+    completionist: 4.87
+    extras: 4.77
+    id: 11606
+    main: 4.36
+    updatedAt: 2026-12-27T18:57:07.715Z
+  title: 'Zork: Grand Inquisitor'
+  url: https://howlongtobeat.com/game/11606
 ---

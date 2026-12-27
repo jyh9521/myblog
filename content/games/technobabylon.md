@@ -93,4 +93,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/307580/
+hltb:
+  auto: true
+  id: 25056
+  snapshot:
+    completionist: 12.53
+    extras: 11.89
+    id: 25056
+    main: 9.34
+    updatedAt: 2026-12-27T18:57:43.118Z
+  title: Technobabylon
+  url: https://howlongtobeat.com/game/25056
 ---

@@ -99,6 +99,17 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/252710/
+hltb:
+  auto: true
+  id: 9994
+  snapshot:
+    completionist: 11.64
+    extras: 8.65
+    id: 9994
+    main: 6.95
+    updatedAt: 2026-12-27T18:56:00.279Z
+  title: The Last Express
+  url: https://howlongtobeat.com/game/9994
 events:
   - date: 2026-12-20
     title: 开始汉化工作

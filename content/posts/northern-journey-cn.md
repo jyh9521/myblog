@@ -167,6 +167,8 @@ gameSlug: northern-journey
 
 [GitHub](https://github.com/jyh9521/Northern-Journey-CN/releases)
 
+[Google Drive](https://drive.google.com/drive/folders/1Q5iEdAA4ipGzjkPY9RjdGjINf34Cm79T?usp=sharing) 解压密码：blfy
+
 [百度网盘](https://pan.baidu.com/s/1dhfilnXjr-1tiG66k4oavw?pwd=blfy) 提取码：blfy
 
 [夸克网盘](https://pan.quark.cn/s/6c8d226318be) 提取码：cNSQ

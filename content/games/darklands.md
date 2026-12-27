@@ -54,4 +54,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/327930/
+hltb:
+  auto: true
+  id: 2238
+  snapshot:
+    completionist: null
+    extras: 82.5
+    id: 2238
+    main: null
+    updatedAt: 2026-12-27T19:00:12.274Z
+  title: Darklands
+  url: https://howlongtobeat.com/game/2238
 ---

@@ -23,7 +23,7 @@ gameMetadata:
   releaseDate: 1999-03-31
   publishers:
     - 3DO
-  cover: https://media.rawg.io/media/screenshots/b3d/b3d90573783bb0319cf828ab727270eb.jpg
+  cover: https://cdn2.steamgriddb.com/grid/c9e8bebd1f410934b634288c41048dc9.png
   title: Requiem Avenging Angel
   sources:
     rawg:
@@ -44,12 +44,13 @@ gameMetadata:
     genres: thegamesdb
     releaseDate: thegamesdb
     publishers: thegamesdb
-    cover: rawg
+    cover: steamgriddb
     title: thegamesdb
     website: rawg
     originalName: thegamesdb
   manualFields:
     - selectedPlatforms
+    - cover
 summary:
   method: translate
   model: gemini-3.5-flash-lite
@@ -67,4 +68,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/493310/
+hltb:
+  auto: true
+  id: 11915
+  snapshot:
+    completionist: 12.36
+    extras: 12
+    id: 11915
+    main: 7.56
+    updatedAt: 2026-12-27T18:53:48.153Z
+  title: 'Requiem: Avenging Angel'
+  url: https://howlongtobeat.com/game/11915
 ---

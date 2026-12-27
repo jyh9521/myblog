@@ -1,5 +1,5 @@
 ---
-title: 力量之奴：掘墓
+title: 力之奴仆：重见天日
 status:
   - 正在制作补丁
 gameMetadata:

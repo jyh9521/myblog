@@ -167,14 +167,13 @@ Alt 同时也是远程攻击键，所以按 Alt + F1 的时候可能会顺手开
 
 
 
-
 ---
 
 
 
 ## 九、下载地址
 
-- [Google Drive](https://drive.google.com/drive/folders/1c6bP3kTzMeBBy1hrPOmQLNuRVou0dZkI?usp=sharing)
+- [Google Drive](https://drive.google.com/drive/folders/1c6bP3kTzMeBBy1hrPOmQLNuRVou0dZkI?usp=sharing) 解压密码：blfy
 - [百度网盘](https://pan.baidu.com/s/10UgJA3vBE4Pup97Rn4vtSw?pwd=blfy) 提取码：blfy
 - [夸克网盘](https://pan.quark.cn/s/9666df7b5321) 提取码：jV4N
 

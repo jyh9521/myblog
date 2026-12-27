@@ -62,7 +62,7 @@ test('single covered article leads the homepage once without a duplicate feed or
 test('homepage renders one latest covered article, three updates and a feed of every other article', () => {
   const html = renderHome([
     post('old-pinned', { title: '早期置顶文章', date: '2026-01-01', pinned: true }),
-    post('newest', { title: '最新带图文章', date: '2026-11-26', description: '最新文章摘要' }),
+    post('newest', { title: '最新带图文章', date: '2026-11-28', description: '最新文章摘要' }),
     post('maintained', { title: '补丁维护记录', date: '2026-02-01', updatedAt: '2026-11-27', updateNote: '修正字幕说明' }),
     post('second', { title: '第二篇新文章', date: '2026-11-25' }),
     post('third', { title: '第三篇新文章', date: '2026-11-24' }),

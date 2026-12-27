@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getAllPosts, hasLocalAsset, type Post } from '../lib/posts';
 import { buildHomeContent, homePostDate, listingNote, updateSummary } from '../lib/home-content';
+import { getPostSaves } from '../lib/post-saves';
 import { getGames } from '../lib/games';
 import { getChronologies } from '../lib/chronologies';
 import './home.css';
@@ -14,7 +15,13 @@ function PostSummary({ post }: { post: Post }) {
 
 export default function Home() {
   const posts = getAllPosts();
-  const { featured, updates, feed } = buildHomeContent(posts);
+  const saves = getPostSaves();
+  const { featured, updates, feed } = buildHomeContent(posts, saves);
+  const activity = (post: Post) => {
+    const date = homePostDate(post, saves);
+    return { date, updated: Boolean(post.date) && date > post.date };
+  };
+  const lead = featured && activity(featured);
   const listed = [...(featured ? [featured] : []), ...feed];
   const topics = [...new Set(listed.flatMap(post => post.tags))].slice(0, 6);
   const games = getGames();
@@ -26,10 +33,10 @@ export default function Home() {
       <div><h1>游戏、汉化与开发记录<span aria-hidden="true">.</span></h1><p>好奇心，一直在线。记录做过的项目，也分享沿途的发现。</p></div>
     </header>
     <section className={`home-lead-grid${featured ? '' : ' home-lead-empty'}`} aria-label="最新文章与近期更新">
-      {featured && <Link className="m3-feature" href={`/posts/${featured.slug}/`}>
+      {featured && lead && <Link className="m3-feature" href={`/posts/${featured.slug}/`}>
         <img data-motion-cover={featured.slug} src={featured.cover} alt="" width={960} height={516} loading="eager" />
         <div className="home-feature-copy">
-          <div className="home-meta"><span>最新文章</span><time dateTime={featured.date}>{featured.date}</time><span>{featured.tags[0]}</span></div>
+          <div className="home-meta"><span>{lead.updated ? '最近更新' : '最新文章'}</span><time dateTime={lead.date}>{lead.date}</time><span>{featured.tags[0]}</span></div>
           <h2>{featured.title}</h2><p>{updateSummary({ ...featured, updatedAt: '', updateNote: '' })}</p>
           <div className="home-feature-action">阅读文章 <span aria-hidden="true">↗</span></div>
         </div>
@@ -37,7 +44,7 @@ export default function Home() {
       {updates.length > 0 && <aside className="home-updates" aria-labelledby="home-updates-title">
         <div className="home-section-heading"><h2 id="home-updates-title">近期更新</h2><span>新文章与内容修订</span></div>
         <ol>{updates.map(post => <li key={post.slug}><Link className="home-update-link" href={`/posts/${post.slug}/`}>
-          <div className="home-meta"><time dateTime={homePostDate(post)}>{homePostDate(post)}</time><span>{post.updatedAt && homePostDate(post) > post.date ? '更新' : '发布'}</span>{post.visibility === 'password' && <span>密码访问</span>}</div>
+          <div className="home-meta"><time dateTime={activity(post).date}>{activity(post).date}</time><span>{activity(post).updated ? '更新' : '发布'}</span>{post.visibility === 'password' && <span>密码访问</span>}</div>
           <h3>{post.title}</h3><PostSummary post={post} /><span className="home-update-arrow" aria-hidden="true">↗</span>
         </Link></li>)}</ol>
       </aside>}
@@ -50,7 +57,7 @@ export default function Home() {
           {hasLocalAsset(post.cover) ? <img data-motion-cover={post.slug} src={post.cover} alt="" width={600} height={340} loading="lazy" /> : <span className="visual-placeholder" aria-hidden="true"><small>{post.tags[0] || '文章'}</small><strong>{post.title}</strong></span>}
           <span className="visual-arrow" aria-hidden="true">↗</span>
         </Link>
-        <div className="home-card-copy"><div className="post-meta"><PostRevision date={post.date} updatedAt={post.updatedAt} />{post.visibility === 'password' ? <span>密码访问</span> : post.tags[0] && <span>{post.tags[0]}</span>}</div>
+        <div className="home-card-copy"><div className="post-meta"><PostRevision date={post.date} updatedAt={activity(post).date} />{post.visibility === 'password' ? <span>密码访问</span> : post.tags[0] && <span>{post.tags[0]}</span>}</div>
           <h3><Link href={`/posts/${post.slug}/`}>{post.title}</Link></h3><PostSummary post={post} /><Link className="read-more" href={`/posts/${post.slug}/`}>阅读全文 <span aria-hidden="true">→</span></Link>
         </div>
       </article>)}</div> : <p className="home-empty">{listed.length ? '更多文章整理中，先看看上面的内容吧。' : '文章即将发布。'}</p>}

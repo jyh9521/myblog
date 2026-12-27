@@ -23,6 +23,13 @@ collections:
     extension: md
     format: yaml-frontmatter
     preview_path: /posts/{{filename}}/
+    # commit_date is the last save, so it needs no manually filled date.
+    sortable_fields:
+      - title
+      - date
+      - { field: commit_date, label: 更新日期 }
+      - description
+      - commit_author
     slug:
       editable: true
       hint: 文章网址名（/posts/ 后的部分）；在右侧 Slug 面板点击铅笔修改，例如 wish-list。保存并部署后生效，旧网址随之改变。

@@ -12,11 +12,15 @@ function validDate(value: string): string {
   return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value ? value : '';
 }
 
-/** Use recorded dates only; an invalid or stale update must not invent freshness. */
-export function homePostDate(post: Post): string {
-  const published = validDate(post.date);
-  const updated = validDate(post.updatedAt);
-  return updated > published ? updated : published;
+export type PostSaves = ReadonlyMap<string, number>;
+
+const saveDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit' });
+
+/** Latest of the publication date, the recorded update date and the last committed save. */
+export function homePostDate(post: Post, saves?: PostSaves): string {
+  const saved = saves?.get(post.slug);
+  return [validDate(post.date), validDate(post.updatedAt), saved ? saveDay.format(new Date(saved * 1000)) : '']
+    .reduce((latest, date) => date > latest ? date : latest);
 }
 
 /** Strip Markdown blockquote markers that authors use in front-matter descriptions. */
@@ -42,22 +46,22 @@ export function updateSummary(post: Post): string {
   return plainText(post.updateNote) || plainText(post.description) || '阅读全文，查看完整内容。';
 }
 
-/** Pick the newest covered article, three recent entries, and a feed of every other article. */
-export function buildHomeContent(posts: readonly Post[]): HomeContent {
+/** Most recently saved first: a covered lead article, three recent entries, and a feed of every other article. */
+export function buildHomeContent(posts: readonly Post[], saves: PostSaves = new Map()): HomeContent {
   const seen = new Set<string>();
   const listed = posts
     .filter(post => post.visibility === 'public' || post.visibility === 'password')
-    .sort((a, b) => homePostDate(b).localeCompare(homePostDate(a)) || a.slug.localeCompare(b.slug))
+    .sort((a, b) => homePostDate(b, saves).localeCompare(homePostDate(a, saves))
+      || (saves.get(b.slug) || 0) - (saves.get(a.slug) || 0)
+      || a.slug.localeCompare(b.slug))
     .filter(post => {
       if (seen.has(post.slug)) return false;
       seen.add(post.slug);
       return true;
     });
 
-  // Publication date chooses the lead article; maintenance dates only order the other groups.
   const featured = listed
-    .filter(post => post.visibility === 'public' && validDate(post.date) && hasLocalAsset(post.cover))
-    .sort((a, b) => validDate(b.date).localeCompare(validDate(a.date)) || a.slug.localeCompare(b.slug))[0] || null;
+    .find(post => post.visibility === 'public' && validDate(post.date) && hasLocalAsset(post.cover)) || null;
   const remaining = listed.filter(post => post.slug !== featured?.slug);
   // The feed lists every article except the lead; recent updates are a changelog, not a partition.
   return { featured, updates: remaining.slice(0, 3), feed: remaining };

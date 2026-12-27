@@ -120,14 +120,44 @@ test('locked, hidden, and unusable-cover articles never become the latest covere
   assert.ok(!JSON.stringify(result).includes('UNLISTED BODY'));
 });
 
-test('an old article updated more recently never replaces the newest published covered article', () => {
+test('the most recently updated covered article leads, whatever its publication date', () => {
   const result = home().buildHomeContent([
     post('old-maintained', { date: '2026-01-01', updatedAt: '2026-11-26', pinned: true }),
     post('latest-published', { date: '2026-11-25' }),
     post('new-no-cover', { date: '2026-11-26', cover: '' }),
   ]);
-  assert.equal(result.featured.slug, 'latest-published');
-  assert.deepEqual(slugs(result.updates), ['new-no-cover', 'old-maintained']);
+  assert.equal(result.featured.slug, 'old-maintained');
+  assert.deepEqual(slugs(result.updates), ['new-no-cover', 'latest-published']);
+});
+
+test('the last committed save orders every group, including saves on the same day', () => {
+  const api = home();
+  const at = value => Date.parse(value) / 1000;
+  const posts = [
+    post('new', { date: '2026-11-25' }),
+    post('unsaved', { date: '2026-11-24' }),
+    post('morning', { date: '2026-01-01' }),
+    post('evening', { date: '2026-02-01' }),
+  ];
+  const saves = new Map([['new', at('2026-11-25T03:00:00Z')], ['morning', at('2026-11-25T15:30:00Z')], ['evening', at('2026-11-26T10:00:00Z')]]);
+  const result = api.buildHomeContent(posts, saves);
+  assert.equal(result.featured.slug, 'evening');
+  assert.deepEqual(slugs(result.feed), ['morning', 'new', 'unsaved']);
+  assert.equal(api.homePostDate(posts[2], saves), '2026-11-26', 'saves use the Tokyo calendar day');
+  assert.equal(api.homePostDate(posts[1], saves), '2026-11-24');
+});
+
+test('save history keeps the latest commit per article and ignores other files', () => {
+  const { parseSaves } = load('lib/post-saves.ts');
+  const saves = parseSaves('@300\n\ncontent/posts/one.md\n@200\n\ncontent/posts/one.md\ncontent/posts/two.md\ncontent/games/three.md\n');
+  assert.deepEqual([...saves].map(entry => [...entry]), [['one', 300], ['two', 200]]);
+});
+
+test('the admin article list can be sorted by last save', () => {
+  const config = require('js-yaml').load(fs.readFileSync('public/sveltia/config.yml', 'utf8'));
+  const fields = config.collections.find(item => item.name === 'post').sortable_fields;
+  assert.deepEqual(fields.find(item => item.field === 'commit_date'), { field: 'commit_date', label: '更新日期' });
+  for (const field of ['title', 'date', 'description', 'commit_author']) assert.ok(fields.includes(field));
 });
 
 test('public password listings survive without becoming the featured story', () => {

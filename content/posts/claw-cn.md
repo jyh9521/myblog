@@ -1,5 +1,5 @@
 ---
-title: 《猫爪船长》简体中文汉化版
+title: 《猫爪船长》（虎胆神猫 / 虎克船长）简体中文汉化版
 date: 2026-12-27
 description: |-
   > Captain Claw Simplified Chinese Version

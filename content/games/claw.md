@@ -57,6 +57,17 @@ summary:
     游戏拥有错综复杂的关卡和丰富的谜题，并在 www.captainclaw.com 上提供支持多达64名玩家的联机模式。该网站还设有玩家论坛、高分榜、排位赛、艺术设定图、技巧与秘籍、宝藏指南以及许多猫爪相关的网站链接。
 manual:
   availabilityStatus: physical-only
+hltb:
+  auto: true
+  id: 1741
+  snapshot:
+    completionist: 12.29
+    extras: 10
+    id: 1741
+    main: 7.44
+    updatedAt: 2026-12-27T18:54:05.619Z
+  title: Claw
+  url: https://howlongtobeat.com/game/1741
 events:
   - date: 2026-12-27
     title: 开始汉化工作

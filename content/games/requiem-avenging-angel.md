@@ -5,7 +5,8 @@ status:
 gameMetadata:
   platforms:
     - PC
-  selectedPlatforms: []
+  selectedPlatforms:
+    - PC
   developers:
     - Cyclone Studios
   screenshots:
@@ -37,6 +38,7 @@ gameMetadata:
   originalName: Requiem Avenging Angel
   fieldSources:
     platforms: thegamesdb
+    selectedPlatforms: manual
     developers: thegamesdb
     screenshots: rawg
     genres: thegamesdb
@@ -46,7 +48,8 @@ gameMetadata:
     title: thegamesdb
     website: rawg
     originalName: thegamesdb
-  manualFields: []
+  manualFields:
+    - selectedPlatforms
 summary:
   method: translate
   model: gemini-3.5-flash-lite

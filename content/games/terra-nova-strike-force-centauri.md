@@ -55,4 +55,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/368600/
+hltb:
+  auto: true
+  id: 9703
+  snapshot:
+    completionist: 19.32
+    extras: 11.25
+    id: 9703
+    main: 8.19
+    updatedAt: 2026-12-27T19:01:09.633Z
+  title: 'Terra Nova: Strike Force Centauri'
+  url: https://howlongtobeat.com/game/9703
 ---

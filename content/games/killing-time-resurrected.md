@@ -93,4 +93,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/1733170/
+hltb:
+  auto: true
+  id: 151860
+  snapshot:
+    completionist: 9.38
+    extras: 6.2
+    id: 151860
+    main: 4.91
+    updatedAt: 2026-12-27T18:54:35.958Z
+  title: 'Killing Time: Resurrected'
+  url: https://howlongtobeat.com/game/151860
 ---

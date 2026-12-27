@@ -77,4 +77,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/3800/
+hltb:
+  auto: true
+  id: 210
+  snapshot:
+    completionist: 8.93
+    extras: 8.14
+    id: 210
+    main: 7.97
+    updatedAt: 2026-12-27T18:59:08.455Z
+  title: Advent Rising
+  url: https://howlongtobeat.com/game/210
 ---

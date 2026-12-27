@@ -1,7 +1,7 @@
 ---
-title: 冲突：魔符任务
+title: 冲突：老兵版
 status:
-  - 考虑制作补丁
+  - 正在制作补丁
 gameMetadata:
   platforms:
     - PC
@@ -45,7 +45,7 @@ summary:
     label: TheGamesDB
     language: en
     url: https://thegamesdb.net/game.php?id=74441
-  text: 被誉为开创了无数模仿者的初代 FPS-RPG 游戏，《冲突：魔符任务》堪称对 1996 年经典之作的一封深情告白。
+  text: 被誉为开创了无数模仿者的初代 FPS-RPG 游戏，《冲突：老兵版》堪称对 1996 年经典之作的一封深情告白。
 manual:
   availabilityStatus: available
   officialStores:
@@ -64,4 +64,7 @@ hltb:
     updatedAt: 2026-12-27T19:00:44.636Z
   title: 'Strife: Trust no one'
   url: https://howlongtobeat.com/game/23008
+events:
+  - date: 2026-12-28
+    title: 开始汉化工作
 ---

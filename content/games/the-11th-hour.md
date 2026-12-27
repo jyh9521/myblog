@@ -55,4 +55,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/255940/
+hltb:
+  auto: true
+  id: 9736
+  snapshot:
+    completionist: 8.54
+    extras: 7.96
+    id: 9736
+    main: 7.37
+    updatedAt: 2026-12-27T18:57:31.943Z
+  title: The 11th Hour
+  url: https://howlongtobeat.com/game/9736
 ---

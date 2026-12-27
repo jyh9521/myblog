@@ -55,4 +55,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/32760/
+hltb:
+  auto: true
+  id: 12010
+  snapshot:
+    completionist: 27.23
+    extras: 13.88
+    id: 12010
+    main: 10.2
+    updatedAt: 2026-12-27T18:57:54.915Z
+  title: 'Tachyon: The Fringe'
+  url: https://howlongtobeat.com/game/12010
 ---

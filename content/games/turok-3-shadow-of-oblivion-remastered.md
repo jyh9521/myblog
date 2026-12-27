@@ -79,4 +79,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/1996770/
+hltb:
+  auto: true
+  id: 10706
+  snapshot:
+    completionist: 9.56
+    extras: 5.61
+    id: 10706
+    main: 4.27
+    updatedAt: 2026-12-27T18:54:55.605Z
+  title: 'Turok 3: Shadow of Oblivion'
+  url: https://howlongtobeat.com/game/10706
 ---

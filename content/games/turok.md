@@ -1,0 +1,61 @@
+---
+title: 恐龙猎人
+status:
+  - 考虑制作补丁
+gameMetadata:
+  platforms:
+    - PC
+  selectedPlatforms:
+    - PC
+  developers:
+    - Iguana Entertainment
+  updatedAt: 2026-12-27T00:27:07.976Z
+  genres:
+    - Action
+    - Adventure
+    - Shooter
+  releaseDate: 1997-11-30
+  publishers:
+    - Atari Games
+  cover: https://cdn2.steamgriddb.com/grid/248714de15f62bb7ec2e75a4db9fdc06.png
+  title: Turok
+  sources:
+    thegamesdb:
+      id: '135677'
+      url: https://thegamesdb.net/game.php?id=135677
+  id: thegamesdb:135677
+  alternativeNames:
+    - 'Turok: Dinosaur Hunter'
+  originalName: Turok
+  fieldSources:
+    platforms: thegamesdb
+    selectedPlatforms: manual
+    developers: thegamesdb
+    genres: thegamesdb
+    releaseDate: thegamesdb
+    publishers: thegamesdb
+    cover: steamgriddb
+    title: thegamesdb
+    alternativeNames: thegamesdb
+    originalName: thegamesdb
+  manualFields:
+    - selectedPlatforms
+    - cover
+summary:
+  method: translate
+  model: gemini-3.5-flash-lite
+  source:
+    edition: 'thegamesdb:135677:'
+    kind: overview
+    label: TheGamesDB
+    language: en
+    url: https://thegamesdb.net/game.php?id=135677
+  text: 这是一个时间失去意义、邪恶无边无际的世界。从早已消逝的过去中被剥离，时间旅行战士“恐龙猎人”发现自己被抛入了一片因冲突而四分五裂的野蛮土地。
+manual:
+  availabilityStatus: available
+  officialStores:
+    - name: Steam
+      note: ''
+      region: https://store.steampowered.com/app/405820/
+      url: ''
+---

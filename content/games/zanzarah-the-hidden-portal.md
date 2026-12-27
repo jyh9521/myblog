@@ -49,4 +49,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/384570/
+hltb:
+  auto: true
+  id: 16992
+  snapshot:
+    completionist: 33.35
+    extras: 18.62
+    id: 16992
+    main: 13.29
+    updatedAt: 2026-12-27T18:56:42.362Z
+  title: 'ZanZarah: The Hidden Portal'
+  url: https://howlongtobeat.com/game/16992
 ---

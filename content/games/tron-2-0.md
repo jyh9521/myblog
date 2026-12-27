@@ -62,6 +62,17 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/327740/
+hltb:
+  auto: true
+  id: 10666
+  snapshot:
+    completionist: 14.45
+    extras: 12.7
+    id: 10666
+    main: 11.84
+    updatedAt: 2026-12-27T18:55:40.701Z
+  title: Tron 2.0
+  url: https://howlongtobeat.com/game/10666
 events:
   - date: 2026-12-22
     title: 开始汉化工作

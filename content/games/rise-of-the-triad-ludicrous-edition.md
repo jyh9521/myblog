@@ -99,4 +99,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/1421490/
+hltb:
+  auto: true
+  id: 129702
+  snapshot:
+    completionist: 41
+    extras: 21.54
+    id: 129702
+    main: 11.7
+    updatedAt: 2026-12-27T18:54:45.352Z
+  title: 'Rise of the Triad: Ludicrous Edition'
+  url: https://howlongtobeat.com/game/129702
 ---

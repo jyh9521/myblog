@@ -1,7 +1,7 @@
 ---
 title: 猫爪船长
 status:
-  - 正在制作补丁
+  - 已制作补丁
 gameMetadata:
   platforms:
     - PC
@@ -60,4 +60,6 @@ manual:
 events:
   - date: 2026-12-27
     title: 开始汉化工作
+  - date: 2026-12-28
+    title: 已发布汉化补丁
 ---

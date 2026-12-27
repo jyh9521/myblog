@@ -58,4 +58,15 @@ manual:
       note: ''
       region: https://store.steampowered.com/app/405820/
       url: ''
+hltb:
+  auto: true
+  id: 10704
+  snapshot:
+    completionist: 9.93
+    extras: 8.82
+    id: 10704
+    main: 7.14
+    updatedAt: 2026-12-27T18:55:13.230Z
+  title: Turok
+  url: https://howlongtobeat.com/game/10704
 ---

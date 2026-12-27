@@ -1,7 +1,7 @@
 ---
 title: 魔幻战士
 status:
-  - 正在制作补丁
+  - 已制作补丁
 gameMetadata:
   platforms:
     - PC
@@ -114,6 +114,8 @@ events:
     title: 开始汉化工作
   - date: 2026-12-22
     title: 开始测试汉化
+  - date: 2026-12-27
+    title: 已发布汉化补丁
 projects:
   - url: https://github.com/jyh9521/Sudeki-Fix
     name: 《魔幻战士》（Sudeki）综合增强修复

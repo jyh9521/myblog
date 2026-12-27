@@ -53,4 +53,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/359630/
+hltb:
+  auto: true
+  id: 4660
+  snapshot:
+    completionist: null
+    extras: null
+    id: 4660
+    main: 26.5
+    updatedAt: 2026-12-27T18:58:17.853Z
+  title: 'Independence War 2: Edge of Chaos'
+  url: https://howlongtobeat.com/game/4660
 ---

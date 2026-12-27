@@ -61,4 +61,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/571060/
+hltb:
+  auto: true
+  id: 11604
+  snapshot:
+    completionist: null
+    extras: null
+    id: 11604
+    main: 7.12
+    updatedAt: 2026-12-27T18:56:55.750Z
+  title: 'Zork Nemesis: The Forbidden Lands'
+  url: https://howlongtobeat.com/game/11604
 ---

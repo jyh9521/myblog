@@ -1,7 +1,7 @@
 ---
 title: 力量之奴：掘墓
 status:
-  - 考虑制作补丁
+  - 正在制作补丁
 gameMetadata:
   platforms:
     - Nintendo Switch
@@ -105,4 +105,7 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/1678430/
+events:
+  - date: 2026-12-28
+    title: 开始汉化工作
 ---

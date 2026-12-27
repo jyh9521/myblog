@@ -71,4 +71,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/330590/
+hltb:
+  auto: true
+  id: 4661
+  snapshot:
+    completionist: 31.13
+    extras: null
+    id: 4661
+    main: null
+    updatedAt: 2026-12-27T18:58:29.505Z
+  title: Independence War Deluxe Edition
+  url: https://howlongtobeat.com/game/4661
 ---

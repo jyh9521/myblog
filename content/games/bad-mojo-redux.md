@@ -80,4 +80,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/255960/
+hltb:
+  auto: true
+  id: 793
+  snapshot:
+    completionist: 5.16
+    extras: 4.63
+    id: 793
+    main: 3.22
+    updatedAt: 2026-12-27T18:58:55.621Z
+  title: Bad Mojo
+  url: https://howlongtobeat.com/game/793
 ---

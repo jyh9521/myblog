@@ -87,4 +87,15 @@ manual:
       note: ''
       region: ''
       url: https://www.gog.com/zh/game/return_to_zork
+hltb:
+  auto: true
+  id: 7769
+  snapshot:
+    completionist: 20
+    extras: 15.95
+    id: 7769
+    main: 6.68
+    updatedAt: 2026-12-27T18:57:18.644Z
+  title: Return to Zork
+  url: https://howlongtobeat.com/game/7769
 ---

@@ -89,6 +89,17 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/606710/
+hltb:
+  auto: true
+  id: 8935
+  snapshot:
+    completionist: 18.78
+    extras: 15.86
+    id: 8935
+    main: 12.56
+    updatedAt: 2026-12-27T18:56:13.230Z
+  title: Sphinx and the Cursed Mummy
+  url: https://howlongtobeat.com/game/8935
 events:
   - date: 2026-12-23
     title: 开始汉化工作

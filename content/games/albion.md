@@ -53,6 +53,17 @@ manual:
       note: ''
       region: ''
       url: https://www.gog.com/en/game/albion
+hltb:
+  auto: true
+  id: 324
+  snapshot:
+    completionist: 50.72
+    extras: 48.42
+    id: 324
+    main: 47.83
+    updatedAt: 2026-12-27T18:56:28.220Z
+  title: Albion
+  url: https://howlongtobeat.com/game/324
 events:
   - date: 2026-12-25
     title: 开始汉化工作

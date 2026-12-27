@@ -16,7 +16,7 @@ tags:
 pinned: false
 updatedAt: 2026-12-28
 updateNote: |-
-  更新2.0
+  更新v2.0.0
   - 完全重制
 gameSlug: nolf2
 ---

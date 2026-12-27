@@ -85,6 +85,17 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/32430/
+hltb:
+  auto: true
+  id: 19795
+  snapshot:
+    completionist: 17.45
+    extras: 10.96
+    id: 19795
+    main: 8.07
+    updatedAt: 2026-12-27T18:55:25.733Z
+  title: 'Star Wars: The Force Unleashed - Ultimate Sith Edition'
+  url: https://howlongtobeat.com/game/19795
 events:
   - date: 2026-12-26
     title: 开始汉化工作

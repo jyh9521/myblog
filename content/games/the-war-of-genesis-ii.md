@@ -1,7 +1,7 @@
 ---
 title: 创世纪战2
 status:
-  - 正在制作补丁
+  - 已制作补丁
 gameMetadata:
   platforms:
     - PC
@@ -52,6 +52,8 @@ events:
     title: 开始汉化工作
   - date: 2026-12-21
     title: 开始测试汉化
+  - date: 2026-12-23
+    title: 已发布汉化补丁
 projects:
   - url: https://github.com/jyh9521/The-War-of-Genesis-2-CN
     name: 《创世纪战2》（The War of Genesis 2）简体中文汉化项目

@@ -59,4 +59,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/302360/
+hltb:
+  auto: true
+  id: 10127
+  snapshot:
+    completionist: 20.29
+    extras: 17.29
+    id: 10127
+    main: 15.37
+    updatedAt: 2026-12-27T19:01:25.924Z
+  title: The Pandora Directive
+  url: https://howlongtobeat.com/game/10127
 ---

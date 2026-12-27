@@ -105,6 +105,17 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/1678430/
+hltb:
+  auto: true
+  id: 3264
+  snapshot:
+    completionist: 11.47
+    extras: 7.62
+    id: 3264
+    main: 7.12
+    updatedAt: 2026-12-27T18:54:16.115Z
+  title: PowerSlave
+  url: https://howlongtobeat.com/game/3264
 events:
   - date: 2026-12-28
     title: 开始汉化工作

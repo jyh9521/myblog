@@ -69,4 +69,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/3884520/
+hltb:
+  auto: true
+  id: 175185
+  snapshot:
+    completionist: 21.93
+    extras: 13.69
+    id: 175185
+    main: 9.09
+    updatedAt: 2026-12-27T18:54:26.653Z
+  title: 'Blood: Refreshed Supply'
+  url: https://howlongtobeat.com/game/175185
 ---

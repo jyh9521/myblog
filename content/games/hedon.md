@@ -105,4 +105,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/1072150/
+hltb:
+  auto: true
+  id: 65908
+  snapshot:
+    completionist: 11.82
+    extras: 8.47
+    id: 65908
+    main: 7.08
+    updatedAt: 2026-12-27T18:58:45.207Z
+  title: Hedon
+  url: https://howlongtobeat.com/game/65908
 ---

@@ -1,7 +1,7 @@
 ---
 title: 恐龙猎人
 status:
-  - 考虑制作补丁
+  - 正在制作补丁
 gameMetadata:
   platforms:
     - PC
@@ -69,4 +69,7 @@ hltb:
     updatedAt: 2026-12-27T18:55:13.230Z
   title: Turok
   url: https://howlongtobeat.com/game/10704
+events:
+  - date: 2026-12-28
+    title: 开始汉化工作
 ---

@@ -16,8 +16,9 @@ tags:
 pinned: false
 updatedAt: 2026-12-28
 updateNote: |-
-  更新v2.0.0
-  - 完全重制
+  更新v2.0.1
+  修复
+  - 敌人之间的对话不再出现有声音却没有字幕的情况。
 gameSlug: nolf2
 ---
 

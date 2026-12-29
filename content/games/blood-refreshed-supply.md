@@ -83,4 +83,8 @@ hltb:
 events:
   - date: 2026-12-28
     title: 开始汉化工作
+  - date: 2026-12-29
+    title: 开始测试汉化
+  - date: 2026-12-29
+    title: 已发布汉化补丁
 ---

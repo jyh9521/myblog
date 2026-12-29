@@ -5,6 +5,7 @@ description: |-
   > Blood: Refreshed Supply Simplified Chinese Patch
   > 《血祭：鲜血焕新》简体中文汉化补丁
 resourceFolder: chinesetranslationpatch/blood-refreshed-supply-cn
+cover: /uploads/cms/6b3bfada751da46c656f1d38441bd077be97d536e1f7532dce0270c8181a1859/ee4e1288ed8e66bf899dd8bb4b579720253fb9860b99563b7101fa3d701468f5/%E5%B0%81%E9%9D%A2%E5%9B%BE.png
 tags:
   - 汉化
   - 游戏

@@ -1,7 +1,7 @@
 ---
 title: 恐龙猎人
 status:
-  - 正在制作补丁
+  - 已制作补丁
 gameMetadata:
   platforms:
     - PC
@@ -72,4 +72,6 @@ hltb:
 events:
   - date: 2026-12-28
     title: 开始汉化工作
+  - date: 2026-12-30
+    title: 已发布汉化补丁
 ---

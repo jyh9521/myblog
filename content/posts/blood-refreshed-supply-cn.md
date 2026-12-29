@@ -89,7 +89,7 @@ Steam 上在售的[《Blood: Refreshed Supply》](https://store.steampowered.com
 这次没有做安装器，直接覆盖就行：
 
 1. 退出游戏，在 Steam 库里右键游戏 → 管理 → 浏览本地文件，打开游戏目录。
-2. 解压 `Blood_CN_1.0.zip`，把里面的 `mods`、`movie`、`addons` 三个文件夹复制到游戏目录（与 `BloodRefreshedSupply.exe` 同级），提示文件重复时选择“替换”。
+2. 解压 `Blood_CN_1.0.1.zip`，把里面的 `mods`、`movie`、`addons` 三个文件夹复制到游戏目录（与 `BloodRefreshedSupply.exe` 同级），提示文件重复时选择“替换”。
 3. 从 Steam 启动游戏，看到中文菜单就说明装好了。
 
 游戏语言请保持英语，补丁替换的是英语那一套文本，切到别的语言就看不到中文了。装好以后，设置里的英语会显示成“简体中文”，这是正常的。

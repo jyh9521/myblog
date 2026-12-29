@@ -5,6 +5,7 @@ description: |-
   > Turok Simplified Chinese Patch
   > 《恐龙猎人》简体中文汉化补丁
 resourceFolder: chinesetranslationpatch/turok-cn
+cover: /uploads/cms/0208822b9e612589e8bb519349fed7c3a3415981ce0bf8590d0a66922a9e5f95/d81cbb5bb89f9a2684e3c4e7d7a1e0b6342cad9569a9a824e93fad1712fb16ef/%E5%B0%81%E9%9D%A2%E5%9B%BE.jpg
 tags:
   - 汉化
   - 游戏
@@ -155,11 +156,11 @@ gameSlug: turok
 
 [GitHub](https://github.com/jyh9521/Turok-CN/releases)
 
-Google Drive
+[Google Drive](https://drive.google.com/drive/folders/1bDe7VhJkXq3UgPJrx_2yOmfTY8QlWxJo?usp=sharing)
 
-`百度网盘` 提取码：
+[百度网盘](https://pan.baidu.com/s/1y_4y9ZOHsWLJt_XLE4xJ8Q?pwd=blfy) 提取码：blfy
 
-`夸克网盘` 提取码：
+[夸克网盘](https://pan.quark.cn/s/a2b2ce443a29) 提取码：jmFB
 
 本汉化补丁免费发布，不包含游戏本体，请先购买[正版游戏](https://store.steampowered.com/app/405820/)。
 

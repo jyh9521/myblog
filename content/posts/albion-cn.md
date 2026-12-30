@@ -187,6 +187,24 @@ GitHub
 
 
 
+## 九、 攻略
+
+随汉化附上一份中文 PDF 攻略，包含 11 章流程、城市和地牢地图、宝箱清单，以及法术、装备、怪物和商店资料，译名与汉化一致。
+
+- 流程和技巧参考了 [RPG Gamers](https://rpggamers.com/walkthrough/albion-walkthrough) 收录的英文攻略（作者有 Ramon R. Brasser、Matthew Kenny 等）、[Cheatbook](https://www.cheatbook.de/wfiles/albion.htm)，以及德文的 [Kerstins Spielelösungen](https://kerstins-spieleloesungen.de/loesungen/albion.htm)（含 Blue Byte 官方提示）、[Mogelpower](https://www.mogelpower.de/cheats/loesung.php?id=17120) 和 [Albionweb](https://albionweb.miraheze.org/wiki/Spielhilfen)。
+- 物品和秘籍另外参考了 [The Gamer's Journal](https://thegamersjournal.com/rpg/pc/albion/items.php) 和 [ChapterCheats](https://chaptercheats.com/cheats/pc/10582/Albion-Cheats.htm)。
+- 游戏背景参考了 [Hardcore Gaming 101](https://www.hardcoregaming101.net/albion/)。
+
+正文是综合这些资料重新写的，并非逐篇翻译。地图、宝箱位置和各项数值取自 GOG 版游戏数据，解析时参考了 [ualbion](https://github.com/csinkers/ualbion) 的格式资料。各家说法不一致的地方，书中都有标注。攻略没有逐条实机核对，如有出入，请以游戏为准，也欢迎指正。
+
+[《阿尔比恩》完全攻略](/uploads/cms/fa5ce36ed8aa1b08e6b5ebf9c0c30d31bbe9d50bb150f915e77adc45a0b90ec0/8bbc5ec4c43b95533fa32d2bf6128a33e2dec8a62ed9a126d4ab7a398a9afb12/%E3%80%8A%E9%98%BF%E5%B0%94%E6%AF%94%E6%81%A9%E3%80%8B%E5%AE%8C%E5%85%A8%E6%94%BB%E7%95%A5.pdf "pdf-embed")
+
+
+
+---
+
+
+
 ## 鸣谢
 
 - Blue Byte：做出了《阿尔比恩》。

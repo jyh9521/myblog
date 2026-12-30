@@ -6,6 +6,7 @@ description: |-
   > 《阿尔比恩》简体中文汉化版
   > 基于 M-HT/SR 的 Windows 原生移植
 resourceFolder: chinesetranslationpatch/albion-cn
+cover: /uploads/cms/c9a7c23206fc32a782aec91a7499019cfc10b2acad1d41f6ba452445d3616138/8bbc5ec4c43b95533fa32d2bf6128a33e2dec8a62ed9a126d4ab7a398a9afb12/%E9%98%BF%E5%B0%94%E6%AF%94%E6%81%A9-%E6%B1%89%E5%8C%96%E5%8F%91%E5%B8%83%E5%9B%BE-16%E6%AF%949.jpg
 tags:
   - 汉化
   - 游戏
@@ -89,6 +90,15 @@ GOG 上目前在售的[《Albion》](https://www.gog.com/en/game/albion)就是�
 ## 五、安装和运行
 
 目前仅支持 GOG 版，其他版本没有经过测试。
+
+1. 先在 GOG 安装好英文版的《Albion》。如果装的是德语或法语版，请先在 GOG Galaxy 里把语言换成英语。
+2. 下载并运行 `Albion-CN-Setup-0.9.0.exe`。安装器会自动找到 GOG 的游戏目录，没找到的话点“更改”自己选，里面有 `game.gog` 的那个文件夹就是。
+3. 选好汉化版要装到哪里，点“安装汉化”，一般十几秒就好。需要约 160 MB 空间。
+4. 装完点“开始游戏”，以后从桌面或开始菜单里的“阿尔比恩”启动，不要再从 GOG 启动，那边还是英文原版。
+
+安装器没有数字签名，Windows 可能会弹出蓝色的提示，点“更多信息”，再点“仍要运行”即可。
+
+以后出了新版本，直接运行新的安装器更新就行，存档和设置都会保留。游戏文件损坏了也可以用它修复。想卸载的话，再次运行安装器，点“卸载”，存档会留在原来的文件夹里。
 
 汉化版放在单独的文件夹里，不会改动 GOG 原来的游戏目录。
 

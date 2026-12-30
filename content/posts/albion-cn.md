@@ -89,10 +89,12 @@ GOG 上目前在售的[《Albion》](https://www.gog.com/en/game/albion)就是�
 
 ## 五、安装和运行
 
+![安装器](/uploads/cms/cf888a9c16395ac426ddf975c61237c13e955aae0bb9249ccedb2bf88fd8e9df/8bbc5ec4c43b95533fa32d2bf6128a33e2dec8a62ed9a126d4ab7a398a9afb12/%E5%AE%89%E8%A3%85%E5%99%A8.png "安装器")
+
 目前仅支持 GOG 版，其他版本没有经过测试。
 
 1. 先在 GOG 安装好英文版的《Albion》。如果装的是德语或法语版，请先在 GOG Galaxy 里把语言换成英语。
-2. 下载并运行 `Albion-CN-Setup-0.9.0.exe`。安装器会自动找到 GOG 的游戏目录，没找到的话点“更改”自己选，里面有 `game.gog` 的那个文件夹就是。
+2. 下载并运行 `Albion-CN-Setup-1.0.0.exe`。安装器会自动找到 GOG 的游戏目录，没找到的话点“更改”自己选，里面有 `game.gog` 的那个文件夹就是。
 3. 选好汉化版要装到哪里，点“安装汉化”，一般十几秒就好。需要约 160 MB 空间。
 4. 装完点“开始游戏”，以后从桌面或开始菜单里的“阿尔比恩”启动，不要再从 GOG 启动，那边还是英文原版。
 
@@ -177,7 +179,7 @@ GOG 上目前在售的[《Albion》](https://www.gog.com/en/game/albion)就是�
 
 ## 八、下载地址
 
-GitHub
+[GitHub](https://github.com/jyh9521/Albion-CN/releases/latest)
 
 [Google Drive](https://drive.google.com/drive/folders/12SZcAdw0DOr6KeX0YQtBIioiIfTOsfTS?usp=sharing)
 

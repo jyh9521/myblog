@@ -9,6 +9,7 @@ cover: /uploads/cms/6b3bfada751da46c656f1d38441bd077be97d536e1f7532dce0270c8181a
 tags:
   - 汉化
   - 游戏
+  - Old School
 pinned: false
 gameSlug: blood-refreshed-supply
 ---

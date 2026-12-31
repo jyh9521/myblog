@@ -6,6 +6,7 @@ cover: /uploads/cms/4a935dac48655a23701889ab1ef79ba6949140720c6585115de5dfa26900
 tags:
   - 汉化
   - 游戏
+  - Old School
 pinned: false
 gameSlug: powerslave-exhumed
 ---

@@ -121,4 +121,9 @@ events:
     title: 开始汉化工作
   - date: 2027-01-02
     title: 已发布汉化补丁
+projects:
+  - url: https://github.com/jyh9521/PowerSlave-Exhumed-CN/
+    name: 《力之奴仆：重见天日》（PowerSlave Exhumed）简体中文汉化项目
+    type: 汉化补丁
+    releaseUrl: https://github.com/jyh9521/PowerSlave-Exhumed-CN/releases
 ---

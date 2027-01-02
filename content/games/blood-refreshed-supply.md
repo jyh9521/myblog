@@ -87,4 +87,9 @@ events:
     title: 开始测试汉化
   - date: 2026-12-29
     title: 已发布汉化补丁
+projects:
+  - url: https://github.com/jyh9521/Blood-Refreshed-Supply-CN
+    name: '《血祭：鲜血焕新》（Blood: Refreshed Supply™）简体中文汉化项目'
+    type: 汉化补丁
+    releaseUrl: https://github.com/jyh9521/Blood-Refreshed-Supply-CN/releases
 ---

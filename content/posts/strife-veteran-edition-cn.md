@@ -166,7 +166,7 @@ Steam 上在售的[《Strife: Veteran Edition》](https://store.steampowered.com
 
 ## 七、下载地址
 
-GitHub
+[GitHub](https://github.com/jyh9521/Strife-Veteran-Edition-CN/releases)
 
 [Google Drive](https://drive.google.com/drive/folders/1CVkrt__mycOfdlrX4cSbnFEEaA6Rmtol?usp=sharing)
 

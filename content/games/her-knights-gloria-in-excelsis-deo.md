@@ -53,6 +53,8 @@ manual:
 events:
   - date: 2026-12-02
     title: 开始汉化工作
+  - date: 2027-01-02
+    title: 已发布汉化补丁
 projects:
   - url: https://github.com/jyh9521/Gloria-In-Excelsis-Deo-CN
     name: '《她的骑士团：荣耀归于至高之神》（그녀의 기사단: Gloria in Excelsis Deo）简体中文汉化项目'

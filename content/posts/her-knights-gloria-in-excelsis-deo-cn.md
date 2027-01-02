@@ -6,6 +6,7 @@ description: |-
   > 《她的骑士团：荣耀归于至高之神》全面修复 + 简体中文汉化
   > 基于非官方补丁 4.0.3
 resourceFolder: chinesetranslationpatch/her-knights-gloria-in-excelsis-deo-cn
+cover: /uploads/cms/af373d038b5e473058a1dc680c084c8fad593cff8157770b54f39ba750c21ee4/30e19827eced9ffb94c4a81642712a15b6eee053d96016f2b33ff00e304b41e6/%E5%A5%B9%E7%9A%84%E9%AA%91%E5%A3%AB%E5%9B%A2-%E6%B1%89%E5%8C%96%E5%8F%91%E5%B8%83%E5%9B%BE-16x9.jpg
 tags:
   - 汉化
   - 游戏

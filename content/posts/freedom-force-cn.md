@@ -5,7 +5,7 @@ description: |-
   > Freedom Force Simplified Chinese Patch
   > 《自由力量》简体中文汉化补丁
 resourceFolder: chinesetranslationpatch/freedom-force-cn
-cover: /uploads/cms/78d88b747645c71494c2352f1b4c26d2371971ed11c161673b172affc9510537/7b1064cb043b31c057ae5ff3ec44a68cd062753c57385cb108ab8ec8a2546348/%E5%B0%81%E9%9D%A2%E5%9B%BE.webp
+cover: /uploads/cms/e35b74e5f67e112f43428362f6f462f36ed61811e272bc112b86c8ca3481f8b5/7b1064cb043b31c057ae5ff3ec44a68cd062753c57385cb108ab8ec8a2546348/%E8%87%AA%E7%94%B1%E5%8A%9B%E9%87%8F-%E6%B1%89%E5%8C%96%E5%8F%91%E5%B8%83%E5%9B%BE-16%E6%AF%949.jpg
 tags:
   - 汉化
   - 游戏

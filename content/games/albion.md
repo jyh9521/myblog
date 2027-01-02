@@ -1,7 +1,7 @@
 ---
 title: 阿尔比恩
 status:
-  - 正在制作补丁
+  - 已制作补丁
 gameMetadata:
   platforms:
     - PC
@@ -67,6 +67,8 @@ hltb:
 events:
   - date: 2026-12-25
     title: 开始汉化工作
+  - date: 2027-12-31
+    title: 已发布汉化补丁
 projects:
   - url: https://github.com/jyh9521/Albion-CN
     name: 《阿尔比恩》（Albion）简体中文汉化项目

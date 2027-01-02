@@ -1,7 +1,7 @@
 ---
 title: 力之奴仆：重见天日
 status:
-  - 正在制作补丁
+  - 已制作补丁
 gameMetadata:
   platforms:
     - Nintendo Switch
@@ -119,4 +119,6 @@ hltb:
 events:
   - date: 2026-12-28
     title: 开始汉化工作
+  - date: 2027-01-02
+    title: 已发布汉化补丁
 ---

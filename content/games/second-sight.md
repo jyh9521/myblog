@@ -1,7 +1,7 @@
 ---
 title: 第二视界
 status:
-  - 正在制作补丁
+  - 已制作补丁
 gameMetadata:
   platforms:
     - GameCube
@@ -109,4 +109,6 @@ hltb:
 events:
   - date: 2026-11-17
     title: 开始汉化工作
+  - date: 2027-01-02
+    title: 已发布汉化补丁
 ---

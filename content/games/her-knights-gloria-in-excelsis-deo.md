@@ -1,7 +1,7 @@
 ---
 title: 她的骑士团：荣耀归于至高之神
 status:
-  - 正在制作补丁
+  - 已制作补丁
 gameMetadata:
   platforms:
     - PC

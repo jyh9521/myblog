@@ -168,7 +168,7 @@ Steam 上在售的[《Killing Time: Resurrected》](https://store.steampowered.c
 
 ## 七、下载地址
 
-[GitHub](https://github.com/jyh9521/Killing-Time-Resurrected-CN/releases/tag/1.0.0)
+[GitHub](https://github.com/jyh9521/Killing-Time-Resurrected-CN/releases/)
 
 [Google Drive](https://drive.google.com/drive/folders/1bs_d_m3YdRd2ZVowg0Ib8XLdZ1npV77B?usp=sharing)
 

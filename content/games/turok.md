@@ -74,4 +74,9 @@ events:
     title: 开始汉化工作
   - date: 2026-12-30
     title: 已发布汉化补丁
+projects:
+  - url: https://github.com/jyh9521/Turok-CN
+    name: 《恐龙猎人》（Turok）简体中文汉化项目
+    type: 汉化补丁
+    releaseUrl: https://github.com/jyh9521/Turok-CN/releases
 ---

@@ -79,4 +79,15 @@ manual:
       note: ''
       region: ''
       url: https://store.steampowered.com/app/262000/
+hltb:
+  auto: true
+  id: 21859
+  snapshot:
+    completionist: 14.44
+    extras: 14.02
+    id: 21859
+    main: 10.4
+    updatedAt: 2027-01-02T11:45:37.666Z
+  title: 'Gabriel Knight: Sins of the Fathers - 20th Anniversary Edition'
+  url: https://howlongtobeat.com/game/21859
 ---

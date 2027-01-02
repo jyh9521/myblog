@@ -9,6 +9,7 @@ cover: /uploads/cms/6d268d7c04ca004289af0f2a626b0996be415d6b48f6a38d21eb2b2004aa
 tags:
   - 汉化
   - 游戏
+  - Old School
 pinned: false
 gameSlug: killing-time-resurrected
 ---

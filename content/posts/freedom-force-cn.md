@@ -164,7 +164,7 @@ Steam 上目前在售的[《Freedom Force》](https://store.steampowered.com/app
 
 ## 八、下载地址
 
-[GitHub](https://github.com/jyh9521/Freedom-Force-CN/releases/tag/v0.1.20)
+[GitHub](https://github.com/jyh9521/Freedom-Force-CN/releases/)
 
 [Google Drive](https://drive.google.com/drive/folders/1WfnGEXQnXh80SyWMwx2CCOf6cEeg01RT?usp=sharing)
 

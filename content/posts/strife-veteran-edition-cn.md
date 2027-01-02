@@ -140,8 +140,6 @@ Steam 上在售的[《Strife: Veteran Edition》](https://store.steampowered.com
 
 ![开场动画字幕](/uploads/cms/4963cb11e9227daea3566f359adfd532fef7e58c58aec5e6463d3524ed6cf1c7/314216afeb960a293ab95e0fbe6f890c60a51a9f57c406b1e2f87f338080d035/%E5%BC%80%E5%9C%BA%E5%8A%A8%E7%94%BB%E5%AD%97%E5%B9%95.png "开场动画字幕")
 
-![和罗恩对话](/uploads/cms/dfe952918b8a1b1fa243b7fe566838fb52089909f7492b4539ed66dd4c5d300b/314216afeb960a293ab95e0fbe6f890c60a51a9f57c406b1e2f87f338080d035/%E5%92%8C%E7%BD%97%E6%81%A9%E5%AF%B9%E8%AF%9D.png "和罗恩对话")
-
 ![对话对比](/uploads/cms/aa626ffa2f03fa59ce69ea41dd2354c85468225ed5a08a1ed322aea72b43a05e/314216afeb960a293ab95e0fbe6f890c60a51a9f57c406b1e2f87f338080d035/%E5%AF%B9%E8%AF%9D%E5%AF%B9%E6%AF%94.png "对话对比")
 
 ![任务日志](/uploads/cms/740b7fb8b0a887ec314ea1117154fc951ed10004be7fe7ddf5870c09792c9775/314216afeb960a293ab95e0fbe6f890c60a51a9f57c406b1e2f87f338080d035/%E4%BB%BB%E5%8A%A1%E6%97%A5%E5%BF%97.png "任务日志")

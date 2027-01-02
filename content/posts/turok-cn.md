@@ -10,6 +10,9 @@ tags:
   - 汉化
   - 游戏
 pinned: false
+updateNote: |-
+  更新v1.1.0：
+  - 支持 GOG 版游戏
 gameSlug: turok
 ---
 

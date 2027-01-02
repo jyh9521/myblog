@@ -15,7 +15,7 @@ gameSlug: second-sight
 
 ## 一、关于游戏
 
-《第二视界》（Second Sight），国内也有人叫它《重见光明》，是英国 Free Radical Design 开发的第三人称动作潜行游戏，他们也是《时空分裂者》的制作组。本作与2004 年先出了主机版，第二年推出了 PC 版。
+《第二视界》（Second Sight），国内也有人叫它《重见光明》，是英国 Free Radical Design 开发的第三人称动作潜行游戏，他们也是《时空分裂者》的制作组。本作于 2004 年先推出主机版，第二年推出了 PC 版。
 
 你在一间隔离病房里醒来，浑身是伤，什么都不记得，唯一清楚的是，自己突然有了超能力。
 
@@ -171,29 +171,25 @@ ReMade 的贴图非常大，第一次进游戏会加载很久，看起来像卡�
 
 以下截图都装了 ReMade 高清材质。
 
-标题画面
+![标题画面](/uploads/cms/963cd26223b57ebc6371493005cef11d629b76a66fecf85834c87923bae3f767/551d437508106e842eca0f0613cf6f98c827a326425e1a896adfc0e55143d44e/01-%E6%A0%87%E9%A2%98%E7%94%BB%E9%9D%A2.jpg "标题画面")
 
-主菜单
+![主菜单](/uploads/cms/3050987576d7d7c4fa866e6eb8416cc830e6e28493da95d5824f295d611ea732/551d437508106e842eca0f0613cf6f98c827a326425e1a896adfc0e55143d44e/02-%E4%B8%BB%E8%8F%9C%E5%8D%95.jpg "主菜单")
 
-过场字幕
+![过场字幕](/uploads/cms/0c9fe24c28c239c006adf501d312e5b91491d07e1077e2856befd1b83ac2517b/551d437508106e842eca0f0613cf6f98c827a326425e1a896adfc0e55143d44e/03-%E8%BF%87%E5%9C%BA%E5%AD%97%E5%B9%95.jpg "过场字幕")
 
-【待换：下面这张里的前台标牌是旧图】
+![主角独白](/uploads/cms/12cba4ec58d99b7a286cdaf2252981b92451cc1ee5da7e1b9b187db46fbc2b4a/551d437508106e842eca0f0613cf6f98c827a326425e1a896adfc0e55143d44e/04-%E4%B8%BB%E8%A7%92%E7%8B%AC%E7%99%BD.jpg "主角独白")
 
-主角独白
+![队友对话](/uploads/cms/adf7f007d5afd12a62354e7c1b00ea504e2ac0f106c6ddeae1724b487aa39099/551d437508106e842eca0f0613cf6f98c827a326425e1a896adfc0e55143d44e/05-%E9%98%9F%E5%8F%8B%E5%AF%B9%E8%AF%9D.jpg "队友对话")
 
-队友对话
+![超能力说明](/uploads/cms/84a0d5e4ff96783f12a213c3a724f2c0580f5e6940cf43643531c577a24279d7/551d437508106e842eca0f0613cf6f98c827a326425e1a896adfc0e55143d44e/06-%E8%B6%85%E8%83%BD%E5%8A%9B%E8%AF%B4%E6%98%8E.jpg "超能力说明")
 
-超能力说明
+![任务目标](/uploads/cms/e82c07519d12f6b92a4ad20fdad4678ba33f0c36b38539b4b8ae92aba91639ab/551d437508106e842eca0f0613cf6f98c827a326425e1a896adfc0e55143d44e/07-%E4%BB%BB%E5%8A%A1%E7%9B%AE%E6%A0%87.jpg "任务目标")
 
-任务目标
+![人物资料](/uploads/cms/eea5c5cf8e50d3ebc7957501e01a717b9f270b00c5bf7d9394cf739cbb337cc9/551d437508106e842eca0f0613cf6f98c827a326425e1a896adfc0e55143d44e/08-%E4%BA%BA%E7%89%A9%E8%B5%84%E6%96%99.jpg "人物资料")
 
-人物资料
+![电脑通知](/uploads/cms/0b79616d2e4d62e1000f77a80ca02326b9d15768cfa9a71d4cd85c8fdc96c8e1/551d437508106e842eca0f0613cf6f98c827a326425e1a896adfc0e55143d44e/09-%E7%94%B5%E8%84%91%E9%80%9A%E7%9F%A5.jpg "电脑通知")
 
-电脑通知
-
-【待换：下面这张里的指示牌是旧图】
-
-指示牌对比
+![指示牌对比](/uploads/cms/b083962d0399e4ef27792c352516c4640a25e6ecae0b288e53b745ba76ee0cef/551d437508106e842eca0f0613cf6f98c827a326425e1a896adfc0e55143d44e/10-%E6%8C%87%E7%A4%BA%E7%89%8C%E5%AF%B9%E6%AF%94.jpg "指示牌对比")
 
 
 
@@ -205,7 +201,6 @@ ReMade 的贴图非常大，第一次进游戏会加载很久，看起来像卡�
 
 - `Second-Sight-CN-1.0.0.zip`：汉化主包，必装
 - `Second-Sight-CN-1.0.0-ReMade-HD.zip`：高清扩展，装了 ReMade 的人再下
-- `FusionFix-13.11.2026.1802-7bce79f-source.zip`：FusionFix 的源代码，按它的许可证要求提供，玩游戏用不到
 
 [GitHub](https://github.com/jyh9521/Second-Sight-CN/releases)
 
@@ -214,6 +209,8 @@ ReMade 的贴图非常大，第一次进游戏会加载很久，看起来像卡�
 [百度网盘](https://pan.baidu.com/s/16ZYf69xvNGnCqmH2NY157Q?pwd=blfy) 提取码：blfy
 
 [夸克网盘](https://pan.quark.cn/s/42ff9d26d70b) 提取码：4yV9
+
+汉化主包附带 FusionFix（GPLv3），对应源代码 `FusionFix-13.11.2026.1802-7bce79f-source.zip` 在 [GitHub Releases](https://github.com/jyh9521/Second-Sight-CN/releases) 页面下载，玩游戏用不到。
 
 本汉化补丁免费发布，不包含游戏本体，请先购买[正版游戏](https://www.gog.com/en/game/second_sight)。
 

@@ -1,7 +1,7 @@
 ---
-title: 杀戮时刻：复活
+title: 杀戮时刻：重生
 status:
-  - 考虑制作补丁
+  - 已制作补丁
 gameMetadata:
   platforms:
     - Nintendo Switch
@@ -104,4 +104,9 @@ hltb:
     updatedAt: 2026-12-27T18:54:35.958Z
   title: 'Killing Time: Resurrected'
   url: https://howlongtobeat.com/game/151860
+events:
+  - date: 2026-12-28
+    title: 开始汉化工作
+  - date: 2027-01-02
+    title: 已发布汉化补丁
 ---

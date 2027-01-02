@@ -109,4 +109,9 @@ events:
     title: 开始汉化工作
   - date: 2027-01-02
     title: 已发布汉化补丁
+projects:
+  - url: https://github.com/jyh9521/Killing-Time-Resurrected-CN
+    name: '《杀戮时刻：重生》（Killing Time: Resurrected）简体中文汉化项目'
+    type: 汉化补丁
+    releaseUrl: https://github.com/jyh9521/Killing-Time-Resurrected-CN/releases
 ---

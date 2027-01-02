@@ -10,6 +10,10 @@ tags:
   - 汉化
   - 游戏
 pinned: false
+updatedAt: 2027-01-02
+updateNote: |-
+  更新v0.1.22：
+  - 支持 GOG 版游戏
 gameSlug: freedom-force
 ---
 
@@ -98,12 +102,12 @@ Steam 上目前在售的[《Freedom Force》](https://store.steampowered.com/app
 
 ### 适用版本
 
-目前仅支持 Steam 版，GOG 版和光盘版没有经过测试。
+支持 Steam 版和 GOG 版，光盘版没有经过测试。
 
 ### 安装步骤
 
 1. 从 Steam 启动一次英文版，确认能进主菜单，然后退出。
-2. 运行 `FreedomForce-zh-CN-v0.1.21.exe`，如果弹出管理员权限，请允许。
+2. 运行汉化补丁安装器，如果弹出管理员权限，请允许。
 3. 确认游戏目录，点「安装」，装过旧版的点「更新」。
 4. 照常从 Steam 启动游戏。
 
@@ -122,9 +126,10 @@ Steam 上目前在售的[《Freedom Force》](https://store.steampowered.com/app
 ### 几个可能遇到的问题
 
 - 安装器没有签名，可能会被 Windows 或者杀毒软件拦截，游戏目录里的 `dinput.dll` 和 `d3d8.dll` 也有可能被误报。如果有疑虑，可以去 GitHub 审阅源码以后自己构建。
-- 提示 `fforce.exe` 不是已知的版本：先在 Steam 里验证一次游戏文件的完整性，再重新安装。
+- 提示 `fforce.exe` 不是已知的版本：先验证一次游戏文件的完整性（GOG 版可以重新安装游戏），再重新安装汉化。
 - 用 Steam 验证过文件以后汉化不完整：再运行一次安装器，点「修复」就行。
 - 装完以后还是英文：请把游戏目录里的 `ffcn.log` 发给我。
+- 验证或修复过游戏文件以后汉化不完整：再运行一次安装器，点「修复」就行。
 
 
 

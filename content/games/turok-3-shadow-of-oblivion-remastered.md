@@ -1,7 +1,7 @@
 ---
 title: 恐龙猎人3：遗忘之影 复刻版
 status:
-  - 考虑制作补丁
+  - 想玩
 gameMetadata:
   platforms:
     - PC

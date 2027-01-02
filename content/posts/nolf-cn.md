@@ -125,7 +125,7 @@ gameSlug: nolf
 
 lithtech.exe 的副本同样打开了大地址感知，可用内存从 2 GB 提到 4 GB。
 
-想看细节的可以去看仓库里的[技术说明](https://github.com/jyh9521/NOLF-CN/blob/remake-v2/docs/technical-zh.md)。译文、补丁、构建脚本全部开源，有仓库和一份游戏，就能把整个汉化从零重建出来。
+想看细节的可以去看仓库里的[技术说明](https://github.com/jyh9521/NOLF-CN/blob/main/docs/technical-zh.md)。译文、补丁、构建脚本全部开源，有仓库和一份游戏，就能把整个汉化从零重建出来。
 
 ## 四、已知问题（必读）
 
@@ -247,7 +247,7 @@ lithtech.exe 的副本同样打开了大地址感知，可用内存从 2 GB 提�
 
 1.0 的小工具 NOLF_CN_Toolkit.exe 是配合旧方案写的，最新的汉化补丁不能用，也没有再附带。按键现在可以直接在游戏里改。
 
-想改译文或者换字体，需要从仓库自己构建一遍：改 `translations/NOLF_en_zh.tsv`，然后按[重建指南](https://github.com/jyh9521/NOLF-CN/blob/remake-v2/docs/REBUILD.md)操作。注意不要动 ‘%1!s!’、‘%2!d!’ 这类占位符，这些是游戏运行时要往里填数值的，删除或修改都会出问题。
+想改译文或者换字体，需要从仓库自己构建一遍：改 `translations/NOLF_en_zh.tsv`，然后按[重建指南](https://github.com/jyh9521/NOLF-CN/blob/main/docs/REBUILD.md)操作。注意不要动 ‘%1!s!’、‘%2!d!’ 这类占位符，这些是游戏运行时要往里填数值的，删除或修改都会出问题。
 
 ## 八、作弊码
 

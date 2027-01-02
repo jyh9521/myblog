@@ -95,7 +95,7 @@ gameSlug: nolf2
 - 鼠标侧键不能绑定；
 - 多人游戏的服务器列表已经连不上，换成了 333networks。
 
-完整的清单在仓库的[技术说明](https://github.com/jyh9521/NOLF2-CN/blob/remake-v2/docs/technical-zh.md)里。
+完整的清单在仓库的[技术说明](https://github.com/jyh9521/NOLF2-CN/blob/main/docs/technical-zh.md)里。
 
 
 
@@ -128,7 +128,7 @@ Modernizer 原来固定按 60 帧等待，在 144 Hz 的显示器上会一顿一
 
 Lithtech.exe 的副本同样打开了大地址感知，可用内存从 2 GB 提到 4 GB。
 
-译文、补丁、构建脚本全部开源，想自己改译文或者换字体，可以按[重建指南](https://github.com/jyh9521/NOLF2-CN/blob/remake-v2/docs/REBUILD.md)操作。
+译文、补丁、构建脚本全部开源，想自己改译文或者换字体，可以按[重建指南](https://github.com/jyh9521/NOLF2-CN/blob/main/docs/REBUILD.md)操作。
 
 
 
